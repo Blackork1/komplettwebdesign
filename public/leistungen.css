@@ -5184,7 +5184,7 @@
   background: #102e43; color: white;
 }
 .service-catalog :is(.seo-landing__cta,.local-seo-final-inner,.add-ons-final-inner,.maintenance-cta,.running-costs-cta,.cta-section,.service-close) :is(h2,p) { color: #fff; }
-.service-catalog :is(.seo-landing__cta,.local-seo-final-inner,.add-ons-final-inner,.maintenance-cta,.running-costs-cta,.cta-section,.service-close) .btn-primary { background: #ffba91; color: #102e43; border-color: transparent; }
+.service-catalog :is(.seo-landing__cta,.local-seo-final-inner,.add-ons-final-inner,.maintenance-cta,.running-costs-cta,.cta-section,.service-close) a.btn.btn-primary { background: #ffba91; color: #102e43 !important; border-color: transparent; }
 .service-catalog :is(.seo-landing__cta,.local-seo-final-inner,.add-ons-final-inner,.maintenance-cta,.running-costs-cta,.cta-section,.service-close) .btn-secondary { background: transparent; color: #fff; border: 1px solid #adc0c6; }
 .service-close { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-top: 24px; padding: clamp(20px, 3vw, 35px); border-radius: var(--catalog-radius); }
 .service-close h2 { margin: 0; font-size: clamp(1.4rem, 2.2vw, 2rem); }

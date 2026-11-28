@@ -128,7 +128,7 @@ test('website relaunch page is available as a distinct seo landing page', () => 
   assert.ok(page);
   assert.equal(page.path, '/leistungen/website-relaunch');
   assert.equal(page.primaryKeyword, 'website relaunch berlin');
-  assert.match(page.h1, /Website Relaunch/i);
+  assert.match(page.h1, /Website-Relaunch/i);
   assert.ok(page.sections.length >= 14);
   assert.ok(page.internalLinks.some((link) => link.href === '/'));
 });
@@ -141,7 +141,7 @@ test('website relaunch phase 10b contains required sections, cautious pricing an
     page.description,
     'Website-Relaunch in Berlin für kleine Unternehmen. Sieh am Beispiel TM Sauber & Mehr, wie sich der Anfrageweg ändert, und besprich deine Website kostenlos.'
   );
-  assert.equal(page.h1, 'Website Relaunch Berlin für moderne Unternehmenswebsites');
+  assert.equal(page.h1, 'Website-Relaunch für Unternehmen in Berlin');
   assert.deepEqual(
     page.sections.map((section) => section.id),
     [

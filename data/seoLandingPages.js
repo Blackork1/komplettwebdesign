@@ -24,7 +24,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
     parentBreadcrumb: { label: 'Leistungen', href: '/leistungen' },
     title: 'Website Relaunch Berlin | Website modernisieren',
     description: 'Website-Relaunch in Berlin für kleine Unternehmen. Sieh am Beispiel TM Sauber & Mehr, wie sich der Anfrageweg ändert, und besprich deine Website kostenlos.',
-    h1: 'Website Relaunch Berlin für moderne Unternehmenswebsites',
+    h1: 'Website-Relaunch für Unternehmen in Berlin',
     editorialImage: MARKETING_IMAGES.serviceRelaunch,
     overview: {
       title: 'Relaunch auf einen Blick',

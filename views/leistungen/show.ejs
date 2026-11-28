@@ -228,12 +228,12 @@
     items: fallbackPanelItems.slice(0, 3)
   };
 %>
-<main class="service-page service-page--leistungen leistungen-page<%= isPricePage ? '' : ' service-catalog' %>" id="main-content">
+<main class="service-page service-page--leistungen leistungen-page<%= showBudget ? '' : ' service-catalog' %>" id="main-content">
   <% if (showBudget) { %>
   <%- include('../partials/website-budget', { budget: websiteBudget, heading: page.hero.title, intro: page.hero.subtitle }) %>
   <% } else { %>
   <%- include('../partials/leistungseinstieg', {
-    heading: page.hero.title, lead: page.hero.subtitle, panel: serviceHeroPanel,
+    heading: page.hero.title, lead: page.hero.subtitle, panel: serviceHeroPanel, breadcrumbParent: parentBreadcrumb,
     actions: (page.ctaVariants || []).filter(item => item.href !== '#budgetplaner')
   }) %>
 

@@ -2,13 +2,14 @@
   const nav = page.serviceNavigation;
   const overview = page.canonicalPath === '/leistungen';
   const picture = page.heroImage;
+  const parent = typeof breadcrumbParent !== 'undefined' ? breadcrumbParent : { href: '/leistungen', label: 'Leistungen' };
 %>
 <header id="hero" class="service-intro" aria-labelledby="leistung-titel">
   <div class="service-intro__shell">
     <nav class="service-intro__crumb" aria-label="Brotkrumennavigation">
       <ol>
         <li><a href="/">Startseite</a></li>
-        <% if (!overview) { %><li><a href="/leistungen">Leistungen</a></li><% } %>
+        <% if (!overview && parent.href !== '/') { %><li><a href="<%= parent.href %>"><%= parent.label %></a></li><% } %>
         <li aria-current="page"><%= nav?.label || heading %></li>
       </ol>
     </nav>
