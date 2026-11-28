@@ -1053,7 +1053,8 @@ function buildCta({ overallScore, locale, auditId, domain, scoreBand, topIssues 
     auditId,
     domain,
     scoreBand,
-    topIssues: topIssues.join(' | ')
+    topIssues: topIssues.join(' | '),
+    projektart: band === 'critical' ? 'webdesign' : 'website-audit'
   });
 
   return {

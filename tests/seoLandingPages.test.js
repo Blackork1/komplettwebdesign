@@ -45,8 +45,10 @@ test('Relaunch, Audit und Landingpage besitzen den jeweils entscheidenden Beleg'
   const landingpage = getSeoLandingPage('landingpage-erstellen-lassen');
 
   assert.equal(relaunch.overview.proof.href, '/referenzen/tm-sauber-mehr');
-  assert.match(audit.overview.proof.text, /priorisierte|Beispielausgabe/i);
-  assert.equal(audit.overview.proof.href, '/website-tester');
+  const report = audit.sections.find((section) => '#' + section.id === audit.overview.proof.href);
+  assert.equal(report?.id, 'beispielbericht');
+  assert.equal(report.findings.length, 3);
+  assert.ok(report.findings.every((finding) => finding.title && finding.text && finding.href.startsWith('/')));
   assert.match(landingpage.overview.proof.text, /ein Conversion-Ziel/i);
   assert.equal(landingpage.overview.proof.href, '/');
 });
@@ -221,15 +223,12 @@ test('website audit phase 10d contains required sections, cautious pricing and s
   assert.ok(page);
   assert.equal(page.path, '/leistungen/website-audit');
   assert.equal(page.title, 'Website-Audit: SEO, Technik und Inhalte prüfen');
-  assert.equal(
-    page.description,
-    'Website-Audit für SEO, Technik, Inhalte, Ladezeit und Nutzerführung. Du erhältst priorisierte Empfehlungen für Optimierung oder einen geplanten Relaunch.'
-  );
-  assert.equal(page.h1, 'Website Audit: Website prüfen und gezielt verbessern');
+  assert.match(page.description, /Beispielbericht/);
+  assert.match(page.h1, /Website-Audit.*Anfragen/);
   assert.deepEqual(
     page.sections.map((section) => section.id),
     [
-      'intro',
+      'beispielbericht',
       'freeVsPaid',
       'targetGroups',
       'auditAreas',

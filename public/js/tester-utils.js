@@ -102,6 +102,9 @@
       const href = baseHref || '/kontakt';
       const url = new URL(href, w.location.origin);
       if (!context) return url.pathname + (url.search || '');
+      if (!url.searchParams.has('projektart') && !url.searchParams.has('projectType')) {
+        url.searchParams.set('projektart', 'website-audit');
+      }
       if (context.src) url.searchParams.set('src', safeString(context.src, 40));
       if (context.domain) url.searchParams.set('domain', safeString(context.domain, 180));
       if (context.score !== null && context.score !== undefined && context.score !== '') {

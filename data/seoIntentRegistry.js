@@ -273,6 +273,17 @@ export const SEO_RECOVERY_TARGETS = Object.freeze([
     redirectTo: '/handwerker'
   }),
   freezeTarget({
+    path: '/blog/immobilienmakler-homepage-check',
+    intentId: 'makler-homepage-selbst-pruefen',
+    state: 'active',
+    priority: 'B',
+    primaryQuery: 'immobilienmakler homepage check',
+    contentRole: 'Selbstprüfung für die Website eines Maklerbüros',
+    requiredLinks: ['/branchen/webdesign-immobilienmakler', '/website-tester'],
+    primaryAction: { label: 'Website für mein Maklerbüro planen', href: '/branchen/webdesign-immobilienmakler' },
+    supportingAction: { label: 'Technik meiner Website prüfen', href: '/website-tester' }
+  }),
+  freezeTarget({
     path: '/blog/seo-fuer-blumenladen',
     intentId: 'seo-blumenladen-informational',
     state: 'active',

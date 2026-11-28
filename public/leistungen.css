@@ -796,6 +796,20 @@
   padding-bottom: 0;
 }
 
+#beispielbericht {
+  grid-template-columns: 1fr;
+}
+
+#beispielbericht .seo-landing__overview-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin-top: 0;
+}
+
+#beispielbericht a {
+  display: inline-block;
+  margin-top: 14px;
+}
+
 .seo-landing__section-copy p:not(.seo-landing__eyebrow) {
   margin: 18px 0 0;
   color: var(--seo-landing-muted);

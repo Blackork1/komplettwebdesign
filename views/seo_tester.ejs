@@ -6,33 +6,6 @@
   <main id="hero">
     <link rel="stylesheet" href="<%= cssAsset('website-tester.css') %>">
 
-    <section class="wt-section">
-      <div class="wt-shell">
-        <article class="wt-cta-card wt-cta-inline">
-          <h2><%= isEn ? 'Want expert support for your SEO roadmap?' : 'Du möchtest Unterstützung bei deiner SEO-Roadmap?' %></h2>
-          <p>
-            <%= isEn
-              ? 'We help you prioritize the highest-impact SEO fixes for better ranking, discoverability, and lead quality.'
-              : 'Wir helfen dir, die wirkungsvollsten SEO-Maßnahmen für bessere Rankings, Auffindbarkeit und Lead-Qualität zu priorisieren.' %>
-          </p>
-          <div class="wt-result-meta">
-            <a class="btn btn-primary" href="/leistungen/website-audit">
-              <i class="fa-solid fa-magnifying-glass-chart"></i>
-              <%= isEn ? 'View website audit' : 'Website-Audit ansehen' %>
-            </a>
-            <a class="btn btn-secondary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>">
-              <i class="fa-solid fa-comments"></i>
-              <%= isEn ? 'Request consultation' : 'Beratung anfragen' %>
-            </a>
-            <a class="btn btn-secondary" href="<%= isEn ? '/en/website-tester' : '/website-tester' %>">
-              <i class="fa-solid fa-table-list"></i>
-              <%= isEn ? 'All website tests' : 'Alle Website-Tests' %>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section class="wt-hero unified-hero">
       <div class="wt-shell">
         <div class="wt-hero-grid unified-hero__grid">
@@ -106,8 +79,6 @@
       </div>
     </section>
 
-    <%- include('partials/tester-journey', { isEn, testerMarketingImage }) %>
-
     <section class="wt-section">
       <div class="wt-shell">
         <div class="wt-panel" data-seo-loading hidden>
@@ -126,13 +97,15 @@
       </div>
     </section>
 
+    <%- include('partials/tester-journey', { isEn, testerMarketingImage }) %>
+
     <section class="wt-section">
       <div class="wt-shell">
         <article class="wt-panel wt-methodology">
-          <h2><%= isEn ? 'How the SEO tester works — 24 signals in 6 categories' : 'So arbeitet der SEO-Tester — 24 Signale in 6 Kategorien' %></h2>
+          <h2><%= isEn ? 'How the SEO tester checks your pages' : 'So prüft der SEO-Tester deine Seiten' %></h2>
           <p>
             <%= isEn
-              ? 'The SEO tester crawls your homepage plus up to 25 subpages in under a minute and evaluates 24 individual ranking signals across six categories: on-page structure, indexing, technical quality, content, internal linking, and structured data. Each signal is scored independently, then aggregated into category scores and an overall 0–100 SEO score. The scoring logic is based on Google Search Central guidelines and real-world ranking data from German SMB sites we have audited since 2021.'
+              ? 'The SEO tester reviews your homepage and selected internal pages for signals such as headings, indexing rules, internal links and structured data.'
               : 'Der SEO-Tester betrachtet deine Startseite und wichtige Unterseiten. Er prüft, ob Inhalte, Struktur, Indexierung, interne Verlinkung und technische Grundlagen dabei helfen, dass passende Besucher dich über Google finden.' %>
           </p>
           <div class="wt-method-grid">
@@ -175,49 +148,14 @@
           </div>
           <p>
             <%= isEn
-              ? 'After the audit, you see the score, the six category scores, and the top three optimization areas directly in your browser. A detailed PDF report with every finding, its priority, the concrete implementation steps, and before/after examples is delivered via email after double opt-in — that report has an average of 28 pages and is typically worth 2–4 hours of consulting work.'
+              ? 'The score and main findings appear in your browser. Use them to choose which pages and issues to review first.'
               : 'Nach dem Check siehst du Score, Potenziale und die wichtigsten nächsten Schritte sofort im Browser. So erkennst du schneller, welche SEO-Maßnahmen wirklich Priorität haben.' %>
           </p>
         </article>
       </div>
     </section>
 
-    <section class="wt-section">
-      <div class="wt-shell">
-        <article class="wt-panel">
-          <h2><%= isEn ? 'What clients say about the audit' : 'Was Kunden zur Analyse sagen' %></h2>
-          <div class="wt-reviews-grid">
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“The SEO audit gave us a clear picture of where we were losing traffic. The recommendations were concrete and easy to prioritize.”'
-                : '„Die SEO-Analyse hat uns klar gezeigt, wo wir Traffic verlieren. Die Empfehlungen waren konkret und leicht zu priorisieren."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“Very professional. Sören explained every finding in a way we could act on immediately, without buzzwords.”'
-                : '„Sehr professionell. Sören hat jeden Befund so erklärt, dass wir sofort umsetzen konnten — ohne Buzzwords."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“Fair pricing, fast delivery, and a report that made our next SEO steps much easier to decide.”'
-                : '„Faire Preise, schnelle Umsetzung und ein Report, der unsere nächsten SEO-Schritte deutlich leichter planbar gemacht hat."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-          </div>
-          <p class="wt-reviews-link">
-            <a href="https://www.google.com/search?q=komplett+webdesign+bewertungen" target="_blank" rel="noopener">
-              <i class="fa-brands fa-google"></i>
-              <%= isEn ? 'Read all Google reviews' : 'Alle Google-Bewertungen lesen' %>
-            </a>
-          </p>
-        </article>
-      </div>
-    </section>
+    <%- include('partials/tester-audit-example', { isEn }) %>
 
     <section class="wt-section">
       <div class="wt-shell">
@@ -290,9 +228,13 @@
               <i class="fa-solid fa-magnifying-glass-chart"></i>
               <%= isEn ? 'View website audit' : 'Website-Audit ansehen' %>
             </a>
-            <a class="btn btn-secondary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>">
+            <a class="btn btn-secondary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>?projektart=website-audit">
               <i class="fa-solid fa-paper-plane"></i>
               <%= isEn ? 'Request SEO consultation' : 'SEO-Beratung anfragen' %>
+            </a>
+            <a class="btn btn-secondary" href="<%= isEn ? '/en/website-tester' : '/website-tester' %>">
+              <i class="fa-solid fa-table-list"></i>
+              <%= isEn ? 'All website tests' : 'Alle Website-Tests' %>
             </a>
           </div>
         </article>

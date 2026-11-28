@@ -74,6 +74,26 @@
       </div>
     </section>
 
+    <section class="wt-section">
+      <div class="wt-shell">
+        <div class="wt-panel" data-audit-loading hidden>
+          <h3><%= isEn ? 'Analysis in progress…' : 'Analyse läuft…' %></h3>
+          <p><%= isEn ? 'We are crawling and evaluating the most important public signals now.' : 'Wir crawlen und bewerten gerade die wichtigsten öffentlichen Signale.' %></p>
+          <ul class="wt-progress">
+            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Validate and secure target URL' : 'URL validieren und absichern' %></span></li>
+            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Load homepage and metadata' : 'Startseite und Metadaten laden' %></span></li>
+            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Crawl internal pages (up to 5)' : 'Unterseiten crawlen (bis zu 5)' %></span></li>
+            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Evaluate SEO and technical checks' : 'SEO- und Technik-Checks auswerten' %></span></li>
+            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Evaluate accessibility and trust signals' : 'Barrierefreiheits- und Vertrauenssignale auswerten' %></span></li>
+            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Build score, priorities, and recommendations' : 'Score, Prioritäten und Empfehlungen erstellen' %></span></li>
+          </ul>
+        </div>
+
+        <div class="wt-error" data-audit-error role="alert" aria-live="polite" hidden></div>
+        <div id="website-tester-results" class="wt-results" data-audit-results hidden></div>
+      </div>
+    </section>
+
     <section class="wt-section wt-tool-overview" aria-labelledby="specialized-testers-title">
       <div class="wt-shell">
         <div class="wt-section-heading">
@@ -145,26 +165,6 @@
 
     <section class="wt-section">
       <div class="wt-shell">
-        <div class="wt-panel" data-audit-loading hidden>
-          <h3><%= isEn ? 'Analysis in progress…' : 'Analyse läuft…' %></h3>
-          <p><%= isEn ? 'We are crawling and evaluating the most important public signals now.' : 'Wir crawlen und bewerten gerade die wichtigsten öffentlichen Signale.' %></p>
-          <ul class="wt-progress">
-            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Validate and secure target URL' : 'URL validieren und absichern' %></span></li>
-            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Load homepage and metadata' : 'Startseite und Metadaten laden' %></span></li>
-            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Crawl internal pages (up to 5)' : 'Unterseiten crawlen (bis zu 5)' %></span></li>
-            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Evaluate SEO and technical checks' : 'SEO- und Technik-Checks auswerten' %></span></li>
-            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Evaluate accessibility and trust signals' : 'Barrierefreiheits- und Vertrauenssignale auswerten' %></span></li>
-            <li data-progress-item><i class="fa-regular fa-circle"></i><span><%= isEn ? 'Build score, priorities, and recommendations' : 'Score, Prioritäten und Empfehlungen erstellen' %></span></li>
-          </ul>
-        </div>
-
-        <div class="wt-error" data-audit-error role="alert" aria-live="polite" hidden></div>
-        <div id="website-tester-results" class="wt-results" data-audit-results hidden></div>
-      </div>
-    </section>
-
-    <section class="wt-section">
-      <div class="wt-shell">
         <article class="wt-panel wt-methodology">
           <h2><%= isEn ? 'How the Website Tester evaluates your site' : 'So bewertet der Website-Tester deine Seite' %></h2>
           <p>
@@ -212,49 +212,14 @@
           </div>
           <p>
             <%= isEn
-              ? 'After the audit you immediately see the overall score, six category scores, the top findings, a prioritized action list, detected strengths, and identified facts — all in your browser without registration. A detailed PDF report with every finding, priority, and implementation recommendation is sent after double opt-in; the full guide (28+ pages) typically captures 2–4 hours of consulting work.'
+              ? 'After the check you can review your score, the main findings and suggested priorities in the browser.'
               : 'Nach dem Check siehst du den Gesamt-Score, die wichtigsten Befunde, erkannte Stärken und eine priorisierte Maßnahmen-Liste direkt im Browser. Danach kannst du entscheiden, ob du die Punkte selbst angehst oder ein Erstgespräch vereinbarst.' %>
           </p>
         </article>
       </div>
     </section>
 
-    <section class="wt-section">
-      <div class="wt-shell">
-        <article class="wt-panel">
-          <h2><%= isEn ? 'What clients say about working with us' : 'Was Kunden sagen' %></h2>
-          <div class="wt-reviews-grid">
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“The audit and implementation roadmap finally showed us which technical and content priorities mattered most.”'
-                : '„Der Website-Check und der Umsetzungsplan haben uns endlich gezeigt, welche technischen und inhaltlichen Prioritäten wirklich wichtig waren."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“Honest, fast, transparent. Every recommendation was rooted in data and worked in practice.”'
-                : '„Ehrlich, schnell, transparent. Jede Empfehlung war datenbasiert und hat in der Praxis funktioniert."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“The free tester already convinced us. The follow-up project gave us a much clearer technical and content roadmap.”'
-                : '„Der kostenlose Tester hat uns überzeugt. Das Folgeprojekt gab uns eine deutlich klarere technische und inhaltliche Roadmap."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-          </div>
-          <p class="wt-reviews-link">
-            <a href="https://www.google.com/search?q=komplett+webdesign+bewertungen" target="_blank" rel="noopener">
-              <i class="fa-brands fa-google"></i>
-              <%= isEn ? 'Read all Google reviews' : 'Alle Google-Bewertungen lesen' %>
-            </a>
-          </p>
-        </article>
-      </div>
-    </section>
+    <%- include('partials/tester-audit-example', { isEn }) %>
 
     <section class="wt-section">
       <div class="wt-shell">
@@ -297,7 +262,7 @@
             <a class="btn btn-primary" href="/leistungen/website-audit">
               <%= isEn ? 'View website audit' : 'Website-Audit ansehen' %>
             </a>
-            <a class="btn btn-secondary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>">
+            <a class="btn btn-secondary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>?projektart=website-audit">
               <%= isEn ? 'Contact us' : 'Kontakt aufnehmen' %>
             </a>
           </p>

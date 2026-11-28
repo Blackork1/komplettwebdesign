@@ -326,8 +326,8 @@ export const SEO_LANDING_PAGES = Object.freeze([
     primaryKeyword: 'website audit',
     parentBreadcrumb: { label: 'Leistungen', href: '/leistungen' },
     title: 'Website-Audit: SEO, Technik und Inhalte prüfen',
-    description: 'Website-Audit für SEO, Technik, Inhalte, Ladezeit und Nutzerführung. Du erhältst priorisierte Empfehlungen für Optimierung oder einen geplanten Relaunch.',
-    h1: 'Website Audit: Website prüfen und gezielt verbessern',
+    description: 'Du möchtest wissen, warum deine Website wenige Anfragen bringt? Sieh dir einen Beispielbericht an und erfahre, wie ich SEO, Inhalte und Kontaktwege prüfe.',
+    h1: 'Website-Audit für Unternehmen, die mehr Anfragen gewinnen möchten',
     editorialImage: MARKETING_IMAGES.serviceAudit,
     overview: {
       title: 'Website-Audit auf einen Blick',
@@ -336,16 +336,16 @@ export const SEO_LANDING_PAGES = Object.freeze([
         { label: 'Leistungsumfang', text: 'SEO, Technik, Ladezeit, mobile Nutzung, Inhalte, Trust und Anfragewege werden im vereinbarten Rahmen zusammen geprüft.' },
         { label: 'Nicht enthalten', text: 'Kein Penetration-Test, kein Rechtsgutachten, keine vollständige Langzeit-SEO-Analyse und keine automatische Umsetzung aller Empfehlungen.' },
         { label: 'Ablauf', text: 'Ziel und Website-URL klären, Bereiche untersuchen, Auffälligkeiten bewerten, Maßnahmen priorisieren und Ergebnis besprechen.' },
-        { label: 'Ergebnis oder Beleg', text: 'Eine priorisierte Beispielausgabe zeigt Status, Problem, Relevanz, erste Handlung und die Grenze der Prüfung.' },
-        { label: 'Kosten und nächster Schritt', text: 'Der Umfang bestimmt den Preisrahmen. Der kostenlose Tester bleibt der sinnvolle Einstieg vor einer individuellen Analyse.' }
+        { label: 'Ergebnis oder Beleg', text: 'Im Beispielbericht siehst du drei Entscheidungen aus der Prüfung dieser Website und kannst die betreffenden Seiten selbst öffnen.' },
+        { label: 'Kosten und nächster Schritt', text: 'Für ein Angebot schickst du mir deine Webadresse und dein Ziel. Vor der Beauftragung klären wir, welche Seiten ich prüfe und was das kostet.' }
       ],
       proof: {
-        label: 'Kostenlosen Website-Tester starten',
-        href: '/website-tester',
-        text: 'Beispielausgabe mit priorisierten Hinweisen ansehen und danach entscheiden, ob ein individuelles Audit nötig ist.'
+        label: 'Beispielbericht dieser Website lesen',
+        href: '#beispielbericht',
+        text: 'Drei Befunde zeigen, wie ich die Reihenfolge festlege und woran du erkennst, ob eine Änderung funktioniert.'
       }
     },
-    intro: 'Du hast eine bestehende Website und weißt nicht, ob kleine Optimierungen reichen oder ein Relaunch sinnvoller ist. Im Website-Audit prüfe ich SEO, Technik, Ladezeit, mobile Nutzung, Trust, Conversion, Inhalte und Local SEO als vertiefte Analyse mit priorisierten Empfehlungen statt pauschaler Versprechen.',
+    intro: 'Du möchtest wissen, ob Interessenten dein Angebot bei Google finden und wo der Weg zur Anfrage stockt. Ich prüfe beides an deiner Website. Du erfährst, welche Seite du zuerst ändern solltest, was dafür nötig ist und wie du das Ergebnis kontrollierst.',
     service: {
       name: 'Website Audit',
       serviceType: 'Website-Audit und Website-Analyse',
@@ -353,14 +353,14 @@ export const SEO_LANDING_PAGES = Object.freeze([
     },
     sections: [
       {
-        id: 'intro',
-        eyebrow: 'Einordnung',
-        heading: 'Warum ein Website-Audit sinnvoll ist',
-        body: 'Viele Websites bremsen Anfragen, ohne dass ein einzelner Grund sofort sichtbar ist. Ein Audit macht technische, inhaltliche und nutzerbezogene Schwachstellen greifbar und hilft, Budget gezielter einzusetzen. Nicht immer muss direkt neu gebaut werden; manchmal reichen klare Verbesserungen in Struktur, Technik oder Kontaktführung.',
-        points: [
-          'unklare Schwachstellen sichtbar machen, bevor Geld in Relaunch oder Optimierung fließt',
-          'Prioritäten für SEO, Technik, Inhalte, UX und Anfragewege sortieren',
-          'Entscheidung zwischen gezielter Optimierung und größerem Relaunch besser vorbereiten'
+        id: 'beispielbericht',
+        eyebrow: 'Einblick in die Prüfung vom 28. November 2026',
+        heading: 'Beispielbericht für Komplett Webdesign',
+        body: 'Meine Prüffrage war, ob jemand vom Suchergebnis bis zur passenden Anfrage kommt. Diese drei Ausschnitte zeigen, was ich gefunden, wie ich es eingeordnet und wie ich es geprüft habe.',
+        findings: [
+          { title: 'Zuerst den Anfrageweg reparieren', text: 'Mitten auf der Business-Paketseite führte „Projekt anfragen“ zum allgemeinen Kontakt. Wer seinen Leistungsumfang schon gewählt hatte, verlor damit den Paketbezug. Der Button öffnet jetzt das Formular auf derselben Seite. Dort ist das Business-Paket bereits hinterlegt.', href: '/pakete/business#kontaktformular', label: 'Formular des Business-Pakets öffnen' },
+          { title: 'Danach den nächsten Schritt im Ratgeber klären', text: 'Der Makler-Check erklärte ausführlich, wie Eigentümer eine Bewertung anfragen können. Oben schickte „Alle Artikel“ Leser wieder zur Blogübersicht. Wer den beschriebenen Ablauf für das eigene Büro umsetzen lassen möchte, erreicht jetzt direkt das Angebot für Makler-Websites.', href: '/blog/immobilienmakler-homepage-check', label: 'Einstieg des Makler-Checks ansehen' },
+          { title: 'Eine funktionierende Weiterleitung beibehalten', text: 'Die frühere Adresse des Kostenratgebers leitet mit HTTP 301 direkt zum aktuellen Artikel weiter. Der Zielartikel lädt erfolgreich und zeigt auf seine eigene Adresse als Original. An diesem Übergang war keine Reparatur nötig.', href: '/blog/webdesign-preise-2027', label: 'Aktuellen Kostenratgeber ansehen' }
         ]
       },
       {

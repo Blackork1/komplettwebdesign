@@ -93,7 +93,21 @@
           <% } %>
           <h2 id="seo-landing-section-<%= index %>"><%= section.heading %></h2>
           <p><%= section.body %></p>
+          <% if (section.findings?.length) { %>
+          <a class="btn btn-primary" href="<%= page.cta.href %>" data-track="cta" data-cta-name="audit_beispielbericht_anfrage" data-cta-location="beispielbericht">Audit für meine Website anfragen</a>
+          <% } %>
         </div>
+        <% if (section.findings?.length) { %>
+        <div class="seo-landing__overview-grid">
+          <% section.findings.forEach(function(finding) { %>
+          <article>
+            <h3><%= finding.title %></h3>
+            <p><%= finding.text %></p>
+            <a href="<%= finding.href %>"><%= finding.label %></a>
+          </article>
+          <% }); %>
+        </div>
+        <% } %>
         <% if (Array.isArray(section.points) && section.points.length) { %>
         <ul class="seo-landing__check-list">
           <% section.points.forEach(function(point) { %>

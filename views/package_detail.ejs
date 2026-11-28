@@ -426,7 +426,7 @@ const structuredDataBlocks = (typeof jsonLd !== 'undefined' && Array.isArray(jso
             </p>
           </div>
           <div class="mid-cta-actions">
-            <a class="btn btn-primary" href="<%= contactPath %>" data-track="cta" data-event-name="package_detail_cta_click" data-cta-name="package_detail_mid_contact_<%= slug %>" data-cta-location="package_detail_mid" data-package-id="<%= slug %>"><%= isEnglish ? 'Request project' : 'Projekt anfragen' %></a>
+            <a class="btn btn-primary" href="#kontaktformular" data-track="cta" data-event-name="package_detail_cta_click" data-cta-name="package_detail_mid_contact_<%= slug %>" data-cta-location="package_detail_mid" data-package-id="<%= slug %>"><%= packageRequestLabel() %></a>
             <a class="btn btn-secondary" href="<%= overviewComparePath %>" data-track="cta" data-event-name="package_detail_cta_click" data-cta-name="package_detail_mid_compare_<%= slug %>" data-cta-location="package_detail_mid" data-package-id="<%= slug %>"><%= isEnglish ? 'Compare packages' : 'Pakete vergleichen' %></a>
           </div>
         </div>

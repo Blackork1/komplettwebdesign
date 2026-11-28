@@ -6,29 +6,6 @@
   <main id="hero">
     <link rel="stylesheet" href="<%= cssAsset('website-tester.css') %>">
 
-    <section class="wt-section">
-      <div class="wt-shell">
-        <article class="wt-cta-card wt-cta-inline">
-          <h2><%= isEn ? 'Want expert help improving your website results?' : 'Du möchtest deine Website-Ergebnisse professionell verbessern?' %></h2>
-          <p>
-            <%= isEn
-              ? 'Get a short, practical consultation: we prioritize your biggest SEO and UX blockers and define a clear action plan.'
-              : 'Hol dir eine kurze, praktische Beratung: Wir priorisieren deine größten SEO- und UX-Bremsen und erstellen einen klaren Maßnahmenplan.' %>
-          </p>
-          <div class="wt-result-meta">
-            <a class="btn btn-primary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>">
-              <i class="fa-solid fa-comments"></i>
-              <%= isEn ? 'Get consultation' : 'Beratung anfragen' %>
-            </a>
-            <a class="btn btn-secondary" href="/booking">
-              <i class="fa-solid fa-calendar-check"></i>
-              <%= isEn ? 'Book appointment' : 'Termin buchen' %>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section class="wt-hero unified-hero">
       <div class="wt-shell">
         <div class="wt-hero-grid unified-hero__grid">
@@ -155,49 +132,14 @@
           </div>
           <p>
             <%= isEn
-              ? 'The public result shows broken-link count, warning count, and the top 3 affected source pages so you know immediately if your site has a problem. The detailed PDF report delivered after double opt-in lists every broken link with source page, anchor text, HTTP status, and a concrete fix recommendation — typically 50–200 entries on a mid-sized site, ordered by traffic impact.'
-              : 'Das öffentliche Ergebnis zeigt die Anzahl defekter Links, die Zahl der Warnungen und die drei am stärksten betroffenen Quellseiten — damit weißt du sofort, ob deine Seite ein Problem hat. Der detaillierte PDF-Report nach Double-Opt-in listet jeden Broken Link mit Quellseite, Anchor-Text, HTTP-Status und konkreter Fix-Empfehlung — typischerweise 50-200 Einträge auf einer mittelgroßen Site, sortiert nach Traffic-Impact.' %>
+              ? 'The result shows broken links, warnings and the most affected source pages. Start with links that customers need to reach your offer or contact form.'
+              : 'Das Ergebnis nennt defekte Links, Warnungen und die am stärksten betroffenen Quellseiten. Prüfe zuerst die Links, über die Kunden dein Angebot oder Kontaktformular erreichen.' %>
           </p>
         </article>
       </div>
     </section>
 
-    <section class="wt-section">
-      <div class="wt-shell">
-        <article class="wt-panel">
-          <h2><%= isEn ? 'What clients say' : 'Was Kunden sagen' %></h2>
-          <div class="wt-reviews-grid">
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“The broken links scan surfaced 38 dead outbound references we had no idea about. Cleaning them up noticeably improved organic trust signals.”'
-                : '„Der Broken-Links-Scan hat 38 tote externe Verweise gefunden, von denen wir nichts wussten. Das Aufräumen hat die organischen Trust-Signale spürbar verbessert."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“Very thorough scan, clear priorities. Our content team actually uses the PDF as a working backlog.”'
-                : '„Sehr gründlicher Scan, klare Prioritäten. Unser Content-Team nutzt das PDF tatsächlich als Arbeits-Backlog."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“Fast and precise — a full SaaS-tool replacement for free. Very recommended.”'
-                : '„Schnell und präzise — ersetzt bei uns ein kostenpflichtiges SaaS-Tool. Sehr empfehlenswert."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-          </div>
-          <p class="wt-reviews-link">
-            <a href="https://www.google.com/search?q=komplett+webdesign+bewertungen" target="_blank" rel="noopener">
-              <i class="fa-brands fa-google"></i>
-              <%= isEn ? 'Read all Google reviews' : 'Alle Google-Bewertungen lesen' %>
-            </a>
-          </p>
-        </article>
-      </div>
-    </section>
+    <%- include('partials/tester-audit-example', { isEn }) %>
 
     <section class="wt-section">
       <div class="wt-shell">
@@ -239,7 +181,7 @@
               : 'Wir helfen dir, technische Blocker zu beheben, Content-Struktur zu verbessern und die Suchsichtbarkeit Schritt für Schritt zu erhöhen.' %>
           </p>
           <div class="wt-result-meta">
-            <a class="btn btn-primary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>" data-tester-cta="broken" data-tester-action="contact" data-broken-links-cta="primary">
+            <a class="btn btn-primary" href="<%= isEn ? '/en/kontakt' : '/kontakt' %>?projektart=website-audit" data-tester-cta="broken" data-tester-action="contact" data-broken-links-cta="primary">
               <i class="fa-solid fa-paper-plane"></i>
               <%= isEn ? 'Request website consultation' : 'Website-Beratung anfragen' %>
             </a>

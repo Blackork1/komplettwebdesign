@@ -1,4 +1,5 @@
 import test from 'node:test';
+import ejs from 'ejs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -44,9 +45,12 @@ test('Nach dem Ergebnis stehen vier getrennte Wege bereit', () => {
     '/',
     '/kontakt?projektart=website-audit'
   ];
+  const german = ejs.render(journeyPartial, { isEn: false });
+  const english = ejs.render(journeyPartial, { isEn: true });
   for (const href of expectedLinks) {
-    assert.match(journeyPartial, new RegExp(`href="${href.replace('?', '\\?')}"`));
+    assert.ok(german.includes(`href="${href}"`), href);
   }
+  assert.ok(english.includes('href="/en/kontakt?projektart=website-audit"'));
   assert.match(journeyPartial, /Selbst umsetzen/);
   assert.match(journeyPartial, /Website umfassend prüfen/);
   assert.match(journeyPartial, /Website neu aufbauen/);

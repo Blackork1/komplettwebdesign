@@ -182,42 +182,7 @@
       </div>
     </section>
 
-    <section class="wt-section">
-      <div class="wt-shell">
-        <article class="wt-panel">
-          <h2><%= isEn ? 'What clients say' : 'Was Kunden sagen' %></h2>
-          <div class="wt-reviews-grid">
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“The meta audit surfaced 14 concrete fixes we rolled out in one morning. Social CTR doubled within a week.”'
-                : '„Die Meta-Analyse hat 14 konkrete Fixes aufgezeigt, die wir an einem Vormittag umgesetzt haben. Social-CTR hat sich innerhalb einer Woche verdoppelt."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“Very precise, no filler. We finally understood why our titles were being rewritten by Google.”'
-                : '„Sehr präzise, kein Blabla. Wir haben endlich verstanden, warum Google unsere Titles umgeschrieben hat."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-            <figure class="wt-review">
-              <div class="wt-review-stars" aria-label="5 of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <blockquote><%= isEn
-                ? '“The canonical / noindex audit alone saved us a whole SEO disaster after a CMS migration.”'
-                : '„Allein der Canonical/Noindex-Check hat uns nach einem CMS-Umzug ein SEO-Desaster erspart."' %></blockquote>
-              <figcaption><%= isEn ? 'Verified Google review' : 'Verifizierte Google-Bewertung' %></figcaption>
-            </figure>
-          </div>
-          <p class="wt-reviews-link">
-            <a href="https://www.google.com/search?q=komplett+webdesign+bewertungen" target="_blank" rel="noopener">
-              <i class="fa-brands fa-google"></i>
-              <%= isEn ? 'Read all Google reviews' : 'Alle Google-Bewertungen lesen' %>
-            </a>
-          </p>
-        </article>
-      </div>
-    </section>
+    <%- include('partials/tester-audit-example', { isEn }) %>
 
     <section class="wt-section">
       <div class="wt-shell">
