@@ -52,30 +52,33 @@ test('seo landing hero CSS applies service images with browser-safe longhands', 
   assert.match(source, /\.seo-landing\s+\.seo-landing__hero\.unified-hero\.has-service-hero-image\s*{[^}]*background-image:[^}]*!important/s);
 });
 
-test('generic Leistung hero CSS overrides the shared unified hero background for service images', () => {
-  const source = readFileSync(new URL('../public/leistungen.css', import.meta.url), 'utf8');
-
-  assert.match(source, /\.leistungen-page\s+\.leistungen-service-hero\.unified-hero\[style\*="--service-hero-image"\]\s*{[^}]*background-image:[^}]*var\(--service-hero-image\)[^}]*!important/s);
-  assert.match(source, /\.leistungen-page\s+\.leistungen-service-hero\.unified-hero\[style\*="--service-hero-image"\]\s*{[^}]*background-size:\s*cover,\s*cover/s);
-});
-
-test('service templates render a dynamic hero background image hook', () => {
-  const templatePaths = [
-    '../views/seo_landing/show.ejs',
-    '../views/leistungen/show.ejs',
-    '../views/static/local-seo-berlin.ejs',
-    '../views/static/website-wartung-berlin.ejs',
-    '../views/static/zusatzleistungen-webdesign.ejs',
-    '../views/static/laufende-kosten-website.ejs'
-  ];
-
-  for (const templatePath of templatePaths) {
-    const source = readFileSync(new URL(templatePath, import.meta.url), 'utf8');
-    assert.match(source, /heroImage/, `${templatePath} does not receive or render heroImage`);
-    assert.match(source, /--service-hero-image/, `${templatePath} does not expose the hero background CSS variable`);
+test('Alle elf Leistungseinstiege liefern passende Bildgrößen, bedienbare Kurzüberblicke und Seitennavigation', async () => {
+  const { withServiceHeroImage } = await import('../data/serviceHeroImages.js');
+  const { default: ejs } = await import('ejs');
+  const { load } = await import('cheerio');
+  for (const [path, src] of Object.entries(expectedHeroImages)) {
+    const page = withServiceHeroImage({ canonicalPath: path, slug: path.split('/').at(-1), services: [{}], faqItems: [{}] });
+    const html = await ejs.renderFile('views/partials/leistungseinstieg.ejs', {
+      page, heading: 'Eine Leistung', lead: 'Einführung', panel: { title: 'Kurzüberblick', items: ['Enthalten'] },
+      actions: [{ label: 'Anfragen', href: '/kontakt?projektart=website-audit' }],
+      tracking: { names: ['projekt_anfragen'], location: 'einstieg' }
+    });
+    const $ = load(html);
+    assert.equal($('h1').text(), 'Eine Leistung');
+    assert.equal($('details summary').length, 1);
+    assert.equal($('details li').text(), 'Enthalten');
+    const cta = $('.service-intro__primary');
+    assert.equal(cta.attr('href'), '/kontakt?projektart=website-audit');
+    assert.equal(cta.attr('data-cta-name'), 'projekt_anfragen');
+    assert.equal($('nav li[aria-current=page]').text(), page.serviceNavigation.label);
+    assert.ok($('nav[aria-label="Auf dieser Seite"] a').length >= 2, path);
+    const img = $('summary img');
+    assert.equal(img.attr('src'), src);
+    assert.ok(+img.attr('width') > 0 && +img.attr('height') > 0);
+    for (const width of [256, 720]) {
+      const small = src.replace('.webp', '-' + width + '.webp');
+      assert.ok(img.attr('srcset').includes(small + ' ' + width + 'w'));
+      assert.ok(existsSync(new URL('../public' + small, import.meta.url)));
+    }
   }
-
-  const overviewSource = readFileSync(new URL('../views/static/leistungen.ejs', import.meta.url), 'utf8');
-  assert.match(overviewSource, /heroImage/);
-  assert.match(overviewSource, /<img src="<%= heroImage\.src %>" alt="<%= heroImage\.alt %>"/);
 });

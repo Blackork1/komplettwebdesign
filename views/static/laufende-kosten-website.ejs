@@ -53,43 +53,12 @@
 <body class="service-page service-page--running-costs running-costs-page">
   <%- include('../partials/header') %>
 
-  <main>
-    <section id="hero" class="service-hero running-costs-hero <%= page.heroImage?.src ? 'has-service-hero-image' : '' %>"<% if (page.heroImage?.src) { %> style="--service-hero-image: url('<%= page.heroImage.src %>');"<% } %>>
-      <div class="service-shell running-costs-shell">
-        <nav class="running-costs-breadcrumbs service-hero-breadcrumbs unified-hero__breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Startseite</a></li>
-            <li><a href="/leistungen">Leistungen</a></li>
-            <li aria-current="page">Laufende Website-Kosten</li>
-          </ol>
-        </nav>
-
-        <div class="service-hero__grid running-costs-hero-grid">
-          <div>
-            <p class="running-costs-kicker home-hero-reveal home-hero-reveal--support animate-on-scroll"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><%= page.hero.eyebrow %></p>
-            <h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%= page.h1 %></h1>
-            <p class="running-costs-hero-lead home-hero-reveal home-hero-reveal--support animate-on-scroll"><%= page.hero.lead %></p>
-            <div class="service-hero__actions running-costs-hero-actions">
-              <a class="btn btn-primary home-hero-reveal home-hero-reveal--actions animate-on-scroll" href="<%= page.hero.primaryCta.url %>" data-track="cta" data-cta-name="running_costs_hero_contact" data-cta-location="running_costs_hero">
-                <%= page.hero.primaryCta.label %>
-              </a>
-              <a class="btn btn-secondary home-hero-reveal home-hero-reveal--actions animate-on-scroll" href="<%= page.hero.secondaryCta.url %>" data-track="cta" data-cta-name="running_costs_hero_packages" data-cta-location="running_costs_hero">
-                <%= page.hero.secondaryCta.label %>
-              </a>
-            </div>
-          </div>
-
-          <aside class="running-costs-hero-panel home-hero-reveal home-hero-reveal--visual animate-on-scroll" aria-label="Kurzüberblick">
-            <h2>Was du hier einordnen kannst</h2>
-            <div class="running-costs-mini-list">
-              <div><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Welche Kosten einmalig zum Website-Projekt gehören.</span></div>
-              <div><i class="fa-solid fa-server" aria-hidden="true"></i><span>Welche Betriebskosten nach dem Launch entstehen können.</span></div>
-              <div><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>Welche externen Dienste besser direkt über dich laufen.</span></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
+  <main id="main-content" class="service-catalog">
+    <%- include('../partials/leistungseinstieg', {
+      heading: page.h1, lead: page.hero.lead, panel: { title: 'Welche Kosten fallen an?', items: ['Einmalige Kosten für die Erstellung.', 'Laufende Kosten nach dem Start deiner Website.', 'Externe Dienste, die du direkt buchen kannst.'] },
+      actions: [page.hero.primaryCta, page.hero.secondaryCta],
+      tracking: { location: 'running_costs_hero', names: ['running_costs_hero_contact', 'running_costs_hero_packages'] }
+    }) %>
 
     <section id="intro" class="running-costs-section">
       <div class="running-costs-shell animate-on-scroll">

@@ -2,7 +2,7 @@ import { MARKETING_IMAGES } from './marketingImages.js';
 
 export const leistungenOverviewPage = Object.freeze({
   // Stand der Inhalte, sichtbar am Seitenende („Stand: …“). Bei inhaltlichen Änderungen anpassen.
-  updatedIso: '2026-10-25',
+  updatedIso: '2026-11-28',
   canonicalPath: '/leistungen',
   title: 'Webdesign-Leistungen im Überblick | Komplett Webdesign',
   description:
@@ -11,14 +11,14 @@ export const leistungenOverviewPage = Object.freeze({
   hero: Object.freeze({
     eyebrow: 'Webdesign-Leistungen',
     lead:
-      'Hier findest du die wichtigsten Leistungen rund um individuelle Websites für kleine Unternehmen, Selbstständige und lokale Dienstleister in Berlin und Brandenburg.',
+      'Was braucht deine Website? Vergleiche Webdesign, Relaunch, Sichtbarkeit und laufende Betreuung für deinen Betrieb in Berlin oder Brandenburg.',
     answer:
       'Die Übersicht hilft dir, Webdesign, Relaunch, Local SEO, Landingpages, Website-Audit, Wartung, Zusatzleistungen und laufende Kosten sauber einzuordnen.',
     primaryCta: Object.freeze({ label: 'Projekt anfragen', url: '/kontakt?projektart=webdesign' }),
     secondaryCta: Object.freeze({ label: 'Pakete ansehen', url: '/pakete' })
   }),
   panel: Object.freeze({
-    title: 'Sauber eingeordnet statt alles pauschal',
+    title: 'Wie setzen sich die Leistungen zusammen?',
     text:
       'Nicht jede Website braucht jede Zusatzleistung. Deshalb werden Paketumfang, Erweiterungen und laufende Kosten vor der Umsetzung getrennt betrachtet.',
     items: Object.freeze([
@@ -91,6 +91,7 @@ export const leistungenOverviewPage = Object.freeze({
       items: Object.freeze([
         Object.freeze({ title: 'Webdesign Berlin', href: '/', text: 'Website-Struktur, Gestaltung und Umsetzung gemeinsam planen.' }),
         Object.freeze({ title: 'Pakete & Preise', href: '/pakete', text: 'Start, Business, Wachstum und Individuell vergleichen.' }),
+        Object.freeze({ title: 'Budgetplaner', href: '/webdesign-berlin/kosten-preise-pakete', text: 'Erstellung und Wartung für dein erstes Jahr berechnen.' }),
         Object.freeze({ title: 'Landingpage', href: '/leistungen/landingpage-erstellen-lassen', text: 'Eine fokussierte Seite für ein Angebot oder eine Kampagne erstellen.' })
       ])
     }),
@@ -121,6 +122,7 @@ export const leistungenOverviewPage = Object.freeze({
       items: Object.freeze([
         Object.freeze({ title: 'Website-Wartung', href: '/leistungen/website-wartung', text: 'Prüfungen, Backups und Support im vereinbarten Umfang.' }),
         Object.freeze({ title: 'Zusatzleistungen', href: '/leistungen/zusatzleistungen-webdesign', text: 'Neue Funktionen oder Inhalte separat ergänzen.' }),
+        Object.freeze({ title: 'Rechtliches & Sicherheit', href: '/leistungen/rechtliches-sicherheit', text: 'Die technische Einbindung von Datenschutz, Einwilligungen und Backups klären.' }),
         Object.freeze({ title: 'Laufende Kosten', href: '/leistungen/laufende-kosten-website', text: 'Hosting, Domain, E-Mail, Tools und Wartung einordnen.' })
       ])
     })

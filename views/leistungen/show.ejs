@@ -147,15 +147,6 @@
 <%- include('../partials/header') %>
 
 <%
-  const serviceHeroKickers = {
-    'design-ux-ui': { icon: 'fa-arrows-rotate', label: 'Website-Relaunch' },
-    'seo-sichtbarkeit-einsteiger': { icon: 'fa-magnifying-glass-location', label: 'Lokale Sichtbarkeit' },
-    'responsives-design-mobile': { icon: 'fa-mobile-screen-button', label: 'Mobile Nutzerführung' },
-    'domain-hosting-technik': { icon: 'fa-server', label: 'Technische Grundlage' },
-    'inhalte-texte-content': { icon: 'fa-file-lines', label: 'Website-Inhalte' },
-    'rechtliches-sicherheit': { icon: 'fa-shield-halved', label: 'Technik & Vertrauen' },
-    'kosten-preise-pakete': { icon: 'fa-euro-sign', label: 'Kostenklarheit' }
-  };
   const serviceHeroPanels = {
     'design-ux-ui': {
       title: 'Was du realistisch bekommst',
@@ -231,57 +222,20 @@
       { icon: 'fa-comments', text: 'Klare Anfragewege und nächste Schritte sichtbar machen.' }
     );
   }
-  const serviceHeroKicker = serviceHeroKickers[pageSlug] || { icon: 'fa-layer-group', label: 'Leistung' };
   const serviceHeroPanel = serviceHeroPanels[pageSlug] || {
     title: 'Was du realistisch bekommst',
     text: page.answerBlock || 'Die Leistung wird mit klarem Umfang geplant. Ich ordne Ziele, Inhalte und technische Anforderungen vor der Umsetzung nachvollziehbar ein.',
     items: fallbackPanelItems.slice(0, 3)
   };
-  const heroImage = page.heroImage || null;
 %>
-<main class="service-page service-page--leistungen leistungen-page">
+<main class="service-page service-page--leistungen leistungen-page<%= isPricePage ? '' : ' service-catalog' %>" id="main-content">
   <% if (showBudget) { %>
   <%- include('../partials/website-budget', { budget: websiteBudget, heading: page.hero.title, intro: page.hero.subtitle }) %>
   <% } else { %>
-  <section class="service-hero hero leistungen-service-hero unified-hero"<% if (heroImage?.src) { %> style="--service-hero-image: url('<%= heroImage.src %>');"<% } %>>
-    <div class="service-shell leistungen-hero-shell">
-      <div class="service-hero__grid leistungen-hero-grid unified-hero__grid">
-        <div class="hero-content unified-hero__copy">
-          <nav class="service-hero-breadcrumbs unified-hero__breadcrumbs" aria-label="Breadcrumb">
-            <ol>
-              <li><a href="/">Startseite</a></li>
-              <li><a href="<%= parentBreadcrumb.href %>"><%= parentBreadcrumb.label %></a></li>
-              <li aria-current="page"><%- safeHtml(page.title) %></li>
-            </ol>
-          </nav>
-          <p class="service-kicker leistungen-service-kicker service-hero-kicker home-hero-reveal home-hero-reveal--support animate-on-scroll"><i class="fa-solid <%= serviceHeroKicker.icon %>" aria-hidden="true"></i><%= serviceHeroKicker.label %></p>
-          <h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%= page.hero.title %></h1>
-
-          <% if (page.hero.subtitle) { %>
-          <p class="hero-subtitle unified-hero__lead home-hero-reveal home-hero-reveal--support animate-on-scroll"><%= page.hero.subtitle %></p>
-          <% } %>
-          <% if (page.ctaVariants && page.ctaVariants.length) { %>
-          <div class="service-hero__actions hero-cta-variants unified-hero__actions" aria-label="Anfrageoptionen">
-            <% page.ctaVariants.filter(item => item.href !== '#budgetplaner').forEach(function(item, index) { %>
-            <a href="<%= item.href %>" class="btn <%= index === 0 ? 'btn-primary' : 'btn-secondary' %> home-hero-reveal home-hero-reveal--actions animate-on-scroll"><%= item.label %></a>
-            <% }) %>
-          </div>
-          <% } %>
-        </div>
-        <aside class="service-hero__panel leistungen-hero-panel unified-hero__panel" aria-label="Kurzüberblick">
-          <div class="leistungen-hero-panel__reveal home-hero-reveal home-hero-reveal--visual animate-on-scroll">
-            <h2><%= serviceHeroPanel.title %></h2>
-            <p><%= serviceHeroPanel.text %></p>
-            <div class="leistungen-hero-mini-list">
-              <% serviceHeroPanel.items.forEach(function(item) { %>
-              <div><i class="fa-solid <%= item.icon %>" aria-hidden="true"></i><span><%= item.text %></span></div>
-              <% }) %>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
+  <%- include('../partials/leistungseinstieg', {
+    heading: page.hero.title, lead: page.hero.subtitle, panel: serviceHeroPanel,
+    actions: (page.ctaVariants || []).filter(item => item.href !== '#budgetplaner')
+  }) %>
 
   <% } %>
 
@@ -559,7 +513,7 @@
 
     <!-- Description / Einleitungstexte -->
     <% if (page.description && page.description.length) { %>
-    <section class="services-intro">
+    <section class="services-intro" id="leistungsumfang">
       <h2>Unsere Leistungen im Detail</h2>
       <% page.description.forEach(function(paragraph) { %>
       <p><%= paragraph %></p>
@@ -569,16 +523,16 @@
 
     <!-- Services Grid (Akkordeon) -->
     <% if (page.services && page.services.length) { %>
-    <section class="services-grid">
+    <section class="services-grid"<% if (!page.description?.length) { %> id="leistungsumfang"<% } %>>
       <% page.services.forEach(function(service) { %>
-      <div class="service-item">
-        <div class="service-header">
+      <details class="service-item" name="leistungsdetails">
+        <summary class="service-header">
           <% if (service.icon) { %>
           <i class="fas <%= service.icon %> service-icon"></i>
           <% } %>
           <span class="service-title"><%= service.title %></span>
-          <i class="fas fa-chevron-down expand-indicator"></i>
-        </div>
+          <i class="fas fa-chevron-down expand-indicator" aria-hidden="true"></i>
+        </summary>
         <div class="service-content">
           <% if (service.intro) { %>
           <p><%= service.intro %></p>
@@ -594,7 +548,7 @@
           </ul>
           <% } %>
         </div>
-      </div>
+      </details>
       <% }) %>
     </section>
     <% } %>
@@ -641,7 +595,7 @@
     <% } %>
 
     <% if (page.internalLinks && page.internalLinks.length) { %>
-    <section class="context-links" aria-labelledby="context-links-title">
+    <section class="context-links" id="weitere-schritte" aria-labelledby="context-links-title">
       <h2 id="context-links-title">Passende nächste Schritte</h2>
       <ul>
         <% page.internalLinks.forEach(function(linkItem) { %>
@@ -652,7 +606,7 @@
     <% } %>
 
     <% if (page.faqItems && page.faqItems.length) { %>
-    <section class="service-faq" aria-labelledby="service-faq-title">
+    <section class="service-faq" id="faq" aria-labelledby="service-faq-title">
       <h2 id="service-faq-title">Häufige Fragen</h2>
       <% page.faqItems.forEach(function(item, index) { %>
       <details <%= index === 0 ? 'open' : '' %>>
@@ -681,35 +635,7 @@
   </div>
 </main>
 
-<script>
-  // Toggle service items (Akkordeon)
-  document.querySelectorAll(".service-item").forEach((item) => {
-    item.addEventListener("click", function(e) {
-      if (e.target.tagName === "A" || e.target.closest("a")) return;
 
-      const wasActive = this.classList.contains("active");
-
-      document.querySelectorAll(".service-item").forEach((other) => {
-        other.classList.remove("active");
-      });
-
-      if (!wasActive) {
-        this.classList.add("active");
-      }
-    });
-  });
-
-  // Hover-Effekt für Hero-Icons
-  document.querySelectorAll(".hero-icon-item").forEach((item) => {
-    item.addEventListener("mouseenter", function() {
-      this.classList.add("is-hovered");
-    });
-
-    item.addEventListener("mouseleave", function() {
-      this.classList.remove("is-hovered");
-    });
-  });
-</script>
 
 <% if (showBudget) { %><script type="module" src="<%= typeof asset === 'function' ? asset('js/website-budget.js') : '/js/website-budget.js' %>"></script><% } %>
 <%- include('../partials/footer') %>

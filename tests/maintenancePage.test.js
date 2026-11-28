@@ -102,7 +102,7 @@ test('maintenance FAQ, route, template, CTA, footer and sitemap are wired to the
   assert.match(templateSource, /FAQPage/);
   assert.match(templateSource, /BreadcrumbList/);
   assert.match(templateSource, /Service/);
-  assert.match(templateSource, /<h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%=\s*page\.h1\s*%><\/h1>/);
+  assert.match(templateSource, /heading: page\.h1, lead: page\.hero\.lead/);
   assert.equal(ctas.maintenanceRequest.url, '/kontakt?projektart=website-wartung');
   assert.ok(
     INDEXABLE_STATIC_ROUTES.some((route) => route.path === '/leistungen/website-wartung'),

@@ -291,11 +291,11 @@ const SERVICE_PAGE_OVERRIDES = {
       { label: 'Start-Paket ansehen', href: '/pakete/start' }
     ],
     proofBlock: {
-      title: 'Proof: Mobile Fokus mit messbaren Leitplanken',
+      title: 'Was ich auf dem Smartphone prüfe',
       text: 'Wir optimieren mobile Seitenführung mit klarer Struktur, kurzen Kontaktwegen und sauberer Technik. Das zahlt direkt auf Core Web Vitals, Usability und Conversion ein.'
     },
     trustBlock: {
-      title: 'Lokaler Vertrauensfaktor Berlin',
+      title: 'Wie Kunden unterwegs Kontakt aufnehmen',
       text: 'In Berliner Suchsituationen wird meist mobil verglichen. Deshalb priorisieren wir Mobile-UX so, dass Leistungen, Preise und Kontaktoptionen in jedem Bezirk direkt erfassbar sind.'
     },
     faqItems: [
@@ -393,11 +393,11 @@ const SERVICE_PAGE_OVERRIDES = {
       { label: 'Business-Paket ansehen', href: '/pakete/business' }
     ],
     proofBlock: {
-      title: 'Proof: Content mit klarer Wirkung',
+      title: 'Woran du gute Website-Texte erkennst',
       text: 'Wir schreiben nicht für Klicks allein, sondern für Kontaktanfragen: klare Leistungsargumente, präzise CTAs und eine Struktur, die in jedem Schritt auf die nächste Handlung einzahlt.'
     },
     trustBlock: {
-      title: 'Lokaler Vertrauensfaktor Berlin',
+      title: 'Wie lokale Kunden dein Angebot finden',
       text: 'Unsere Texte sind auf Berliner Zielgruppen und Suchverhalten abgestimmt, damit deine Leistungen in Bezirken wie Mitte, Kreuzberg oder Prenzlauer Berg verständlich und glaubwürdig wirken.'
     },
     faqItems: [
@@ -448,7 +448,7 @@ const SERVICE_PAGE_OVERRIDES = {
       text: 'Ich prüfe, welche technischen Bausteine für dein Setup nötig sind: TLS, Backups, Spam-Schutz, Consent-Einbindung und saubere Plätze für bereitgestellte Rechtstexte.'
     },
     trustBlock: {
-      title: 'Lokaler Vertrauensfaktor Berlin',
+      title: 'Wer sich um die Rechtstexte kümmert',
       text: 'Du bekommst eine nachvollziehbare technische Umsetzung. Rechtliche Inhalte kommen von dir oder einer passenden Rechtsquelle und werden nicht als Beratung ersetzt.'
     },
     faqItems: [

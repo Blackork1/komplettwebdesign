@@ -25,7 +25,6 @@ const heroTemplates = [
   'views/package_detail.ejs',
   'views/test.ejs',
   'views/about.ejs',
-  'views/leistungen/show.ejs',
   'views/seo_landing/show.ejs'
 ];
 
@@ -107,31 +106,13 @@ test('unified hero css contains readability and page-specific hero guards', () =
   assert.match(css, /\.about-portrait-card/);
 });
 
-test('leistungen and tester service heroes use the blue unified service hero system', () => {
-  const leistungen = read('views/leistungen/show.ejs');
-  const leistungenCss = read('public/leistungen.css');
-  const unifiedHeroCss = read('public/unified-hero.css');
+test('tester service heroes use the blue unified service hero system', () => {
   const testerTemplates = [
     'views/seo_tester.ejs',
     'views/geo_tester.ejs',
     'views/broken_links_tester.ejs',
     'views/meta_tester.ejs'
   ];
-
-  assert.match(leistungen, /class="service-hero\s+hero\s+leistungen-service-hero\s+unified-hero"/);
-  assert.match(leistungen, /class="service-hero__grid\s+leistungen-hero-grid\s+unified-hero__grid"/);
-  assert.match(leistungen, /class="service-hero__panel\s+leistungen-hero-panel\s+unified-hero__panel"/);
-  assert.match(leistungen, /class="service-hero__actions\s+hero-cta-variants\s+unified-hero__actions"/);
-  assert.doesNotMatch(leistungen, /class="hero-answer\s+unified-hero__lead"/);
-  assert.doesNotMatch(leistungen, /<div class="hero-icons"/);
-  assert.match(leistungen, /class="leistungen-answer-summary"/);
-  assert.doesNotMatch(leistungen, /\.hero\s*\{[\s\S]*?background:\s*linear-gradient\(135deg,\s*var\(--wd-accent\)/);
-  assert.match(leistungenCss, /\.leistungen-service-hero\s*\{[\s\S]*?linear-gradient\(135deg,\s*#08253f 0%,\s*#123a5a 58%,\s*#245a7d 100%\)/);
-  assert.match(leistungenCss, /\.leistungen-service-hero\s*\{[\s\S]*?min-height:\s*100vh;[\s\S]*?min-height:\s*100svh;/);
-  assert.match(leistungenCss, /\.leistungen-page\s+\.leistungen-service-hero\.unified-hero\s*\{[\s\S]*?linear-gradient\(135deg,\s*#08253f 0%,\s*#123a5a 58%,\s*#245a7d 100%\)\s*!important/);
-  assert.match(leistungenCss, /\.leistungen-page\s+\.leistungen-service-hero\.unified-hero\s*\{[\s\S]*?min-height:\s*100vh\s*!important;[\s\S]*?min-height:\s*100svh\s*!important;/);
-  assert.match(leistungenCss, /\.seo-landing__hero\s*\{[\s\S]*?linear-gradient\(135deg,\s*#08253f 0%,\s*#123a5a 58%,\s*#245a7d 100%\)/);
-  assert.match(unifiedHeroCss, /\.seo-landing\s+\.seo-landing__hero\.unified-hero\s*\{[\s\S]*?linear-gradient\(135deg,\s*#08253f 0%,\s*#123a5a 58%,\s*#245a7d 100%\)/);
 
   for (const template of testerTemplates) {
     const source = read(template);
@@ -144,26 +125,9 @@ test('leistungen and tester service heroes use the blue unified service hero sys
   }
 });
 
-test('leistung heroes use a shared leistungen breadcrumb, kicker and right-side summary panel', () => {
-  const leistungen = read('views/leistungen/show.ejs');
-  const seoLanding = read('views/seo_landing/show.ejs');
-
-  assert.match(leistungen, /isPricePage\s*\?\s*\{\s*label:\s*'Webdesign Berlin',\s*href:\s*'\/'\s*\}/);
-  assert.match(leistungen, /:\s*\{\s*label:\s*'Leistungen',\s*href:\s*'\/leistungen'\s*\}/);
-  assert.match(leistungen, /<li><a href="<%=\s*parentBreadcrumb\.href\s*%>"><%=\s*parentBreadcrumb\.label\s*%><\/a><\/li>/);
-  assert.match(leistungen, /class="service-kicker\s+leistungen-service-kicker/);
-  assert.match(leistungen, /class="leistungen-hero-mini-list"/);
-  assert.doesNotMatch(leistungen, /<li><a href="\/webdesign-berlin">Webdesign Berlin<\/a><\/li>/);
-  assert.doesNotMatch(leistungen, /leistungen-panel-label/);
-
-  assert.match(seoLanding, /<p class="service-kicker\s+seo-landing__hero-kicker/);
-  assert.match(seoLanding, /class="seo-landing__hero-mini-list"/);
-  assert.doesNotMatch(seoLanding, /seo-landing__panel-label/);
-
-  for (const template of staticServiceTemplates) {
-    const source = read(template);
-    assert.match(source, /<li><a href="\/leistungen">Leistungen<\/a><\/li>/, `${template} needs Leistungen breadcrumb parent`);
-    assert.doesNotMatch(source, /<ul class="(?:local-seo|running-costs|maintenance|add-ons)-highlights">/, `${template} still has hero highlights`);
+test('Leistungsseiten verwenden für Anfrage, Navigation und Kurzüberblick dieselbe Vorlage', () => {
+  for (const template of [...staticServiceTemplates, 'views/static/leistungen.ejs', 'views/leistungen/show.ejs', 'views/seo_landing/show.ejs']) {
+    assert.match(read(template), /include\('\.\.\/partials\/leistungseinstieg'/, template);
   }
 });
 

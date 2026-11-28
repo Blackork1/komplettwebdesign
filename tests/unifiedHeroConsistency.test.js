@@ -43,8 +43,6 @@ test('core marketing templates opt into the shared hero surface', () => {
     files.packagesList,
     files.packageDetail,
     files.websiteTester,
-    files.leistungenOverview,
-    files.leistungenShow,
     files.seoLanding
   ].forEach((source) => {
     assert.match(source, /unified-hero/);
@@ -71,14 +69,6 @@ test('shared hero css uses the brand palette and protects long h1 text from clip
 test('shared unified heroes can use the homepage reveal sequence', () => {
   const css = readFileSync(new URL('../public/unified-hero.css', import.meta.url), 'utf8');
 
-  assert.match(files.leistungenOverview, /class="[^"]*home-hero-reveal home-hero-reveal--h1 animate-on-scroll[^"]*"/);
-  assert.match(files.leistungenOverview, /class="btn btn-primary home-hero-reveal home-hero-reveal--actions animate-on-scroll"/);
-  assert.match(files.leistungenOverview, /class="leistungen-hero-panel__reveal home-hero-reveal home-hero-reveal--visual animate-on-scroll"/);
-
-  assert.match(files.leistungenShow, /class="[^"]*home-hero-reveal home-hero-reveal--h1 animate-on-scroll[^"]*"/);
-  assert.match(files.leistungenShow, /class="btn <%= index === 0 \? 'btn-primary' : 'btn-secondary' %> home-hero-reveal home-hero-reveal--actions animate-on-scroll"/);
-  assert.match(files.leistungenShow, /class="leistungen-hero-panel__reveal home-hero-reveal home-hero-reveal--visual animate-on-scroll"/);
-
   assert.match(files.referencesIndex, /id="references-title" class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"/);
   assert.match(files.referencesIndex, /class="references-actions unified-hero__actions home-hero-reveal home-hero-reveal--actions animate-on-scroll"/);
   assert.match(files.referencesIndex, /class="references-hero__panel unified-hero__panel home-hero-reveal home-hero-reveal--visual animate-on-scroll"/);
@@ -92,12 +82,6 @@ test('shared unified heroes can use the homepage reveal sequence', () => {
   assert.match(files.seoLanding, /class="[^"]*seo-landing__hero-kicker[^"]*home-hero-reveal home-hero-reveal--support animate-on-scroll[^"]*"/);
   assert.match(files.seoLanding, /<h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll">/);
   assert.match(files.seoLanding, /class="seo-landing__hero-panel-reveal home-hero-reveal home-hero-reveal--visual animate-on-scroll"/);
-
-  [files.localSeo, files.maintenance, files.addOns, files.runningCosts].forEach((source) => {
-    assert.match(source, /<h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll">/);
-    assert.match(source, /class="btn btn-primary home-hero-reveal home-hero-reveal--actions animate-on-scroll"/);
-    assert.match(source, /home-hero-reveal home-hero-reveal--visual animate-on-scroll/);
-  });
 
   assert.match(css, /:is\(\.unified-hero,\s*\.service-hero\)\s+\.home-hero-reveal\.animate-on-scroll\s*\{[\s\S]*?transition-delay:\s*var\(--home-hero-reveal-delay,\s*0ms\);/);
   assert.match(css, /:is\(\.unified-hero,\s*\.service-hero\)\s+\.home-hero-reveal--support\s*\{[\s\S]*?--home-hero-reveal-delay:\s*180ms;/);

@@ -87,7 +87,7 @@ test('running costs route, template, CTA and sitemap policy are wired to the can
   assert.match(templateSource, /running-costs-page/);
   assert.match(templateSource, /FAQPage/);
   assert.match(templateSource, /BreadcrumbList/);
-  assert.match(templateSource, /<h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%=\s*page\.h1\s*%><\/h1>/);
+  assert.match(templateSource, /heading: page\.h1, lead: page\.hero\.lead/);
   assert.doesNotMatch(templateSource, /running-costs-btn/);
   assert.match(templateSource, /class="btn btn-secondary"/);
   assert.equal(ctas.runningCosts.url, '/leistungen/laufende-kosten-website');

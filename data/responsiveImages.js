@@ -1,6 +1,61 @@
 // Kleinere Varianten großer Bilder für srcset, damit Handys nicht die Desktop-Datei laden.
 // Schlüssel: Bildpfad im src-Attribut. Werte: [Breite in Pixeln, Datei], aufsteigend.
 export const RESPONSIVE_IMAGES = Object.freeze({
+  '/images/leistungen/inhalte-texte-content-hero.webp': [
+    [256, '/images/leistungen/inhalte-texte-content-hero-256.webp'],
+    [720, '/images/leistungen/inhalte-texte-content-hero-720.webp'],
+    [1600, '/images/leistungen/inhalte-texte-content-hero.webp']
+  ],
+  '/images/leistungen/landingpage-erstellen-lassen-hero.webp': [
+    [256, '/images/leistungen/landingpage-erstellen-lassen-hero-256.webp'],
+    [720, '/images/leistungen/landingpage-erstellen-lassen-hero-720.webp'],
+    [1600, '/images/leistungen/landingpage-erstellen-lassen-hero.webp']
+  ],
+  '/images/leistungen/laufende-kosten-website-hero.webp': [
+    [256, '/images/leistungen/laufende-kosten-website-hero-256.webp'],
+    [720, '/images/leistungen/laufende-kosten-website-hero-720.webp'],
+    [1600, '/images/leistungen/laufende-kosten-website-hero.webp']
+  ],
+  '/images/leistungen/leistungen-uebersicht-hero.webp': [
+    [256, '/images/leistungen/leistungen-uebersicht-hero-256.webp'],
+    [720, '/images/leistungen/leistungen-uebersicht-hero-720.webp'],
+    [1600, '/images/leistungen/leistungen-uebersicht-hero.webp']
+  ],
+  '/images/leistungen/local-seo-hero.webp': [
+    [256, '/images/leistungen/local-seo-hero-256.webp'],
+    [720, '/images/leistungen/local-seo-hero-720.webp'],
+    [1600, '/images/leistungen/local-seo-hero.webp']
+  ],
+  '/images/leistungen/rechtliches-sicherheit-hero.webp': [
+    [256, '/images/leistungen/rechtliches-sicherheit-hero-256.webp'],
+    [720, '/images/leistungen/rechtliches-sicherheit-hero-720.webp'],
+    [1600, '/images/leistungen/rechtliches-sicherheit-hero.webp']
+  ],
+  '/images/leistungen/responsives-design-mobile-hero.webp': [
+    [256, '/images/leistungen/responsives-design-mobile-hero-256.webp'],
+    [720, '/images/leistungen/responsives-design-mobile-hero-720.webp'],
+    [1600, '/images/leistungen/responsives-design-mobile-hero.webp']
+  ],
+  '/images/leistungen/website-audit-hero.webp': [
+    [256, '/images/leistungen/website-audit-hero-256.webp'],
+    [720, '/images/leistungen/website-audit-hero-720.webp'],
+    [1600, '/images/leistungen/website-audit-hero.webp']
+  ],
+  '/images/leistungen/website-relaunch-hero.webp': [
+    [256, '/images/leistungen/website-relaunch-hero-256.webp'],
+    [720, '/images/leistungen/website-relaunch-hero-720.webp'],
+    [1600, '/images/leistungen/website-relaunch-hero.webp']
+  ],
+  '/images/leistungen/website-wartung-hero.webp': [
+    [256, '/images/leistungen/website-wartung-hero-256.webp'],
+    [720, '/images/leistungen/website-wartung-hero-720.webp'],
+    [1600, '/images/leistungen/website-wartung-hero.webp']
+  ],
+  '/images/leistungen/zusatzleistungen-webdesign-hero.webp': [
+    [256, '/images/leistungen/zusatzleistungen-webdesign-hero-256.webp'],
+    [720, '/images/leistungen/zusatzleistungen-webdesign-hero-720.webp'],
+    [1600, '/images/leistungen/zusatzleistungen-webdesign-hero.webp']
+  ],
   '/images/blogW.webp': [
     [720, '/images/blogW-720.webp'],
     [1200, '/images/blogW-1200.webp'],

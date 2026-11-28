@@ -1,0 +1,43 @@
+<%
+  const nav = page.serviceNavigation;
+  const overview = page.canonicalPath === '/leistungen';
+  const picture = page.heroImage;
+%>
+<header id="hero" class="service-intro" aria-labelledby="leistung-titel">
+  <div class="service-intro__shell">
+    <nav class="service-intro__crumb" aria-label="Brotkrumennavigation">
+      <ol>
+        <li><a href="/">Startseite</a></li>
+        <% if (!overview) { %><li><a href="/leistungen">Leistungen</a></li><% } %>
+        <li aria-current="page"><%= nav?.label || heading %></li>
+      </ol>
+    </nav>
+    <div class="service-intro__grid">
+      <div class="service-intro__copy">
+        <h1 id="leistung-titel"><%= heading %></h1>
+        <% if (lead) { %><p class="service-intro__lead"><%= lead %></p><% } %>
+        <div class="service-intro__actions">
+          <% actions.forEach((action, index) => { %>
+          <a class="<%= index === 0 ? 'service-intro__primary' : 'service-intro__secondary' %>" href="<%= action.href || action.url %>"<% if (typeof tracking !== 'undefined' && tracking) { %> data-track="cta" data-cta-name="<%= tracking.names[index] %>" data-cta-location="<%= tracking.location %>"<% } %>><%= action.label %><% if (index === 0) { %><span aria-hidden="true">→</span><% } %></a>
+          <% }) %>
+        </div>
+      </div>
+      <details class="service-brief">
+        <summary>
+          <% if (picture?.src) { %><img src="<%= picture.src %>" alt="" width="<%= picture.width %>" height="<%= picture.height %>"<% if (picture.srcset) { %> srcset="<%= picture.srcset %>" sizes="(max-width: 760px) 90px, (max-width: 1200px) 36vw, 420px"<% } %> fetchpriority="high" loading="eager" decoding="async"><% } %>
+          <span class="service-brief__label"><%= panel.title %><span class="service-brief__toggle" aria-hidden="true"></span></span>
+        </summary>
+        <div class="service-brief__content">
+          <% if (panel.text) { %><p><%= panel.text %></p><% } %>
+          <% if (panel.items?.length) { %><ul><% panel.items.forEach(item => { %><li><%= typeof item === 'string' ? item : item.text %></li><% }) %></ul><% } %>
+        </div>
+      </details>
+    </div>
+    <% if (nav?.links.length) { %>
+    <nav class="service-jumps" aria-label="Auf dieser Seite">
+      <span aria-hidden="true">Auf dieser Seite</span>
+      <ul><% nav.links.forEach(([id, label]) => { %><li><a href="#<%= id %>"><%= label %><span aria-hidden="true">↓</span></a></li><% }) %></ul>
+    </nav>
+    <% } %>
+  </div>
+</header>

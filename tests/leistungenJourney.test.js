@@ -29,12 +29,14 @@ test('die Leistungsübersicht gruppiert vorhandene Angebote nach vier Nutzerziel
   assert.deepEqual(linksByGroup['Neue Website'], [
     '/',
     '/pakete',
+    '/webdesign-berlin/kosten-preise-pakete',
     '/leistungen/landingpage-erstellen-lassen'
   ]);
   assert.ok(linksByGroup['Bestehende Website verbessern'].includes('/leistungen/website-audit'));
   assert.ok(linksByGroup['Bestehende Website verbessern'].includes('/leistungen/website-relaunch'));
   assert.ok(linksByGroup['Sichtbarkeit erhöhen'].includes('/leistungen/local-seo'));
   assert.ok(linksByGroup['Sichtbarkeit erhöhen'].includes('/website-tester'));
+  assert.ok(linksByGroup['Website betreiben'].includes('/leistungen/rechtliches-sicherheit'));
   assert.ok(linksByGroup['Website betreiben'].includes('/leistungen/website-wartung'));
   assert.ok(linksByGroup['Website betreiben'].includes('/leistungen/laufende-kosten-website'));
 });

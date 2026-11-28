@@ -58,45 +58,17 @@
   };
   const structuredDataBlocks = [webPageSchema, serviceSchema, breadcrumbSchema, faqSchema];
 %>
-<%- include('../partials/head', { structuredDataBlocks, canonicalUrl: pageUrl, title: page.title, description: page.description, extraCssAssets: ['leistungen.css'], heroPreloadSrc: page.heroImage?.src }) %>
+<%- include('../partials/head', { structuredDataBlocks, canonicalUrl: pageUrl, title: page.title, description: page.description, extraCssAssets: ['leistungen.css'] }) %>
 
 <body class="service-page service-page--local-seo local-seo-page">
   <%- include('../partials/header') %>
 
-  <main id="main-content">
-    <section class="service-hero local-seo-hero <%= page.heroImage?.src ? 'has-service-hero-image' : '' %>" id="hero"<% if (page.heroImage?.src) { %> style="--service-hero-image: url('<%= page.heroImage.src %>');"<% } %>>
-      <div class="service-shell local-seo-shell">
-        <nav class="local-seo-breadcrumbs service-hero-breadcrumbs unified-hero__breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Startseite</a></li>
-            <li><a href="/leistungen">Leistungen</a></li>
-            <li aria-current="page"><%= page.h1 %></li>
-          </ol>
-        </nav>
-
-        <div class="service-hero__grid local-seo-hero-grid">
-          <div>
-            <span class="local-seo-kicker home-hero-reveal home-hero-reveal--support animate-on-scroll"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><%= page.hero.eyebrow %></span>
-            <h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%= page.h1 %></h1>
-            <p class="local-seo-hero-lead home-hero-reveal home-hero-reveal--support animate-on-scroll"><%= page.hero.lead %></p>
-            <div class="service-hero__actions local-seo-actions">
-              <a class="btn btn-primary home-hero-reveal home-hero-reveal--actions animate-on-scroll" href="<%= page.hero.primaryCta.url %>" data-track="cta" data-cta-name="local_seo_hero_primary" data-cta-location="local_seo_hero"><%= page.hero.primaryCta.label %></a>
-              <a class="btn btn-secondary home-hero-reveal home-hero-reveal--actions animate-on-scroll" href="<%= page.hero.secondaryCta.url %>" data-track="cta" data-cta-name="local_seo_hero_secondary" data-cta-location="local_seo_hero"><%= page.hero.secondaryCta.label %></a>
-            </div>
-          </div>
-
-          <aside class="local-seo-hero-panel home-hero-reveal home-hero-reveal--visual animate-on-scroll" aria-label="Kurzüberblick">
-            <h2><%= page.heroPanel.title %></h2>
-            <p><%= page.heroPanel.text %></p>
-            <ul class="local-seo-panel-list">
-              <% page.heroPanel.items.forEach(function(item) { %>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><%= item %></span></li>
-              <% }) %>
-            </ul>
-          </aside>
-        </div>
-      </div>
-    </section>
+  <main id="main-content" class="service-catalog">
+    <%- include('../partials/leistungseinstieg', {
+      heading: page.h1, lead: page.hero.lead, panel: page.heroPanel,
+      actions: [page.hero.primaryCta, page.hero.secondaryCta],
+      tracking: { location: 'local_seo_hero', names: ['local_seo_hero_primary', 'local_seo_hero_secondary'] }
+    }) %>
 
     <section class="local-seo-section" id="intro">
       <div class="local-seo-shell">

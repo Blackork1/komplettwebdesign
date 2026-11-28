@@ -68,44 +68,12 @@
 <body class="service-page service-page--maintenance maintenance-page">
   <%- include('../partials/header') %>
 
-  <main>
-    <section id="hero" class="service-hero maintenance-hero <%= page.heroImage?.src ? 'has-service-hero-image' : '' %>"<% if (page.heroImage?.src) { %> style="--service-hero-image: url('<%= page.heroImage.src %>');"<% } %>>
-      <div class="service-shell maintenance-shell">
-        <nav class="maintenance-breadcrumbs service-hero-breadcrumbs unified-hero__breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Startseite</a></li>
-            <li><a href="/leistungen">Leistungen</a></li>
-            <li aria-current="page">Website-Wartung Berlin</li>
-          </ol>
-        </nav>
-
-        <div class="service-hero__grid maintenance-hero-grid">
-          <div>
-            <p class="maintenance-kicker home-hero-reveal home-hero-reveal--support animate-on-scroll"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><%= page.hero.eyebrow %></p>
-            <h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%= page.h1 %></h1>
-            <p class="maintenance-hero-lead home-hero-reveal home-hero-reveal--support animate-on-scroll"><%= page.hero.lead %></p>
-            <div class="service-hero__actions maintenance-actions">
-              <a class="btn btn-primary home-hero-reveal home-hero-reveal--actions animate-on-scroll" href="<%= page.hero.primaryCta.url %>" data-track="cta" data-cta-name="maintenance_hero_contact" data-cta-location="maintenance_hero">
-                <%= page.hero.primaryCta.label %>
-              </a>
-              <a class="btn btn-secondary home-hero-reveal home-hero-reveal--actions animate-on-scroll" href="<%= page.hero.secondaryCta.url %>" data-track="cta" data-cta-name="maintenance_hero_running_costs" data-cta-location="maintenance_hero">
-                <%= page.hero.secondaryCta.label %>
-              </a>
-            </div>
-          </div>
-
-          <aside class="maintenance-hero-panel home-hero-reveal home-hero-reveal--visual animate-on-scroll" aria-label="Kurzüberblick">
-            <h2>Wartung sauber eingeordnet</h2>
-            <p>Wartung wird als laufender Rahmen geplant. Ich ordne technische Betreuung, Reaktionswege und Zuständigkeiten passend zu deinem Website-Setup ein.</p>
-            <div class="maintenance-mini-list">
-              <div><i class="fa-solid fa-server" aria-hidden="true"></i><span>Hosting, Wartung und Support werden getrennt betrachtet.</span></div>
-              <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Backups, Monitoring und Sicherheitschecks hängen vom Setup ab.</span></div>
-              <div><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Reaktionswege werden passend zum Paket vereinbart.</span></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
+  <main id="main-content" class="service-catalog">
+    <%- include('../partials/leistungseinstieg', {
+      heading: page.h1, lead: page.hero.lead, panel: { title: 'Was gehört zur Wartung?', text: 'Betreuung, Reaktionswege und Zuständigkeiten richten sich nach deiner Website.', items: ['Hosting, Wartung und Support werden getrennt vereinbart.', 'Backups, Monitoring und Sicherheitschecks hängen vom System ab.', 'Die Reaktionszeit richtet sich nach dem Wartungspaket.'] },
+      actions: [page.hero.primaryCta, page.hero.secondaryCta],
+      tracking: { location: 'maintenance_hero', names: ['maintenance_hero_contact', 'maintenance_hero_running_costs'] }
+    }) %>
 
     <section id="intro" class="maintenance-section">
       <div class="maintenance-shell animate-on-scroll">

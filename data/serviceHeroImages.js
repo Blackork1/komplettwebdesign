@@ -1,3 +1,6 @@
+import { srcsetFor } from './responsiveImages.js';
+import { servicePageNavigation } from './servicePageNavigation.js';
+
 const heroImageEntries = [
   [
     '/leistungen',
@@ -80,7 +83,7 @@ const heroImageEntries = [
 
 export const SERVICE_HERO_IMAGES = Object.freeze(
   Object.fromEntries(
-    heroImageEntries.map(([path, image]) => [path, Object.freeze(image)])
+    heroImageEntries.map(([path, image]) => [path, Object.freeze({ ...image, width: 1600, height: path === '/leistungen/zusatzleistungen-webdesign' ? 854 : 686, srcset: srcsetFor(image.src) })])
   )
 );
 
@@ -92,5 +95,5 @@ export function heroImageForPath(path) {
 export function withServiceHeroImage(page) {
   if (!page) return page;
   const heroImage = heroImageForPath(page.canonicalPath || page.path);
-  return heroImage ? { ...page, heroImage } : page;
+  return heroImage ? { ...page, heroImage, serviceNavigation: servicePageNavigation(page) } : page;
 }

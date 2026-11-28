@@ -152,7 +152,7 @@ test('add-ons FAQ, internal links, route, template, CTA and sitemap are wired sa
   assert.match(templateSource, /add-ons-page/);
   assert.match(templateSource, /FAQPage/);
   assert.match(templateSource, /BreadcrumbList/);
-  assert.match(templateSource, /<h1 class="home-hero-reveal home-hero-reveal--h1 animate-on-scroll"><%=\s*page\.h1\s*%><\/h1>/);
+  assert.match(templateSource, /heading: page\.h1, lead: page\.hero\.lead/);
   assert.match(templateSource, /class="btn btn-primary add-ons-package-button"/);
   assert.match(leistungenCssSource, /\.add-ons-card-grid--packages\.package-slider-scroll > \.add-ons-card\s*\{[\s\S]*?flex:\s*0 0 clamp\(330px,\s*34vw,\s*430px\);/);
   assert.match(leistungenCssSource, /\.add-ons-package-card\s*\{[\s\S]*?min-height:\s*clamp\(430px,\s*38vw,\s*520px\);/);
