@@ -81,8 +81,8 @@ export const RESTAURANT_PAGE = Object.freeze({
   trackPrefix: 'restaurant',
   motion: true,
   tone: 'genuss',
-  metaTitle: 'Restaurant-Website erstellen lassen in Berlin | Gastronomie',
-  metaDescription: 'Webdesign für Restaurants und Gastronomie in Berlin: Speisekarte, Reservierung und Öffnungszeiten klar zeigen und lokal gefunden werden. Pakete {{price.start}}.',
+  metaTitle: 'Restaurant-Website erstellen lassen | Karte & Reservierung',
+  metaDescription: 'Restaurant-Website mit mobiler Speisekarte, Öffnungszeiten und Tischreservierung. Dein vorhandenes Buchungssystem kann bleiben. Webdesign in Berlin {{price.start}}.',
   schema: {
     serviceName: 'Webdesign für Restaurants',
     serviceType: ['Website für Restaurants', 'Webdesign für Gastronomie', 'Restaurant-Homepage', 'Local SEO für Restaurants'],
@@ -94,9 +94,9 @@ export const RESTAURANT_PAGE = Object.freeze({
     lead: 'Finden Gäste auf dem Handy die aktuelle Speisekarte und einen freien Tisch? Im kostenlosen Erstgespräch gehen wir den Weg zur Reservierung durch und klären, wie deine Website mit dem Ablauf im Restaurant zusammenpasst.',
     example: { href: '/referenzen/zur-alten-backstube', label: 'Am Café Zur alten Backstube ein Beispiel aus der Gastronomie ansehen' },
     highlights: [
-      'Speisekarte als Text statt PDF',
-      'Reservierung mit einem Tipp',
-      'Gefunden werden bei „Restaurant in der Nähe“'
+      'Restaurant-Website mit Speisekarte und Öffnungszeiten {{price.start}}',
+      'Tischreservierung per Telefon, Anfrage oder vorhandenem Buchungssystem',
+      'Eigene Seiten für Gruppen, Feiern oder Catering je nach Umfang'
     ],
     image: 'https://res.cloudinary.com/dvd2cd2be/image/upload/c_fill,w_960,h_720,q_auto/v1754413302/admin_gallery/mdikghhav7yyygsahmkh.webp',
     imageAlt: 'Freunde teilen am Restauranttisch Burger, Pommes und Salat, von oben fotografiert',
@@ -262,7 +262,8 @@ export const RESTAURANT_PAGE = Object.freeze({
       id: 'preise',
       chip: 'Preise',
       title: 'Was kostet eine Website für ein Restaurant?',
-      lead: 'Der Preis hängt vor allem davon ab, wie viele Seiten du brauchst und ob online reserviert oder bestellt wird. Für die Gastronomie passen meist diese Pakete:',
+      lead: 'Ein kleines Restaurant kann mit Speisekarte, Öffnungszeiten und einem Link zur Tischreservierung starten. Für Gruppen und Feiern lohnt sich eine eigene Seite, wenn du dafür andere Angaben brauchst. Gebühren deines Reservierungsanbieters kommen getrennt hinzu.',
+      inquiryPrompt: 'Wie oft wechselt deine Karte, und wie nimmst du Reservierungen an? Mit diesen beiden Angaben lässt sich klären, wer die Karte pflegt und wie Gäste auf dem Handy einen Tisch anfragen.',
       fits: {
         start: 'Für Imbiss, Café oder kleines Restaurant: Onepager oder bis zu drei Seiten mit Speisekarte, Öffnungszeiten und Reservierung.',
         business: 'Für die meisten Restaurants: Seiten für Speisekarte, Events, Galerie und Team, rund vier bis sieben Seiten.',

@@ -78,16 +78,16 @@ export const HANDWERKER_FAQ = Object.freeze([
 
 export const HANDWERKER_PAGE = Object.freeze({
   metaTitle: 'Website für Handwerker in Berlin erstellen lassen | {{price.start}}',
-  metaDescription: 'Webdesign für Handwerker und Baufirmen in Berlin: Leistungen, Einsatzgebiet, Projektbilder und Anfragewege klar zeigen. Pakete {{price.start}}. Jetzt anfragen.',
+  metaDescription: 'Webdesign für Handwerker in Berlin mit Gewerk, Einsatzgebiet und Projektfotos. Auftraggeber können Ort, Aufgabe und Wunschtermin angeben. Website {{price.start}}.',
   hero: {
     chip: 'Webdesign für Handwerker und Baufirmen',
     h1: 'Website für Handwerker in Berlin erstellen lassen',
     lead: 'Erkennen Auftraggeber auf deiner Website, welche Arbeiten dein Handwerksbetrieb übernimmt und in welchen Bezirken du unterwegs bist? Im kostenlosen Erstgespräch schauen wir, wie sie dir eine Anfrage mit Ort, Aufgabe und gewünschtem Zeitraum schicken können.',
     example: { href: '#beispielaufbau', label: 'Beispielaufbau einer Handwerker-Website ansehen' },
     highlights: [
-      'Leistungen und Einsatzgebiet auf einen Blick',
-      'Anruf, WhatsApp oder Anfrage mit einem Tipp',
-      'Projektfotos vom Handy reichen für den Start'
+      'Website für deinen Handwerksbetrieb mit Leistungen und Kontakt {{price.start}}',
+      'Projektfotos zeigen Auftraggebern, welche Arbeiten du übernimmst',
+      'Ort, Aufgabe und Wunschtermin schon bei der ersten Anfrage erfassen'
     ],
     image: '/images/handwerker-min.webp',
     imageAlt: 'Handwerker mit Werkzeuggürtel und Arbeitshandschuhen beim Innenausbau',
@@ -241,7 +241,8 @@ export const HANDWERKER_PAGE = Object.freeze({
   },
   pricing: {
     title: 'Was kostet eine Website für Handwerker?',
-    lead: 'Der Preis hängt vor allem davon ab, wie viele Leistungen und Seiten du brauchst. Für Handwerksbetriebe passen meist diese Pakete:',
+    lead: 'Für einen Betrieb mit einem Gewerk reichen oft eine Leistungsübersicht, das Einsatzgebiet und ein Kontaktweg. Bei einem Bauunternehmen mit mehreren Gewerken helfen eigene Leistungsseiten und abgeschlossene Projekte bei der Auswahl. Im Erstgespräch klären wir, wie viele Seiten du dafür brauchst.',
+    inquiryPrompt: 'Welches Gewerk möchtest du stärker auslasten und wie weit fährst du dafür? Anhand eines typischen Auftrags besprechen wir, welche Projektfotos und Fragen zu Ort und Umfang auf deine Website gehören.',
     fits: {
       start: 'Für Ein-Personen-Betriebe und klare Spezialisierung: Onepager oder bis zu drei Seiten mit Leistungen, Einsatzgebiet und Kontakt.',
       business: 'Für die meisten Betriebe: eigene Leistungsseiten, Referenzen und Kontakt nach Anliegen, rund vier bis sieben Seiten.',

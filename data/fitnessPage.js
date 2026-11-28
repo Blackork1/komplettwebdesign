@@ -81,8 +81,8 @@ export const FITNESS_PAGE = Object.freeze({
   trackPrefix: 'fitness',
   motion: true,
   tone: 'energie',
-  metaTitle: 'Fitnessstudio-Website erstellen lassen | Personal Trainer',
-  metaDescription: 'Webdesign für Fitnessstudios, Gyms und Personal Trainer in Berlin: Kurse, Preise, Probetraining und Team klar zeigen. Pakete {{price.start}}.',
+  metaTitle: 'Fitnessstudio-Website erstellen lassen | Kosten und Ablauf',
+  metaDescription: 'Was kostet die Website für dein Fitnessstudio? Sieh, wie Kursplan, Tarife und Probetraining mit deiner Studio-Software zusammenspielen. Pakete {{price.start}}.',
   schema: {
     serviceName: 'Webdesign für Fitnessstudios',
     serviceType: ['Website für Fitnessstudios', 'Webdesign für Gyms', 'Website für Personal Trainer', 'Local SEO für Fitnessstudios'],
@@ -94,9 +94,9 @@ export const FITNESS_PAGE = Object.freeze({
     lead: 'Wie gelangen Interessierte vom Kursplan zum ersten Probetraining in deinem Studio? Im kostenlosen Erstgespräch finden wir heraus, wo ein Link zur vorhandenen Studio-Software genügt und wo auf der Website Angaben fehlen.',
     example: { href: '#probetraining', label: 'Beispiel für die Anfrage zum Probetraining ansehen' },
     highlights: [
-      'Kurse, Trainingsbereiche und Team auf einen Blick',
-      'Probetraining mit einem Tipp anfragen',
-      'Gefunden werden bei „Fitnessstudio in der Nähe“'
+      'Studio-Website mit Tarifen und Weg zum Probetraining {{price.start}}',
+      'Eigene Kurs- und Trainerseiten im Business-Paket',
+      'Buchungen können weiter in deiner vorhandenen Studio-Software laufen'
     ],
     image: 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1761069298/admin_gallery/aqro92igklmkmydyfz1p.webp',
     imageAlt: 'Frau trainiert im Fitnessstudio an der Langhantel',
@@ -269,7 +269,8 @@ export const FITNESS_PAGE = Object.freeze({
       id: 'preise',
       chip: 'Preise',
       title: 'Was kostet eine Website für ein Fitnessstudio?',
-      lead: 'Der Preis hängt vor allem davon ab, wie viele Seiten du brauchst und ob Kursplan oder Buchung eingebunden werden. Für Studios und Trainer passen meist diese Pakete:',
+      lead: 'Wenn dein Studio Probetrainings schon in einer App bucht, kann die Website direkt dorthin führen. So pflegst du Termine an einer Stelle. Der Preis für das Webdesign hängt vor allem davon ab, ob Kurse, Trainer und Standorte eigene Seiten brauchen.',
+      inquiryPrompt: 'Nenn mir deine Studio-Software und sag mir, ob Interessierte ein Probetraining anfragen oder gleich einen freien Termin buchen sollen. Dann können wir klären, welche Lösung zu deinen Abläufen passt.',
       fits: {
         start: 'Für Personal Trainer und kleine Studios: Onepager oder bis zu drei Seiten mit Angebot, Preisen und Probetraining.',
         business: 'Für die meisten Studios: Seiten für Trainingsbereiche, Kurse, Team und Tarife, rund vier bis sieben Seiten.',

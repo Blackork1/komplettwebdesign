@@ -81,8 +81,8 @@ export const PHYSIOTHERAPIE_PAGE = Object.freeze({
   trackPrefix: 'physiotherapie',
   motion: true,
   tone: 'frisch',
-  metaTitle: 'Physiotherapie-Website erstellen lassen | Praxis Berlin',
-  metaDescription: 'Website für Physiotherapie-Praxen in Berlin: Leistungen, Hausbesuche, Terminanfrage mit Verordnung und eine Karriereseite für Therapeuten. Pakete {{price.start}}.',
+  metaTitle: 'Physiotherapie-Website erstellen lassen | Webdesign Berlin',
+  metaDescription: 'Website für deine Physiotherapiepraxis in Berlin mit Leistungen, Hausbesuchen und Terminanfrage. Besprich Aufbau und Kosten direkt mit Sören. Pakete {{price.start}}.',
   schema: {
     serviceName: 'Webdesign für Physiotherapie-Praxen',
     serviceType: ['Website für Physiotherapie', 'Praxis-Homepage Physiotherapie', 'Karriereseite für Therapeuten', 'Local SEO für Physiotherapie'],
@@ -94,9 +94,9 @@ export const PHYSIOTHERAPIE_PAGE = Object.freeze({
     lead: 'Wer eine Verordnung hat, sucht eine passende Behandlung und einen freien Termin. Im kostenlosen Erstgespräch schauen wir auf deiner Praxis-Website, wie Patienten Leistungen, Hausbesuche und die Terminanfrage finden.',
     example: { href: '#termin', label: 'Beispiel für die Terminanfrage einer Physiotherapiepraxis ansehen' },
     highlights: [
-      'Kasse, Privat und Selbstzahler sauber getrennt',
-      'Terminanfrage mit Verordnung in einer Minute',
-      'Karriereseite gegen den Fachkräftemangel'
+      'Kompakte Praxiswebsite mit Leistungen und Terminanfrage {{price.start}}',
+      'Kassenleistungen, Selbstzahlerangebote und Hausbesuche verständlich erklären',
+      'Direkte Abstimmung mit Sören von der Seitenplanung bis zum Start'
     ],
     image: 'https://res.cloudinary.com/dvd2cd2be/image/upload/c_fill,w_960,h_640,q_auto/v1769938570/admin_gallery/wugub7wexao2u0jdijtt.webp',
     imageAlt: 'Heller Empfangstresen eines Therapiezentrums mit Wegweiser zu den Behandlungsbereichen',
@@ -285,7 +285,8 @@ export const PHYSIOTHERAPIE_PAGE = Object.freeze({
       id: 'preise',
       chip: 'Preise',
       title: 'Was kostet eine Website für eine Physiotherapie-Praxis?',
-      lead: 'Der Preis hängt vor allem davon ab, wie viele Seiten du brauchst und ob Terminbuchung oder Stellenanzeigen eingebunden werden. Für Praxen passen meist diese Pakete:',
+      lead: 'Eine kleine Physiotherapiepraxis kann mit Behandlungsschwerpunkten, Anfahrt und einer Rückrufanfrage starten. Wenn Hausbesuche ein eigenes Gebiet abdecken oder du Selbstzahlerangebote erklären möchtest, planen wir dafür eigene Seiten ein.',
+      inquiryPrompt: 'Welche Behandlungen bietest du an, in welchem Gebiet machst du Hausbesuche und wie vergibst du Ersttermine? Damit lässt sich deine Website planen. Für das Gespräch genügen Angaben zur Praxis.',
       fits: {
         start: 'Für kleine Praxen und Einzeltherapeuten: Onepager oder bis zu drei Seiten mit Leistungen, Öffnungszeiten, Team und Terminanfrage.',
         business: 'Für die meisten Praxen: Seiten für Leistungen, Hausbesuche, Team, Selbstzahler und Karriere, rund vier bis sieben Seiten.',

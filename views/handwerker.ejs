@@ -251,6 +251,10 @@
         </div>
         <% } %>
         <p class="handwerk-page__center-note"><%= hw.pricing.note %> <a href="/pakete">Alle Pakete vergleichen</a> · <a href="/leistungen/laufende-kosten-website">Laufende Kosten</a></p>
+        <p><%= hw.pricing.inquiryPrompt %></p>
+        <div class="wd-actions">
+          <%- include('partials/website-projektwahl', { trackingPrefix: 'handwerk_scope' }) %>
+        </div>
       </div>
     </section>
 

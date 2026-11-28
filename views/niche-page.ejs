@@ -285,6 +285,12 @@
         </div>
         <% } %>
         <p class="handwerk-page__center-note"><%= section.note %> <a href="/pakete">Alle Pakete vergleichen</a> · <a href="/leistungen/laufende-kosten-website">Laufende Kosten</a></p>
+        <% if (section.inquiryPrompt) { %>
+        <p><%= section.inquiryPrompt %></p>
+        <div class="wd-actions">
+          <%- include('partials/website-projektwahl', { trackingPrefix: track + '_scope' }) %>
+        </div>
+        <% } %>
       </div>
     </section>
 

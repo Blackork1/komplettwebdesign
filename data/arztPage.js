@@ -81,8 +81,8 @@ export const ARZT_PAGE = Object.freeze({
   trackPrefix: 'arzt',
   motion: true,
   tone: 'frisch',
-  metaTitle: 'Arztpraxis-Website erstellen lassen | Praxis-Homepage Berlin',
-  metaDescription: 'Website für Arztpraxen in Berlin: Sprechzeiten, Online-Termin, Rezeptanfrage und Pflichtangaben klar umgesetzt, barrierearm und schnell. Pakete {{price.start}}.',
+  metaTitle: 'Arztpraxis-Website erstellen lassen in Berlin | Kosten',
+  metaDescription: 'Was kostet die Homepage für deine Arztpraxis? Vergleiche eine kompakte Praxiswebsite mit Terminlink und eigene Seiten für Team und Leistungen. Pakete {{price.start}}.',
   schema: {
     serviceName: 'Webdesign für Arztpraxen',
     serviceType: ['Website für Arztpraxen', 'Praxis-Homepage', 'Webdesign für Ärztinnen und Ärzte', 'Local SEO für Arztpraxen'],
@@ -94,9 +94,9 @@ export const ARZT_PAGE = Object.freeze({
     lead: 'Rufen viele Menschen wegen derselben Fragen zu Sprechzeiten, Aufnahme oder Terminen an? Im kostenlosen Erstgespräch schauen wir, wo deine Praxis-Website diese Fragen beantworten kann und wie Patienten zur richtigen Anlaufstelle gelangen.',
     example: { href: '#praxisschild', label: 'Beispiel für die wichtigsten Praxisangaben ansehen' },
     highlights: [
-      'Sprechzeiten und neue Patienten auf einen Blick',
-      'Termin, Rezept und Überweisung ohne Telefonschleife',
-      'Pflichtangaben nach DDG und Berufsordnung eingeplant'
+      'Kompakte Praxiswebsite mit Sprechzeiten und Terminlink {{price.start}}',
+      'Eigene Seiten für Fachgebiete, Team und Patienteninfos im Business-Paket',
+      'Ein vorhandenes Terminportal kann weitergenutzt werden'
     ],
     image: 'https://res.cloudinary.com/dvd2cd2be/image/upload/c_fill,w_960,h_640,q_auto/v1760634393/admin_gallery/lebrvglrim057xkwhnjl.webp',
     imageAlt: 'Schwarz-Weiß-Foto eines Praxisteams in Arbeitskleidung, eine Ärztin trägt ein Stethoskop',
@@ -289,7 +289,8 @@ export const ARZT_PAGE = Object.freeze({
       id: 'preise',
       chip: 'Preise',
       title: 'Was kostet eine Website für eine Arztpraxis?',
-      lead: 'Der Preis hängt vor allem davon ab, wie viele Seiten du brauchst und welche Online-Funktionen eingebunden werden. Für Praxen passen meist diese Pakete:',
+      lead: 'Für eine Einzelpraxis reichen oft Sprechzeiten, Anfahrt, Team und der Link zur Terminvergabe auf einer kompakten Website. Sollen mehrere Fachrichtungen eigene Seiten bekommen, passt das Business-Paket. Die Gebühren für ein Terminportal kommen gegebenenfalls hinzu.',
+      inquiryPrompt: 'Welche Fachrichtungen sollen online zu finden sein, und wie werden Termine heute vergeben? Damit kann ich den Umfang deiner Praxis-Homepage einschätzen.',
       fits: {
         start: 'Für Einzelpraxen mit klarem Angebot: Onepager oder bis zu drei Seiten mit Sprechzeiten, Leistungen, Team und Terminlink.',
         business: 'Für die meisten Praxen: eigene Seiten für Leistungen, Team, Patienteninfos, Rezeptanfrage und Karriere, rund vier bis sieben Seiten.',
