@@ -8,6 +8,7 @@ import { SEO_GUIDE_CLUSTER } from "../data/seoGuideCluster.js";
 import { SEO_RECOVERY_REDIRECTS } from "../data/seoIntentRegistry.js";
 import { UNLISTED_BLOG_SLUGS, canonicalBlogSlug } from "../data/blogRedirects.js";
 import { getNichePage } from "../services/nichePageViewModel.js";
+import { HANDWERKER_CONTENT_UPDATED_ISO } from "../data/handwerkerPage.js";
 import pricingService from "../services/pricingService.js";
 import { canonicalLeistungPath, REDIRECTED_LEISTUNG_SLUGS } from "../helpers/leistungPageRouting.js";
 import {
@@ -149,7 +150,7 @@ export async function sitemapXml(req, res, next) {
     // CMS Pages
     const pageRoutes = pages.filter(p => canonicalPublicPath(`/${p.slug}`) === `/${p.slug}` && !shouldNoindexPublicPath(`/${p.slug}`)).map(p => ({
       loc: `${base}/${p.slug}`,
-      lastmod: toIso(p.updated_at),
+      lastmod: p.slug === "handwerker" ? HANDWERKER_CONTENT_UPDATED_ISO : toIso(p.updated_at),
       changefreq: "weekly",
       priority: 0.8
     }));
