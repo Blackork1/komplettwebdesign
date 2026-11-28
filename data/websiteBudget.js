@@ -1,5 +1,7 @@
 import { formatCurrencyCents, maintenancePriceLabel, isOneTimePackagePrice } from '../util/priceFormatter.js';
 
+import { selectBudgetEstimate } from '../public/js/website-budget.js';
+
 export const budgetScopes = {
   start: 'Kompakter Auftritt oder Onepager',
   business: 'Unternehmenswebsite mit mehreren Leistungsseiten',
@@ -50,32 +52,46 @@ export function budgetEnquiry(query, lng = 'de', maintenance = []) {
   return 'Meine Auswahl im Budgetplaner: ' + [budgetScopes[scope], budgetFeatures[feature], care === 'keine' ? 'Keine Wartung einplanen' : planName].join(' · ') + '. Bitte schätze die einmaligen und laufenden Kosten für mein Projekt ein.';
 }
 
+function careOption(plan, scopes) {
+  const periods = { monthly: 12, yearly: 1, one_time: 1 };
+  const titles = { monthly: 'Monatliche Wartung', yearly: 'Jährliche Wartung', one_time: 'Einmalige Betreuung' };
+  const count = plan && periods[plan.billingCycle];
+  const knownCost = !plan || (count && Number.isSafeInteger(plan.priceFromCents) && plan.priceFromCents >= 0
+    && plan.priceLabel === maintenancePriceLabel(plan.priceFromCents, plan.billingCycle));
+  const years = {};
+  if (knownCost) {
+    const careCost = plan ? plan.priceFromCents * count : 0;
+    for (const pkg of scopes) {
+      const total = pkg.priceAmountCents + careCost;
+      if (pkg.packageKey !== 'individuell' && isOneTimePackagePrice(pkg) && Number.isSafeInteger(total)) {
+        years[pkg.packageKey] = formatCurrencyCents(total);
+      }
+    }
+  }
+  return {
+    id: plan?.id || 'keine',
+    title: plan ? titles[plan.billingCycle] || 'Betreuung nach Vereinbarung' : 'Wartung',
+    label: plan ? plan.name + ' – ' + (plan.priceLabel || 'nach Angebot') : 'Keine Wartung ausgewählt.',
+    years
+  };
+}
+
 export function buildWebsiteBudget(query, packages, maintenance) {
   const scopes = packages.filter(pkg => Object.hasOwn(budgetScopes, pkg.packageKey) && pkg.isVisible !== false);
   const plans = availableCarePlans(maintenance);
-  const selection = readBudgetSelection(query, plans);
-  const pack = scopes.find(pkg => pkg.packageKey === selection?.scope);
-  const plan = plans.find(item => item.id === selection?.care);
-  const vm = { scopes, plans, features: budgetFeatures, scopeLabels: budgetScopes, result: null, selection };
-  if (!pack || (!plan && selection.care !== 'keine')) return vm;
-
-  const needsQuote = selection.feature !== 'keine' || selection.scope === 'individuell';
-  const careCents = plan ? plan.priceFromCents : 0;
-  const params = new URLSearchParams({ projektart: 'webdesign', quelle: 'budgetplaner', umfang: selection.scope, funktion: selection.feature, betreuung: selection.care });
-  const primaryCents = pack.priceAmountCents;
-  const oneTimePackage = isOneTimePackagePrice(pack);
-  const carePeriods = plan ? ({ monthly: 12, yearly: 1, one_time: 1 }[plan.billingCycle] || 0) : 0;
-  const standardCare = !plan || (carePeriods > 0 && plan.priceLabel === maintenancePriceLabel(careCents, plan.billingCycle));
-  const totalCents = primaryCents + carePeriods * careCents;
-  const safeToTotal = !needsQuote && oneTimePackage && standardCare && Number.isSafeInteger(careCents) && careCents >= 0 && Number.isSafeInteger(totalCents);
-  vm.result = {
-    projectTitle: oneTimePackage ? 'Einmalige Erstellung im gewählten Grundumfang' : 'Katalogpreis im gewählten Grundumfang',
-    project: pack.priceLabel || 'nach Angebot',
-    careTitle: plan ? ({ monthly: 'Monatliche Wartung', yearly: 'Jährliche Wartung', one_time: 'Einmalige Betreuung' }[plan.billingCycle] || 'Betreuung nach Vereinbarung') : 'Wartung',
-    care: plan ? plan.name + ' – ' + (plan.priceLabel || 'nach Angebot') : 'Keine Wartung ausgewählt.',
-    feature: needsQuote ? (selection.feature === 'keine' ? 'Individueller Umfang' : budgetFeatures[selection.feature]) + ': nach persönlicher Aufwandsschätzung.' : '',
-    year: safeToTotal ? formatCurrencyCents(totalCents, 'EUR') : '',
-    contact: '/kontakt?' + params.toString() + '#schnellanfrage'
+  const catalog = {
+    scopes: scopes.map(pkg => ({
+      key: pkg.packageKey,
+      title: isOneTimePackagePrice(pkg) ? 'Einmalige Erstellung' : 'Katalogpreis',
+      price: pkg.priceLabel || 'nach Angebot'
+    })),
+    care: [null, ...plans].map(plan => careOption(plan, scopes)),
+    features: budgetFeatures
   };
-  return vm;
+  const initial = { scope: scopes[0]?.packageKey, feature: 'keine', care: 'keine' };
+  const requested = readBudgetSelection(query, plans);
+  const hasInput = ['umfang', 'funktion', 'betreuung'].some(key => query?.[key] !== undefined);
+  const selection = hasInput ? requested : initial;
+  const result = selectBudgetEstimate(catalog, selection);
+  return { scopes, plans, features: budgetFeatures, catalog, selection, result, initial, initialResult: result || selectBudgetEstimate(catalog, initial) };
 }

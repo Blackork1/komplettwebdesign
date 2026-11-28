@@ -1,33 +1,76 @@
-<section class="leistungen-examples" id="budgetplaner" aria-labelledby="budgetplaner-titel">
-  <h2 id="budgetplaner-titel">Was kostet mein Website-Projekt?</h2>
-  <p>Wähle den Umfang, eine gewünschte Funktion und die optionale Wartung. Die Schätzung verwendet die aktuellen Katalogpreise.</p>
-  <form class="contact-form" method="get" action="/webdesign-berlin/kosten-preise-pakete#budgetplaner">
-    <p><label for="budget-umfang">Seitenumfang</label><br>
-      <select id="budget-umfang" name="umfang" required>
-        <% budget.scopes.forEach(pkg => { %><option value="<%= pkg.packageKey %>" <%= budget.selection?.scope === pkg.packageKey ? 'selected' : '' %>><%= budget.scopeLabels[pkg.packageKey] %></option><% }) %>
-      </select></p>
-    <p><label for="budget-funktion">Zusätzliche Funktion</label><br>
-      <select id="budget-funktion" name="funktion">
-        <% Object.entries(budget.features).forEach(([key, label]) => { %><option value="<%= key %>" <%= budget.selection?.feature === key ? 'selected' : '' %>><%= label %></option><% }) %>
-      </select></p>
-    <p><label for="budget-betreuung">Optionale Betreuung</label><br>
-      <select id="budget-betreuung" name="betreuung">
-        <option value="keine">Keine Wartung einplanen</option>
-        <% budget.plans.forEach(plan => { %><option value="<%= plan.id %>" <%= budget.selection?.care === plan.id ? 'selected' : '' %>><%= plan.name %> · <%= plan.priceLabel %></option><% }) %>
-      </select></p>
-    <button class="btn btn-primary" type="submit">Budget berechnen</button>
-  </form>
-  <% if (budget.result) { %>
-    <article class="leistungen-example">
-      <h3>Deine Kostenschätzung</h3>
-      <dl>
-        <dt><%= budget.result.projectTitle %></dt><dd><%= budget.result.project %></dd>
-        <% if (budget.result.feature) { %><dt>Individuelle Kalkulation</dt><dd><%= budget.result.feature %> Dafür kann ein separates Angebot erforderlich sein.</dd><% } %>
-        <dt><%= budget.result.careTitle %></dt><dd><%= budget.result.care %></dd>
-        <% if (budget.result.year) { %><dt>Erstes Jahr für Erstellung und gewählte Wartung</dt><dd>ab <%= budget.result.year %></dd><% } %>
-      </dl>
-      <p>Hosting, Domain, E-Mail und Gebühren externer Anbieter können je nach Einrichtung hinzukommen. Der verbindliche Preis richtet sich nach dem Angebot.</p>
-      <a class="btn btn-primary" href="<%= budget.result.contact %>">Mit dieser Auswahl eine kurze Anfrage stellen</a>
-    </article>
-  <% } %>
+<%
+  const choices = {
+    start: { name: 'Onepager', detail: 'Alles auf einer Seite', icon: 'fa-desktop' },
+    business: { name: 'Firmenwebsite', detail: 'Mehrere Leistungsseiten', icon: 'fa-table-columns' },
+    wachstum: { name: 'Große Website', detail: 'Mehr Inhalte oder Relaunch', icon: 'fa-layer-group' },
+    individuell: { name: 'Individuell', detail: 'Eigene Anforderungen', icon: 'fa-sliders' }
+  };
+  const selected = budget.result ? budget.selection : budget.initial;
+  const quote = budget.initialResult;
+%>
+<section id="budgetplaner" class="budget-planner" data-budget-planner aria-labelledby="budgetplaner-titel">
+  <div class="budget-planner__shell">
+    <nav class="budget-crumb" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Budgetplaner</span></nav>
+    <header class="budget-intro">
+      <h1 id="budgetplaner-titel"><%= typeof heading === 'string' ? heading : 'Website-Kosten in Berlin berechnen' %></h1>
+      <p><%= typeof intro === 'string' ? intro : 'Wähle deinen Projektumfang und die gewünschte Betreuung.' %></p>
+      <a class="budget-jump" href="#budget-ergebnis">Deine Schätzung <strong data-budget-short><%= quote.year ? 'ab ' + quote.year : 'nach Angebot' %></strong> <span aria-hidden="true">↓</span></a>
+    </header>
+    <div class="budget-board">
+      <form id="budget-auswahl" class="budget-form" method="get" action="/webdesign-berlin/kosten-preise-pakete#budget-ergebnis">
+        <input type="hidden" name="projektart" value="webdesign">
+        <input type="hidden" name="quelle" value="budgetplaner">
+        <fieldset>
+          <legend>Welchen Umfang brauchst du?</legend>
+          <div class="budget-options">
+            <% budget.scopes.forEach(pkg => { const info = choices[pkg.packageKey]; %>
+            <label class="budget-choice">
+              <input type="radio" name="umfang" value="<%= pkg.packageKey %>" <%= selected.scope === pkg.packageKey ? 'checked' : '' %> required>
+              <span class="budget-tile">
+                <i class="budget-tile__icon fa-solid <%= info.icon %>" aria-hidden="true"></i>
+                <span class="budget-tile__dot" aria-hidden="true"></span>
+                <strong><%= info.name %></strong><small><%= info.detail %></small>
+              </span>
+            </label>
+            <% }) %>
+          </div>
+        </fieldset>
+        <div class="budget-fields">
+          <div><label for="budget-funktion">Zusatzfunktion</label>
+            <div class="budget-select"><select id="budget-funktion" name="funktion">
+              <% Object.entries(budget.features).forEach(([key, label]) => { %><option value="<%= key %>" <%= selected.feature === key ? 'selected' : '' %>><%= label %></option><% }) %>
+            </select></div>
+          </div>
+          <div><label for="budget-betreuung">Betreuung</label>
+            <div class="budget-select"><select id="budget-betreuung" name="betreuung">
+              <option value="keine">Ohne Wartung</option>
+              <% budget.plans.forEach(plan => { %><option value="<%= plan.id %>" <%= selected.care === plan.id ? 'selected' : '' %>><%= plan.name %> · <%= plan.priceLabel %></option><% }) %>
+            </select></div>
+          </div>
+        </div>
+        <button class="budget-recalculate" type="submit">Budget berechnen <span aria-hidden="true">↓</span></button>
+      </form>
+
+      <article class="budget-estimate" id="budget-ergebnis" data-budget-summary tabindex="-1" aria-labelledby="budget-ergebnis-titel">
+        <h2 id="budget-ergebnis-titel"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Deine Kostenschätzung</h2>
+        <p class="budget-total-label">Budget im ersten Jahr</p>
+        <p class="budget-price" data-year-price <%= !quote.year ? 'hidden' : '' %>><small>ab</small> <strong data-value="year"><%= quote.year %></strong></p>
+        <p class="budget-quote" data-individual <%= quote.year ? 'hidden' : '' %>>Nach Angebot</p>
+        <dl class="budget-breakdown">
+          <div><dt data-value="projectTitle"><%= quote.projectTitle %></dt><dd data-value="project"><%= quote.project %></dd></div>
+          <div><dt data-value="careTitle"><%= quote.careTitle %></dt><dd data-value="care"><%= quote.care %></dd></div>
+          <div data-feature-row <%= !quote.feature ? 'hidden' : '' %>><dt>Sonderumfang</dt><dd data-value="feature"><%= quote.feature %></dd></div>
+        </dl>
+        <a class="budget-inquiry" href="<%= quote.contact %>">Mit dieser Auswahl anfragen <span aria-hidden="true">→</span></a>
+        <button class="budget-inquiry budget-native-inquiry" type="submit" form="budget-auswahl" formaction="/kontakt#schnellanfrage">Mit dieser Auswahl anfragen <span aria-hidden="true">→</span></button>
+        <p class="budget-note">Unverbindliche Schätzung. Hosting, Domain, E-Mail und externe Dienste können hinzukommen.</p>
+        <span class="visually-hidden" role="status" data-budget-announcement></span>
+      </article>
+    </div>
+    <nav class="budget-more" aria-label="Weitere Informationen zu Website-Kosten">
+      <a href="#beispielrechnungen">Beispielrechnungen ansehen <span aria-hidden="true">↓</span></a>
+      <a href="/pakete">Pakete vergleichen <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+  <script type="application/json" data-budget-catalog><%- JSON.stringify(budget.catalog).replace(/</g, '\\u003c') %></script>
 </section>

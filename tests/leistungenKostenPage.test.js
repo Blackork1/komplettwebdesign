@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ejs from 'ejs';
+import { load } from 'cheerio';
+import { buildWebsiteBudget } from '../data/websiteBudget.js';
 
 const controller = readFileSync(new URL('../controllers/leistungenController.js', import.meta.url), 'utf8');
 const viewPath = fileURLToPath(new URL('../views/leistungen/show.ejs', import.meta.url));
@@ -155,7 +157,7 @@ function buildRenderLocals() {
 }
 
 test('kosten page controller contains current package prices and recurring cost separation', () => {
-  assert.match(controller, /Website-Kosten in Berlin: Beispiele und Kostenfaktoren/);
+  assert.match(controller, /Website-Kosten in Berlin berechnen/);
   assert.doesNotMatch(controller, /metaTitle: 'Webdesign Preise Berlin/);
 
   const examples = [
@@ -219,7 +221,7 @@ test('Leistungsseiten zeigen Autor und Stand, ohne Datum nur den Autor', async (
 });
 
 test('Die Kostenseite nennt ihren Stand, die Beispielrechnungen haben einen Sprunglink', () => {
-  assert.match(controller, /'kosten-preise-pakete': \{\n\s+\/\/[^\n]*\n\s+updatedIso: '2026-11-18'/);
+  assert.match(controller, /'kosten-preise-pakete': \{\n\s+\/\/[^\n]*\n\s+updatedIso: '2026-11-28'/);
   assert.match(controller, /updatedAt: latestDate\(row\.updated_at \|\| row\.created_at, override\.updatedIso\)/);
   assert.match(controller, /\{ label: 'Beispielrechnungen ansehen', href: '#beispielrechnungen' \}/);
   assert.match(readFileSync(viewPath, 'utf8'), /<section id="beispielrechnungen" class="leistungen-examples"/);
@@ -232,4 +234,22 @@ test('Das Stand-Datum übersteht die Preis-Ersetzung (Datenbank liefert Date-Obj
   assert.equal(value, '2026-11-18T00:00:00.000Z');
   assert.equal(interpolatePricingTokens({ updatedAt: value }, {}).updatedAt, value);
   assert.equal(latest(null, undefined), null);
+});
+
+
+test('Der Budgetplaner eröffnet die Kostenseite mit einer kalkulierten, direkt anfragbaren Auswahl', async () => {
+  const locals = buildRenderLocals();
+  const catalog = [{ packageKey: 'start', priceAmountCents: 79900, priceType: 'from', priceCurrency: 'EUR', priceLabel: 'ab 799 €' }];
+  locals.websiteBudget = buildWebsiteBudget({}, catalog, []);
+  const $ = load(await ejs.renderFile(viewPath, locals));
+  assert.equal($('main').children().first().attr('id'), 'budgetplaner');
+  assert.equal($('main h1').length, 1);
+  assert.equal($('#budgetplaner').length, 1);
+  assert.equal($('#budget-auswahl input[type=radio]:checked').val(), 'start');
+  assert.equal($('#budget-ergebnis [data-value=year]').text(), '799 €');
+  assert.match($('#budget-ergebnis a').attr('href'), /umfang=start/);
+  assert.equal($('#budget-auswahl').attr('action').split('#')[1], 'budget-ergebnis');
+  const fallback = load(await ejs.renderFile(viewPath, { ...locals, websiteBudget: buildWebsiteBudget({}, [], []) }));
+  assert.equal(fallback('#budgetplaner').length, 0);
+  assert.equal(fallback('main h1').length, 1);
 });

@@ -483,15 +483,15 @@ const SERVICE_PAGE_OVERRIDES = {
   },
   'kosten-preise-pakete': {
     // Stand der Texte in diesem Override (Seitenende „Stand: …“, Schema dateModified).
-    updatedIso: '2026-11-18',
+    updatedIso: '2026-11-28',
     keywordPrimary: 'website kosten berlin',
     keywordSecondary: ['website erstellen lassen berlin kosten', 'was kostet eine website berlin'],
     // „Webdesign Preise Berlin“ gehört zu /pakete. Diese Seite erklärt Kosten mit Beispielrechnungen.
     metaTitle: 'Website-Kosten Berlin: Beispielrechnungen & Kostenfaktoren',
-    metaDescription: 'Was eine Website in Berlin kostet: vier Beispielrechnungen vom Onepager bis zum Projekt mit Sonderfunktionen, Preisfaktoren und laufende Kosten.',
+    metaDescription: 'Berechne dein Website-Budget für Berlin. Vergleiche Erstellung, Wartung und die Kosten im ersten Jahr anhand aktueller Paketpreise und vier Beispielprojekte.',
     // Kurze Wörter in der H1: „Beispielrechnungen“ brach im großen Hero mitten im Wort um (live bei 1366 und 1440 px).
-    h1: 'Website-Kosten in Berlin: Beispiele und Kostenfaktoren',
-    heroSubtitle: 'Vier Beispielrechnungen mit den aktuellen Paketpreisen, für kleine Unternehmen, Selbstständige und lokale Dienstleister in Berlin.',
+    h1: 'Website-Kosten in Berlin berechnen',
+    heroSubtitle: 'Wähle deinen Projektumfang und die gewünschte Betreuung. So siehst du, was deine Website im ersten Jahr kosten kann.',
     // Rollenteilung seit 18.11.2026: Diese Seite rechnet Berliner Projekte mit den echten Paketpreisen durch.
     // Allgemeine Marktpreise und Budgetplanung stehen im Blogartikel /blog/webdesign-preise-2027.
     answerBlock:

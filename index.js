@@ -172,6 +172,7 @@ validateCssAssetManifest(cssAssetManifest, [
   'kontakt.css',
   'kontakt-noscript.css',
   'leistungen.css',
+  'website-budget.css',
   'pricing.css',
   'references.css',
   'seo-landing.css',

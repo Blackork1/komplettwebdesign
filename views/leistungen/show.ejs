@@ -8,6 +8,7 @@
   const pageSlug = page.slug || '';
   const isPricePage = pageSlug === 'kosten-preise-pakete';
   const canonicalPath = page.canonicalPath || (isPricePage ? `/webdesign-berlin/${pageSlug}` : `/leistungen/${pageSlug}`);
+  const showBudget = isPricePage && typeof websiteBudget !== 'undefined' && websiteBudget?.scopes.length > 0;
   const pageUrl = `${baseUrl}${canonicalPath}`;
   const parentBreadcrumb = isPricePage
     ? { label: 'Webdesign Berlin', href: '/' }
@@ -142,7 +143,7 @@
     faqSchema
   ].filter(Boolean);
 %>
-<%- include('../partials/head', { title, description, ogImage, structuredDataBlocks, extraCssAssets: ['leistungen.css'] }) %>
+<%- include('../partials/head', { title, description, ogImage, structuredDataBlocks, extraCssAssets: ['leistungen.css'].concat(showBudget ? ['website-budget.css'] : []) }) %>
 <%- include('../partials/header') %>
 
 <%
@@ -239,6 +240,9 @@
   const heroImage = page.heroImage || null;
 %>
 <main class="service-page service-page--leistungen leistungen-page">
+  <% if (showBudget) { %>
+  <%- include('../partials/website-budget', { budget: websiteBudget, heading: page.hero.title, intro: page.hero.subtitle }) %>
+  <% } else { %>
   <section class="service-hero hero leistungen-service-hero unified-hero"<% if (heroImage?.src) { %> style="--service-hero-image: url('<%= heroImage.src %>');"<% } %>>
     <div class="service-shell leistungen-hero-shell">
       <div class="service-hero__grid leistungen-hero-grid unified-hero__grid">
@@ -258,7 +262,7 @@
           <% } %>
           <% if (page.ctaVariants && page.ctaVariants.length) { %>
           <div class="service-hero__actions hero-cta-variants unified-hero__actions" aria-label="Anfrageoptionen">
-            <% page.ctaVariants.forEach(function(item, index) { %>
+            <% page.ctaVariants.filter(item => item.href !== '#budgetplaner').forEach(function(item, index) { %>
             <a href="<%= item.href %>" class="btn <%= index === 0 ? 'btn-primary' : 'btn-secondary' %> home-hero-reveal home-hero-reveal--actions animate-on-scroll"><%= item.label %></a>
             <% }) %>
           </div>
@@ -278,6 +282,8 @@
       </div>
     </div>
   </section>
+
+  <% } %>
 
   <div class="container leistungen-content">
     <% if (page.answerBlock) { %>
@@ -483,10 +489,6 @@
         <% } %>
       </div>
     </section>
-    <% } %>
-
-    <% if (typeof websiteBudget !== 'undefined' && websiteBudget?.scopes.length) { %>
-    <%- include('../partials/website-budget', { budget: websiteBudget }) %>
     <% } %>
 
     <% if (page.exampleCalculations && page.exampleCalculations.length) { %>
@@ -709,4 +711,5 @@
   });
 </script>
 
+<% if (showBudget) { %><script type="module" src="<%= typeof asset === 'function' ? asset('js/website-budget.js') : '/js/website-budget.js' %>"></script><% } %>
 <%- include('../partials/footer') %>
