@@ -302,7 +302,7 @@ const GEO_PAGE_I18N = {
     ]
   },
   en: {
-    title: 'Free GEO Tester: Check and improve generative search visibility',
+    title: 'Free GEO Test for AI Search Visibility',
     description: 'Run a free GEO website audit across subpages, discover optimization potential, and receive the detailed implementation report via newsletter double opt-in.',
     keywords: 'geo tester, generative engine optimization, geo website audit, llm visibility checker, ai search optimization',
     ogTitle: 'Free GEO Tester',
@@ -691,8 +691,8 @@ function buildTesterSeoExtra(base, canonical, copy, locale, options) {
   };
 
   return `
-    <link rel="alternate" hreflang="${copy.localeCode}" href="${canonical}">
-    <link rel="alternate" hreflang="${locale === 'en' ? 'de-DE' : 'en-US'}" href="${alternateUrl}">
+    <link rel="alternate" hreflang="${locale === 'en' ? 'en' : 'de-DE'}" href="${canonical}">
+    <link rel="alternate" hreflang="${locale === 'en' ? 'de-DE' : 'en'}" href="${alternateUrl}">
     <link rel="alternate" hreflang="x-default" href="${base}${xDefaultPath}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="${copy.localeCode}">

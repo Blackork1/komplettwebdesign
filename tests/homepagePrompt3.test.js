@@ -262,7 +262,7 @@ test('homepage hero uses the final recommended copy and a quieter CTA hierarchy'
   assert.match(controller, /heroBullet3:\s*'Struktur, Design und Entwicklung mit Fokus auf Kontaktanfragen'/);
   assert.match(controller, /heroCtaPrimary:\s*'Beratungsgespräch anfragen'/);
   assert.match(controller, /heroCtaSecondary:\s*'Pakete ansehen'/);
-  assert.match(controller, /heroTrustNote:\s*'Kostenlose Ersteinschätzung'/);
+  assert.match(controller, /heroTrustNote:\s*'Kostenlose Ersteinschätzung per Telefon oder Video\. Ein Treffen in Berlin ist nach Absprache möglich\.'/);
 
   assert.match(homepage, /class="home-hero-trust-note home-hero-reveal home-hero-reveal--trust animate-on-scroll"/);
   assert.match(homepageTemplate, /Du möchtest deine Website in Berlin erstellen lassen\?/);

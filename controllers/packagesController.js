@@ -11,6 +11,7 @@ import { renderBrandEmail } from '../services/emailTemplateService.js';
 import { logNewRequest, logOutgoingMail, ownerNotificationExtras, customerMessageId } from '../services/mailInbox/requestLog.js';
 import pricingService from '../services/pricingService.js';
 import { buildPackageSchemas } from '../util/seoSchemas.js';
+import { englishAddon, englishComparison, englishPackage, englishPackageNotes, englishPriceLabel } from '../data/englishPackageCopy.js';
 import { getPackageSearchIntent, mergePackageFaqs } from '../data/packageSearchIntent.js';
 
 
@@ -46,16 +47,7 @@ function resolvePackageLocale(req) {
   if (req.baseUrl?.startsWith('/en')) return 'en';
   if (req.originalUrl?.startsWith('/en/')) return 'en';
   if (req.query?.lng === 'en') return 'en';
-  const referer = String(req.get('referer') || '');
-  if (referer.includes('/en/') || referer.endsWith('/en')) return 'en';
   return 'de';
-}
-
-function toEnglishPriceLabel(label = '') {
-  return String(label)
-    .replace(/^ab\s+/i, 'from ')
-    .replace(/\s*€\b/g, ' EUR')
-    .replace(/oder nach Aufwand/i, 'or by effort');
 }
 
 function packageTitle(pkg, isEn = false) {
@@ -81,19 +73,19 @@ function escapeHtml(value = '') {
   return escapeHtmlAttribute(value);
 }
 
-function buildPackageSummaryLabel(packages = [], isEn = false) {
+function buildPackageSummaryLabel(packages = []) {
   const visible = packages.filter(Boolean).slice(0, 4);
   if (!visible.length) return '';
   const parts = visible.map((pkg) => {
-    const label = isEn ? toEnglishPriceLabel(pkg.priceLabel) : pkg.priceLabel;
-    return `${pkg.name || pkg.displayName}: ${label}`;
+    const label = pkg.priceLabel;
+    return [pkg.name || pkg.displayName, label].filter(Boolean).join(': ');
   });
-  return parts.join(isEn ? ', ' : ', ');
+  return parts.join(', ');
 }
 
 function buildPackagesListMeta({ isEn, lowestPriceLabel }) {
   const deLowest = lowestPriceLabel ? ` ab ${lowestPriceLabel}` : '';
-  const enLowest = lowestPriceLabel ? ` from ${toEnglishPriceLabel(lowestPriceLabel)}` : '';
+  const enLowest = lowestPriceLabel ? ` from ${englishPriceLabel(lowestPriceLabel)}` : '';
   return isEn
     ? {
       title: `Website Packages & Pricing${enLowest} | Berlin`,
@@ -109,7 +101,7 @@ function buildPackagesListMeta({ isEn, lowestPriceLabel }) {
 
 function buildPackageDetailMeta({ pack, isEn }) {
   const name = pack?.name || 'Website';
-  const label = isEn ? toEnglishPriceLabel(pack?.priceLabel || '') : (pack?.priceLabel || '');
+  const label = pack?.priceLabel || '';
   const fallbackDescription = packageDescription(pack);
   return {
     title: isEn
@@ -176,13 +168,13 @@ function normalizeFaqsForSchema(faqs = []) {
     .map((faq) => ({ q: faq.question, a: faq.answer }));
 }
 
-function withComparisonValueMap(rows = [], packages = [], isEn = false) {
+export function withComparisonValueMap(rows = [], packages = []) {
   const dynamicPriceMap = Object.fromEntries(
     (packages || [])
       .filter((pkg) => pkg?.packageKey && pkg?.priceLabel)
       .map((pkg) => [
         pkg.packageKey,
-        isEn ? toEnglishPriceLabel(pkg.priceLabel) : pkg.priceLabel
+        pkg.priceLabel
       ])
   );
 
@@ -286,8 +278,10 @@ export async function listPackages(req, res) {
       pricingService.getLowestVisiblePackagePriceLabel()
     ]);
 
-    const packages = await enrichOverviewPackages(overviewPackagesRaw);
-    const comparisonRows = withComparisonValueMap(comparisonRowsRaw, comparisonPackages, isEn);
+    const cataloguePackages = await enrichOverviewPackages(overviewPackagesRaw);
+    const packages = isEn ? cataloguePackages.map(englishPackage).filter(Boolean) : cataloguePackages;
+    const tablePackages = isEn ? comparisonPackages.map(englishPackage).filter(Boolean) : comparisonPackages;
+    const comparisonRows = isEn ? englishComparison(tablePackages) : withComparisonValueMap(comparisonRowsRaw, comparisonPackages);
     const overviewFaqs = packages.flatMap((pkg) =>
       (pkg.overviewFaqs || []).map((faq) => ({
         ...faq,
@@ -296,7 +290,7 @@ export async function listPackages(req, res) {
         slug: pkg.slug
       }))
     );
-    const packageSummaryLabel = buildPackageSummaryLabel(packages, isEn);
+    const packageSummaryLabel = buildPackageSummaryLabel(packages);
     const baseMeta = buildPackagesListMeta({ isEn, lowestPriceLabel });
     const pageMeta = {
       ...baseMeta,
@@ -312,11 +306,11 @@ export async function listPackages(req, res) {
 
     res.render('packages_list', {
       packages,
-      comparisonPackages,
+      comparisonPackages: tablePackages,
       comparisonRows,
       overviewFaqs,
-      globalNotes,
-      lowestPriceLabel,
+      globalNotes: isEn ? englishPackageNotes : globalNotes,
+      lowestPriceLabel: isEn ? englishPriceLabel(lowestPriceLabel) : lowestPriceLabel,
       packageSummaryLabel,
       lng,
       isEn,
@@ -346,7 +340,7 @@ export async function showPackage(req, res) {
       return res.redirect(Number(redirectTarget.statusCode || 301), `${isEn ? '/en' : ''}${redirectTarget.targetPath}`);
     }
 
-    const [pack, previewPackages, globalNotes, optionalAddOns, addOnsTickerConfig] = await Promise.all([
+    const [cataloguePack, previewPackages, globalNotes, optionalAddOns, addOnsTickerConfig] = await Promise.all([
       pricingService.getPackageWithDetailsBySlug(slug),
       pricingService.getPackagesForComparison(),
       pricingService.getGlobalPricingNotes('packages'),
@@ -356,6 +350,7 @@ export async function showPackage(req, res) {
       }),
       pricingService.getGlobalPricingNotes('package_detail_addons_config').catch(() => [])
     ]);
+    const pack = isEn && cataloguePack ? englishPackage(cataloguePack) : cataloguePack;
     if (!pack) return res.status(404).send(isEn ? 'Package not found' : 'Paket nicht gefunden');
     const searchIntent = applyPackageSearchIntent(pack, isEn);
 
@@ -370,7 +365,7 @@ export async function showPackage(req, res) {
       const schemaFaqs = await pricingService.getPackageFaqs(pack.id, { detailOnly: true, schemaOnly: true });
       const baseUrl = resolveBaseUrl(req, res.locals.canonicalBaseUrl);
       const url = `${baseUrl}${isEn ? '/en' : ''}${pack.canonicalPath || `/pakete/${slug}`}`;
-      pack.visibleFaqs = [...intentSchemaFaqs(searchIntent), ...normalizeFaqsForSchema(schemaFaqs)];
+      pack.visibleFaqs = [...intentSchemaFaqs(searchIntent), ...normalizeFaqsForSchema(isEn ? pack.faqs : schemaFaqs)];
       jsonLd = buildPackageSchemas({ pack, url, baseUrl, lng });
     } catch (err) {
       console.error('❌ showPackage (schema):', err?.message || err);
@@ -383,9 +378,9 @@ export async function showPackage(req, res) {
         ...pack,
         description: packageDescription(pack)
       },
-      previewPackages,
-      globalNotes,
-      optionalAddOns,
+      previewPackages: isEn ? previewPackages.map(englishPackage).filter(Boolean) : previewPackages,
+      globalNotes: isEn ? englishPackageNotes : globalNotes,
+      optionalAddOns: isEn ? optionalAddOns.map(englishAddon).filter(Boolean) : optionalAddOns,
       addOnsTickerDurationSeconds: resolveAddOnsTickerDurationSeconds(addOnsTickerConfig),
       slots,
       title: detailMeta.title,
@@ -459,7 +454,8 @@ export async function handleContact(req, res) {
   }
   try {
     // Paketdaten holen (für Mail & Bestätigung)
-    const pack = await pricingService.getPackageWithDetailsBySlug(slug);
+    const cataloguePack = await pricingService.getPackageWithDetailsBySlug(slug);
+    const pack = isEn && cataloguePack ? englishPackage(cataloguePack) : cataloguePack;
     if (!pack) return res.status(404).send(isEn ? 'Package not found' : 'Paket nicht gefunden');
 
     if (hasSelectedSlot) {
@@ -508,9 +504,9 @@ export async function handleContact(req, res) {
     } else {
       const html = isEn
         ? `
-        <p>Hello <strong>${name}</strong>,</p>
+        <p>Hello <strong>${escapeHtml(name)}</strong>,</p>
         <p>
-          You selected the <strong>${pack.name} package</strong>.
+          You selected the <strong>${escapeHtml(pack.name)} package</strong>.
           No worries, you do not need to pay anything yet.
           We will first meet for an online consultation
           (in person is also possible).
@@ -518,9 +514,9 @@ export async function handleContact(req, res) {
         <p>Best regards<br>Komplett Webdesign</p>
       `
         : `
-        <p>Hallo <strong>${name}</strong>,</p>
+        <p>Hallo <strong>${escapeHtml(name)}</strong>,</p>
         <p>
-          Du hast dich für das <strong>${pack.name}-Paket</strong> entschieden.
+          Du hast dich für das <strong>${escapeHtml(pack.name)}-Paket</strong> entschieden.
           Keine Sorge, du musst noch nichts bezahlen.
           Ich melde mich zunächst zu einem Online-Beratungsgespräch
           (gern auch persönlich).
@@ -569,7 +565,7 @@ export async function handleContact(req, res) {
       pricingService.getGlobalPricingNotes('package_detail_addons_config').catch(() => [])
     ]);
     const searchIntent = applyPackageSearchIntent(pack, isEn);
-    pack.visibleFaqs = [...intentSchemaFaqs(searchIntent), ...normalizeFaqsForSchema(schemaFaqs)];
+    pack.visibleFaqs = [...intentSchemaFaqs(searchIntent), ...normalizeFaqsForSchema(isEn ? pack.faqs : schemaFaqs)];
     const detailMeta = buildPackageDetailMeta({ pack, isEn });
     const baseUrl = resolveBaseUrl(req, res.locals.canonicalBaseUrl);
     const packageCanonicalPath = pack.canonicalPath || `/pakete/${slug}`;
@@ -592,9 +588,9 @@ export async function handleContact(req, res) {
         ...pack,
         description: packageDescription(pack)
       },
-      previewPackages,
-      globalNotes,
-      optionalAddOns,
+      previewPackages: isEn ? previewPackages.map(englishPackage).filter(Boolean) : previewPackages,
+      globalNotes: isEn ? englishPackageNotes : globalNotes,
+      optionalAddOns: isEn ? optionalAddOns.map(englishAddon).filter(Boolean) : optionalAddOns,
       addOnsTickerDurationSeconds: resolveAddOnsTickerDurationSeconds(addOnsTickerConfig),
       lng,
       isEn,

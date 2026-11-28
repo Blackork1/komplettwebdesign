@@ -111,6 +111,7 @@ export const CAFE_PAGE = Object.freeze({
     {
       type: 'cards',
       id: 'inhalte',
+      previousId: 'leistungen',
       soft: true,
       chip: 'Inhalte',
       title: 'Was auf die Website eines Cafés gehört',
@@ -245,6 +246,7 @@ export const CAFE_PAGE = Object.freeze({
     {
       type: 'checklist',
       id: 'google',
+      previousId: 'checkliste',
       soft: true,
       chip: 'Local SEO',
       title: 'Bei „Café in der Nähe“ gefunden werden',

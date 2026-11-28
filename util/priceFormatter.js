@@ -27,6 +27,29 @@ export function formatCurrencyCents(amountCents, currency = 'EUR') {
   return `${sign}${euroPart}${decimalPart} ${suffix}`;
 }
 
+const maintenanceUnits = Object.freeze({ monthly: '/Monat', yearly: '/Jahr', one_time: ' einmalig' });
+
+export function maintenancePriceLabel(cents, cycle) {
+  if (!Number.isSafeInteger(cents) || cents < 0 || !Object.hasOwn(maintenanceUnits, cycle)) return 'nach Angebot';
+  return 'ab ' + formatCurrencyCents(cents) + maintenanceUnits[cycle];
+}
+
+// Free-form overrides and recurring amounts cannot establish a one-time minimum.
+export function isOneTimePackagePrice(pkg) {
+  if (!['from', 'fixed'].includes(pkg.priceType) || pkg.priceLabelOverride || pkg.priceCurrency !== 'EUR'
+    || !Number.isSafeInteger(pkg.priceAmountCents) || pkg.priceAmountCents <= 0) return false;
+  const amount = formatCurrencyCents(pkg.priceAmountCents);
+  return [amount, 'ab ' + amount, amount + ' einmalig', 'ab ' + amount + ' einmalig'].includes(pkg.priceLabel);
+}
+
+export function lowestOneTimePackagePrice(packages) {
+  let lowest = null;
+  for (const pkg of packages) {
+    if (isOneTimePackagePrice(pkg) && (lowest === null || pkg.priceAmountCents < lowest)) lowest = pkg.priceAmountCents;
+  }
+  return lowest;
+}
+
 export function getPriceLabel(packageRecord) {
   const override = readField(packageRecord, 'priceLabelOverride', 'price_label_override');
   if (override) return override;

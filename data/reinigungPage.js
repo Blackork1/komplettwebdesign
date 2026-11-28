@@ -149,8 +149,8 @@ export const REINIGUNG_PAGE = Object.freeze({
       variant: 'suchbegriffe',
       id: 'suchbegriffe',
       chip: 'SEO für Reinigungsfirmen',
-      title: 'SEO für Reinigungsfirmen: Jeder Suchbegriff braucht seine Seite',
-      intro: 'Auftraggeber suchen nach Leistung und Bezirk: „Gebäudereinigung Berlin Mitte“, „Treppenhausreinigung Pankow“, „Praxisreinigung Berlin“. Google zeigt dann die Seite, die genau diese Frage beantwortet. So ordnest du die wichtigsten Suchbegriffe den Seiten deiner Website zu.',
+      title: 'SEO für Reinigungsfirmen nach Leistung und Zielgruppe',
+      intro: 'Eine Hausverwaltung sucht andere Informationen als eine Arztpraxis. Die Beispiele zeigen, wie du mehrere Suchbegriffe auf einer Seite bündeln kannst, wenn sie dieselbe Leistung betreffen.',
       domain: 'deine-reinigung.de',
       rows: [
         { query: 'büroreinigung berlin', path: 'bueroreinigung', title: 'Büroreinigung in Berlin: Turnus, Umfang, Ansprechpartner', text: 'Unterhaltsreinigung ab einmal pro Woche, Leistungsverzeichnis zum Ansehen, Angebot nach Besichtigung.' },
@@ -160,7 +160,8 @@ export const REINIGUNG_PAGE = Object.freeze({
         { query: 'gebäudereinigung charlottenburg', path: 'einsatzgebiet', title: 'Einsatzgebiet: Bezirke, in denen wir täglich arbeiten', text: 'Eine Seite für alle Bezirke, mit Referenzobjekten statt kopierter Texte pro Bezirk.' },
         { query: 'gebäudereinigung berlin jobs', path: 'karriere', title: 'Jobs in der Gebäudereinigung: Stellen und Bewerbung', text: 'Offene Stellen, Arbeitszeiten und eine Bewerbung, die auf dem Handy in wenigen Minuten erledigt ist.' }
       ],
-      note: 'Die Beispiele orientieren sich an echten Suchvorschlägen bei Google. Welche Begriffe für deinen Betrieb zählen, klären wir im Erstgespräch und legen danach die Seiten fest.'
+      note: 'Welche Leistungen suchen deine Wunschkunden und welche Begriffe verwenden sie dafür?',
+      noteLink: { href: '/ratgeber/seo-zielgruppen-content-marketing', label: 'So bestimmst du Zielgruppe und Suchbegriffe für deine Website' }
     },
     {
       type: 'feature',
@@ -233,6 +234,24 @@ export const REINIGUNG_PAGE = Object.freeze({
       title: 'Die Angebotsanfrage: alle Angaben für ein passendes Angebot',
       text: 'Ein Reinigungsangebot hängt von Objekt, Fläche und Turnus ab. Fragt das Formular genau das ab, kannst du schon beim ersten Rückruf einschätzen, ob der Auftrag passt, und die Besichtigung gezielt vorbereiten.',
       formLabel: 'Beispiel: Felder der Angebotsanfrage',
+      preview: {
+        title: 'Eine Besichtigungsanfrage ausprobieren',
+        intro: 'Wähle Objekt und Turnus. Die Vorschau zeigt, welche Angaben der Betrieb vor dem ersten Rückruf hätte. Es wird keine Anfrage verschickt.',
+        resultLabel: 'So liest sich die Anfrage im Reinigungsbetrieb',
+        choices: [
+          { label: 'Beispielobjekt', options: [
+            { label: 'Büro, 200 m²', text: 'Wir suchen eine Unterhaltsreinigung für unser Büro mit 200 m². Zugang ist nach Büroschluss möglich.' },
+            { label: 'Treppenhaus, fünf Etagen', text: 'Wir verwalten ein Wohnhaus mit fünf Etagen. Zur Besichtigung kann der Hausmeister die Gemeinschaftsflächen zeigen.' },
+            { label: 'Praxis, 120 m²', text: 'Unsere Praxis hat 120 m². Den Hygieneplan und die Behandlungsräume können wir beim Termin gemeinsam durchgehen.' }
+          ] },
+          { label: 'Gewünschter Turnus', options: [
+            { label: 'Wöchentlich', text: 'Die Reinigung ist einmal pro Woche vorgesehen. Wann können Sie das Objekt besichtigen?' },
+            { label: 'Werktäglich', text: 'Wir benötigen eine Reinigung von Montag bis Freitag. Wann hätten Sie Zeit für eine Besichtigung?' },
+            { label: 'Einmalig', text: 'Es geht um eine einmalige Reinigung. Können wir dafür einen Besichtigungstermin vereinbaren?' }
+          ] }
+        ],
+        link: { href: '/referenzen/tm-sauber-mehr', label: 'So führt TM Sauber & Mehr von der Leistungsseite zur Besichtigung' }
+      },
       fields: [
         { label: 'Um welches Objekt geht es?', hint: 'Büro, Praxis, Treppenhaus, Haushalt' },
         { label: 'Welche Leistung wird gebraucht?', hint: 'Auswahl deiner Leistungen' },

@@ -68,8 +68,7 @@
       </div>
 
       <figure class="rg-detail-media blog-hero__media unified-hero__media-frame">
-        <% const postPicture = typeof contentImage === 'function' ? contentImage(post.image_url || '/images/default-blog.webp') : { src: post.image_url || '/images/default-blog.webp' }; %>
-              <img src="<%= postPicture.src %>"<% if (postPicture.srcset) { %> srcset="<%= postPicture.srcset %>" sizes="<%= postPicture.sizes %>"<% } %><% if (postPicture.width) { %> width="<%= postPicture.width %>" height="<%= postPicture.height %>"<% } %> alt="<%= post.image_alt || post.title %>" loading="eager" fetchpriority="high">
+        <img <%- include('../partials/content-image-source', { source: post.image_url || '/images/default-blog.webp', layout: 'hero' }) %> alt="<%= post.image_alt || post.title %>" loading="eager" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -81,6 +80,12 @@
       <% } %>
       <div class="rg-article-body" <% if (isPreview) { %>id="pruefung-gesamter-artikel"<% } %>>
         <%- renderedContent %>
+        <% if (post.slug === 'barrierefreie-website-bfsg') { %>
+        <section aria-labelledby="bfsg-gesetzesgrundlagen">
+          <h2 id="bfsg-gesetzesgrundlagen">Die Regeln im Gesetz nachlesen</h2>
+          <p>Welche Angebote für Verbraucher erfasst sind, steht in <a href="https://www.gesetze-im-internet.de/bfsg/__1.html">§ 1 BFSG zum Anwendungsbereich</a>. Für kleine Betriebe, die Dienstleistungen anbieten, ist außerdem die <a href="https://www.gesetze-im-internet.de/bfsg/__3.html">Ausnahme für Kleinstunternehmen in § 3 Absatz 3 BFSG</a> relevant.</p>
+        </section>
+        <% } %>
       </div>
 
       <% if (!isPreview && typeof supplementalFaq !== 'undefined' && Array.isArray(supplementalFaq) && supplementalFaq.length) { %>

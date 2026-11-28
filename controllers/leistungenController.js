@@ -2,6 +2,8 @@
 import pool from '../util/db.js';
 import { PACKAGE_GLOBAL_NOTES } from '../data/packages.js';
 import { addOns } from '../data/addOns.js';
+import { buildWebsiteBudget } from '../data/websiteBudget.js';
+import { isOneTimePackagePrice } from '../util/priceFormatter.js';
 import { maintenancePlans } from '../data/maintenancePlans.js';
 import { withServiceHeroImage } from '../data/serviceHeroImages.js';
 import { normalizeLegacyPublicCopy } from '../util/legacyPublicCopy.js';
@@ -278,7 +280,7 @@ const SERVICE_PAGE_OVERRIDES = {
   'responsives-design-mobile': {
     keywordPrimary: 'responsives webdesign berlin',
     keywordSecondary: ['mobile website berlin', 'mobile optimierung webdesign'],
-    metaTitle: 'Responsives Webdesign Berlin | Mobile Websites, die konvertieren',
+    metaTitle: 'Responsives Webdesign Berlin für Handy und Desktop',
     metaDescription: 'Responsives Webdesign in Berlin: mobile Nutzerführung, schnelle Ladezeiten und klare CTAs als Grundlage für bessere Nutzung auf Smartphone und Desktop.',
     h1: 'Responsives Webdesign in Berlin: Mobile Websites mit klarer Conversion-Führung',
     answerBlock:
@@ -496,6 +498,7 @@ const SERVICE_PAGE_OVERRIDES = {
       'Was eine Website in Berlin kostet, hängt vor allem von Seitenumfang, Inhalten, Funktionen und laufendem Betrieb ab. Meine Pakete starten bei {{lowestPackagePriceLabel}}. Weiter unten rechne ich vier typische Berliner Projekte durch, vom Onepager bis zum Projekt mit Sonderfunktionen. Zusatzleistungen, Drittanbieter und laufende Kosten ordne ich getrennt ein, damit du Projektbudget und Betrieb sauber unterscheiden kannst. Welche Preise am Markt üblich sind und wie du dein Budget allgemein planst, erklärt der Ratgeber zu den Webdesign-Preisen 2027.',
     ctaVariants: [
       { label: 'Kosten einschätzen lassen', href: '/kontakt' },
+      { label: 'Budget selbst berechnen', href: '#budgetplaner' },
       { label: 'Beispielrechnungen ansehen', href: '#beispielrechnungen' },
       { label: 'Pakete vergleichen', href: '/pakete' }
     ],
@@ -608,7 +611,7 @@ function buildDynamicCostPagePackages(visiblePackages = []) {
       id: pkg.packageKey || pkg.slug,
       name: pkg.displayName || pkg.name,
       priceLabel: pkg.priceLabel,
-      priceNote: pkg.priceType === 'custom' ? 'nach Aufwand und vereinbartem Umfang' : 'einmalig im vereinbarten Umfang',
+      priceNote: isOneTimePackagePrice(pkg) ? 'einmalig im vereinbarten Umfang' : 'nach vereinbartem Umfang und Abrechnung',
       href: pkg.canonicalPath,
       description: pkg.shortDescription || pkg.positioning,
       scope: pkg.pageScope,
@@ -775,6 +778,7 @@ export async function showLeistungPage(req, res, next) {
 
     res.render('leistungen/show', {
       page,
+      websiteBudget: override.costPageContent ? buildWebsiteBudget(req.query, visiblePackages, costDbData.maintenancePlans) : null,
       title: page.metaTitle,
       description: page.metaDescription,
       ogImage: page.heroImage?.src || null

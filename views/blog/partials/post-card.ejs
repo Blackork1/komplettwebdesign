@@ -7,7 +7,7 @@ const cardCategory = post.category || 'Blog';
 <article class="rg-guide-card" data-blog-post-card>
   <a href="/blog/<%= post.slug %>" class="rg-guide-link" aria-label="<%= cardTitle %>">
     <div class="rg-guide-image-wrap">
-      <img src="<%= cardImage %>" alt="<%= cardTitle %>" loading="lazy" />
+      <img <%- include('../../partials/content-image-source', { source: cardImage }) %> alt="<%= cardTitle %>" loading="lazy" />
       <span class="rg-chip"><%= cardCategory %></span>
     </div>
     <div class="rg-guide-content">

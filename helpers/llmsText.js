@@ -1,3 +1,4 @@
+import { lowestOneTimePackagePrice, formatCurrencyCents } from '../util/priceFormatter.js';
 import { SITE_FACTS } from './siteFacts.js';
 import { packages as fallbackPackages } from '../data/packages.js';
 import { INDUSTRY_DIRECTORY } from '../data/industryDirectory.js';
@@ -37,9 +38,7 @@ function serviceLinks() {
 }
 
 function pricingFor(packages) {
-  const start = packages.find((pkg) => String(pkg.slug || pkg.packageKey).toLowerCase() === 'start') || packages[0];
-  const lowest = String(start?.priceLabel || '').replace(/^ab\s+/i, '');
-  return { visiblePackages: packages, lowestPackagePriceLabel: lowest || null };
+  return { visiblePackages: packages, lowestPackagePriceLabel: formatCurrencyCents(lowestOneTimePackagePrice(packages)) };
 }
 
 function listingSection(title, items, base, prefix) {

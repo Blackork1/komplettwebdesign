@@ -35,6 +35,13 @@
     <% }) %>
   </nav>
 
+  <% if (Number.isInteger(summary.projektanfragen)) { %>
+  <p><strong><%= summary.projektanfragen %> bestätigte Projektanfragen</strong> aus den Eingängen der letzten 28 Tage.
+    Davon gingen <%= summary.websiteanfragen %> über ein Websiteformular oder die Terminbuchung ein.
+    Bei <%= summary.suchanfragen %> ist die organische Google-Suche als Herkunft bestätigt.
+    Aus diesen Anfragen sind bisher <%= summary.auftraege %> Aufträge entstanden.</p>
+  <% } %>
+
   <form class="inbox-search" method="GET" action="/admin/anfragen" role="search">
     <% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
     <label class="visually-hidden" for="inbox-q">Suche</label>

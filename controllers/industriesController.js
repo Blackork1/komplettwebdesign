@@ -290,7 +290,7 @@ export async function listIndustries(req, res) {
     };
 
     res.render('industries/index', {
-      title: 'Branchen – Webdesign & SEO für Berliner KMU | Komplett Webdesign',
+      title: 'Webdesign nach Branche für Berliner Unternehmen',
       description: 'Webdesign für Berliner Branchen: Arztpraxen, Physiotherapie, Steuerberater, Friseure, Werkstätten, Gastronomie und mehr, mit Inhalten und Preisen je Branche.',
       baseUrl,
       featured,

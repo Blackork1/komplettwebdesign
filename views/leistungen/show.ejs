@@ -485,6 +485,10 @@
     </section>
     <% } %>
 
+    <% if (typeof websiteBudget !== 'undefined' && websiteBudget?.scopes.length) { %>
+    <%- include('../partials/website-budget', { budget: websiteBudget }) %>
+    <% } %>
+
     <% if (page.exampleCalculations && page.exampleCalculations.length) { %>
     <section id="beispielrechnungen" class="leistungen-examples" aria-labelledby="leistungen-examples-title">
       <h2 id="leistungen-examples-title">Beispielrechnungen für typische Website-Projekte</h2>

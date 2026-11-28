@@ -13,6 +13,7 @@ import { rewriteLegacyInternalLinks } from '../util/legacyInternalLinks.js';
 import { isNoindexBlogSlug } from '../data/blogRedirects.js';
 import { normalizeFaqEntities } from '../util/seoSchemas.js';
 import { prepareArticleTables } from '../helpers/articleTables.js';
+import { CONTENT_IMAGE_DIMENSIONS } from '../data/contentImageDimensions.js';
 
 const GENERAL_ANCHOR = 'pruefung-gesamter-artikel';
 const RESERVED_PREVIEW_IDS = Object.freeze([
@@ -67,6 +68,12 @@ export function ensureContentImageAlt(html, fallback = '') {
   let changed = false;
   $('img').each((index, element) => {
     const image = $(element);
+    const src = image.attr('src');
+    if (Object.hasOwn(CONTENT_IMAGE_DIMENSIONS, src) && !image.attr('width') && !image.attr('height')) {
+      const [width, height] = CONTENT_IMAGE_DIMENSIONS[src];
+      image.attr({ width: String(width), height: String(height) });
+      changed = true;
+    }
     if (image.attr('alt') !== undefined) return;
     const heading = image.prevAll('h2, h3, h4').first().text().trim()
       || image.parents().prevAll('h2, h3, h4').first().text().trim();

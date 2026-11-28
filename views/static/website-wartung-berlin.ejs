@@ -109,9 +109,25 @@
 
     <section id="intro" class="maintenance-section">
       <div class="maintenance-shell animate-on-scroll">
-        <p class="maintenance-section-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i>Nach dem Launch</p>
+        <p class="maintenance-section-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i>Betreuung übernehmen</p>
         <h2><%= page.intro.title %></h2>
         <p class="maintenance-section-lead"><%= page.intro.text %></p>
+        <a href="#uebernahmebeispiel">Beispiel für eine Übernahme ansehen</a>
+      </div>
+    </section>
+
+    <section id="uebernahmebeispiel" class="maintenance-section">
+      <div class="maintenance-shell">
+        <h2><%= page.takeoverExample.title %></h2>
+        <div class="maintenance-card-grid">
+          <% page.takeoverExample.steps.forEach((step) => { %>
+          <article class="maintenance-card"><h3><%= step.title %></h3><p><%= step.text %></p></article>
+          <% }); %>
+        </div>
+        <div class="maintenance-actions">
+          <a class="btn btn-primary" href="<%= page.hero.primaryCta.url %>" data-track="cta" data-cta-name="wartung_uebernahme_anfragen" data-cta-location="wartung_beispiel">Übernahme meiner Website anfragen</a>
+          <a class="btn btn-secondary" href="#plans">Monatliche Wartungspakete vergleichen</a>
+        </div>
       </div>
     </section>
 
@@ -144,7 +160,6 @@
           <article class="maintenance-card">
             <div class="maintenance-card-icon"><i class="fa-solid <%= ['fa-bug', 'fa-plug', 'fa-box-archive', 'fa-signal', 'fa-pen-to-square', 'fa-shield-halved'][index] || 'fa-check' %>" aria-hidden="true"></i></div>
             <h3><%= point.charAt(0).toUpperCase() + point.slice(1) %></h3>
-            <p>Dieser Punkt wird im passenden Wartungsrahmen eingeordnet und nicht pauschal als offenes Versprechen behandelt.</p>
           </article>
           <% }) %>
         </div>
@@ -384,6 +399,7 @@
         </div>
       </div>
     </section>
+    <%- include('../partials/autor-stand', { stand: '2026-11-28' }) %>
   </main>
 
   <%- include('../partials/footer') %>

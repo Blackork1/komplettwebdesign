@@ -27,7 +27,7 @@ import {
 import { sendConversationMail, replySubject } from '../services/mailInbox/outboundService.js';
 import { summaryRowsToText, ownerNotificationExtras, logNewRequest, logOutgoingMail } from '../services/mailInbox/requestLog.js';
 import { createMailInboxSchema, ensureMailInboxSchema, resetMailInboxSchemaCacheForTests, MAIL_INBOX_SCHEMA_SQL } from '../services/mailInbox/schema.js';
-import { createMailConversationRepository } from '../repositories/mailConversationRepository.js';
+import { createMailConversationRepository, LEAD_ORIGINS, LEAD_STAGES } from '../repositories/mailConversationRepository.js';
 import { createAdminInboxController, createUnreadBadgeMiddleware, presentMessage } from '../controllers/adminInboxController.js';
 
 const OWN = 'kontakt@komplettwebdesign.de';
@@ -201,6 +201,16 @@ test('Datenbank richtet sich selbst ein: Sperre, Tabellen, Freigabe, nur einmal 
   await ensureMailInboxSchema(flaky);
   assert.equal(attempts, 2);
   resetMailInboxSchemaCacheForTests();
+});
+
+test('Projekteinordnung speichert bestätigte Auswahl und lässt ungültige Werte unberührt', async () => {
+  const calls = [];
+  const db = { async query(sql, params) { calls.push({ sql, params }); return { rows: [] }; } };
+  const repo = createMailConversationRepository(db, { ensureSchema: async () => {} });
+  await repo.setLeadAssessment(17, 'suche', 'gespraech');
+  assert.deepEqual(calls[0].params, [17, 'suche', 'gespraech']);
+  await assert.rejects(repo.setLeadAssessment(17, 'vermutlich-google', 'auftrag'));
+  assert.equal(calls.length, 1);
 });
 
 test('Repository: Eingang öffnet wieder, Antwort markiert beantwortet, Notiz ändert nichts', async () => {
@@ -580,6 +590,7 @@ test('Ansichten: Verlauf escaped fremde Inhalte, Formulare tragen CSRF-Token', a
     sourceLabel: 'Kontakt-Pop-up',
     statusLabels: { offen: 'Offen', beantwortet: 'Beantwortet', erledigt: 'Erledigt' },
     statuses: ['offen', 'beantwortet', 'erledigt'],
+    leadOrigins: LEAD_ORIGINS, leadStages: LEAD_STAGES,
     messages: [message],
     createdAt: '24.10.2026, 11:00',
     notice: null,

@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="de">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Webdesign-Pakete</title>
-  <link rel="stylesheet" href="<%= cssAsset('pricing.css') %>">
-</head>
-  <%- include('partials/head') %>
+<%- include('partials/head', { extraCssAssets: ['pricing.css'] }) %>
 
 <body>
   <h1>Unsere Pakete</h1>
@@ -34,26 +25,6 @@
     </div>
     <% }) %>
 
-      <script>
-        const stripe = Stripe('<%= stripePublishable %>');
-        document.querySelectorAll('.checkout-form').forEach(form => {
-          form.addEventListener('submit', async e => {
-            e.preventDefault();
-            const data = {
-              packageId: form.querySelector('input[name="packageId"]').value,
-              mode: form.querySelector('input[name="mode"]').value
-            };
-            const response = await fetch(form.action, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(data)
-            });
-            const { sessionId, error } = await response.json();
-            if (error) return alert(error);
-            await stripe.redirectToCheckout({ sessionId });
-          });
-        });
-      </script>
 </body>
 
 </html>

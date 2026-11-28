@@ -34,6 +34,15 @@ export function tidyPricePhrases(text) {
   return DOUBLED_PRICE_PREFIXES.reduce((current, [pattern, replacement]) => current.replace(pattern, replacement), String(text));
 }
 
+// The same price token appears in page templates, CMS copy and metadata.
+export function replaceMissingLowestPrice(text, lng) {
+  return text.replace(/(?:\b(starten bei|start at|ab|bei|from|at)\s+)?\{\{\s*lowestPackagePriceLabel(?:\.en)?\s*\}\}/gi, (_, prefix = '') => {
+    if (prefix.toLowerCase() === 'starten bei') return 'werden individuell kalkuliert';
+    if (prefix.toLowerCase() === 'start at') return 'are individually quoted';
+    return lng === 'en' ? 'by quote' : 'auf Anfrage';
+  });
+}
+
 export function buildPricingViewModel({
   visiblePackages = [],
   packagePriceMap = {},
@@ -98,7 +107,8 @@ export function interpolatePricingTokens(value, pricingInput = {}, { lng = 'de' 
     : buildPricingViewModel(pricingInput);
 
   if (typeof value === 'string') {
-    return tidyPricePhrases(value.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_match, token) => replaceToken(token, pricing, lng)));
+    const text = value.includes('lowestPackagePriceLabel') && !pricing.lowestLabel(lng) ? replaceMissingLowestPrice(value, lng) : value;
+    return tidyPricePhrases(text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_match, token) => replaceToken(token, pricing, lng)));
   }
 
   if (Array.isArray(value)) {

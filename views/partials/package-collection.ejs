@@ -20,7 +20,7 @@ const packageImage = pkg => ({start:'/images/paket-start.webp',business:'/images
           <div class="package-visual">
             <div class="package-frame">
               <a class="package-image-link" href="<%= packageUrl(pkg) %>" aria-label="<%= canShowPackageDetail(pkg) ? (isEn ? `Learn more about ${pkg.name}` : `Mehr erfahren über ${pkg.name}`) : (isEn ? `Request ${pkg.name}` : `${pkg.name}-Paket anfragen`) %>" data-track="cta" data-cta-name="packages_image_<%= pkg.slug %>" data-cta-location="packages_list" data-package-id="<%= pkg.packageKey %>">
-                <img src="<%= packageImage(pkg) %>" alt="Visualisierung des Leistungsumfangs für <%= packageTitle(pkg) %>" loading="lazy" />
+                <img <%- include('content-image-source', { source: packageImage(pkg) }) %> alt="<%= isEn ? packageTitle(pkg) : 'Visualisierung des Leistungsumfangs für ' + packageTitle(pkg) %>" loading="lazy" />
               </a>
             </div>
             <div class="package-actions package-actions--image">
@@ -51,7 +51,7 @@ const packageImage = pkg => ({start:'/images/paket-start.webp',business:'/images
             </ul>
             <% } %>
             <div class="package-meta">
-              <span class="price-label"><%= isEn ? 'Starting at' : 'Preis' %></span>
+              <span class="price-label"><%= isEn ? 'Project price' : 'Preis' %></span>
               <span class="price-amount"><%= pkg.priceLabel %></span>
             </div>
           </div>

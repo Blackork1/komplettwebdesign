@@ -4,6 +4,17 @@ import { ensureMailInboxSchema } from '../services/mailInbox/schema.js';
 
 export const CONVERSATION_STATUSES = Object.freeze(['offen', 'beantwortet', 'erledigt']);
 
+export const LEAD_ORIGINS = Object.freeze({
+  unbekannt: 'Unbekannt', suche: 'Organische Google-Suche', maps: 'Google Maps',
+  empfehlung: 'Persönliche Empfehlung', anzeige: 'Anzeige', andere: 'Andere Herkunft'
+});
+
+export const LEAD_STAGES = Object.freeze({
+  ungeprueft: 'Noch ungeprüft', anfrage: 'Echte Projektanfrage', gespraech: 'Qualifiziertes Gespräch',
+  angebot: 'Angebot erstellt', auftrag: 'Auftrag gewonnen', abgesagt: 'Projekt abgesagt',
+  test: 'Eigener Test', spam: 'Spam', sonstiges: 'Kein eigenes Projekt oder doppelter Vorgang'
+});
+
 function cleanEmail(value) {
   return String(value ?? '').trim().toLowerCase();
 }
@@ -108,9 +119,18 @@ export function createMailConversationRepository(db = pool, { ensureSchema = () 
           COUNT(*) FILTER (WHERE status = 'offen')::int AS offen,
           COUNT(*) FILTER (WHERE status = 'beantwortet')::int AS beantwortet,
           COUNT(*) FILTER (WHERE status = 'erledigt')::int AS erledigt,
+          COUNT(*) FILTER (WHERE aktuelle_anfrage)::int AS projektanfragen,
+          COUNT(*) FILTER (WHERE aktuelle_anfrage AND source IN ('kurzanfrage','kontaktformular','webdesign-berlin','termin','paket'))::int AS websiteanfragen,
+          COUNT(*) FILTER (WHERE aktuelle_anfrage AND lead_origin = 'suche')::int AS suchanfragen,
+          COUNT(*) FILTER (WHERE aktuelle_anfrage AND lead_stage = 'auftrag')::int AS auftraege,
           COALESCE(SUM(unread_count), 0)::int AS ungelesen,
           COUNT(*)::int AS gesamt
-        FROM mail_conversations
+        FROM (
+          SELECT status, unread_count, source, lead_origin, lead_stage,
+                 created_at >= NOW() - INTERVAL '28 days'
+                 AND lead_stage IN ('anfrage','gespraech','angebot','auftrag','abgesagt') AS aktuelle_anfrage
+            FROM mail_conversations
+        ) AS eingeordnete_verlaeufe
       `);
       return rows[0];
     },
@@ -136,6 +156,13 @@ export function createMailConversationRepository(db = pool, { ensureSchema = () 
     async setStatus(id, status) {
       if (!CONVERSATION_STATUSES.includes(status)) throw new TypeError('Unbekannter Status.');
       await query('UPDATE mail_conversations SET status = $2 WHERE id = $1', [id, status]);
+    },
+
+    async setLeadAssessment(id, origin, stage) {
+      if (!Object.hasOwn(LEAD_ORIGINS, origin) || !Object.hasOwn(LEAD_STAGES, stage)) {
+        throw new TypeError('Unbekannte Projekteinordnung.');
+      }
+      await query('UPDATE mail_conversations SET lead_origin = $2, lead_stage = $3 WHERE id = $1', [id, origin, stage]);
     },
 
     async findConversationIdByMessageIds(messageIds = []) {

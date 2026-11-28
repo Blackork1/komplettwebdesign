@@ -75,6 +75,7 @@ router.post('/admin/anfragen/sync', isAdmin, verifyCsrfToken, inbox.inboxSync);
 router.get('/admin/anfragen/:id', isAdmin, inbox.inboxShow);
 router.post('/admin/anfragen/:id/antwort', isAdmin, mailUpload.array('attachments', 10), verifyCsrfToken, inbox.inboxReply);
 router.post('/admin/anfragen/:id/status', isAdmin, verifyCsrfToken, inbox.inboxSetStatus);
+router.post('/admin/anfragen/:id/projekt', isAdmin, verifyCsrfToken, inbox.inboxAssessLead);
 router.post('/admin/anfragen/:id/notiz', isAdmin, verifyCsrfToken, inbox.inboxAddNote);
 router.get('/admin/website-tester', isAdmin, websiteTesterAdmin.websiteTesterPage);
 router.post('/admin/website-tester/config', isAdmin, websiteTesterAdmin.saveWebsiteTesterConfig);

@@ -246,7 +246,7 @@ const homePackageImages = {
           </div>
           <div class="home-usp-item">
             <img class="home-usp-icon" src="/images/icons/support1.svg" alt="" width="34" height="34" loading="lazy">
-            <strong><%= isEn ? `Packages from ${lowestPackagePriceLabel || 'EUR'}` : `Pakete ab ${lowestPackagePriceLabel || ''}` %></strong>
+            <strong><%= homeLowestPackagePriceLabel ? (isEn ? `Packages from ${homeLowestPackagePriceLabel}` : `Pakete ab ${homeLowestPackagePriceLabel}`) : (isEn ? 'Packages by quote' : 'Pakete auf Anfrage') %></strong>
             <span><%= isEn ? 'Clear scope, fixed feedback rounds and hosting from 5 EUR a month.' : 'Klarer Umfang, feste Feedbackrunden und Hosting ab 5 € im Monat.' %></span>
           </div>
         </div>
@@ -376,7 +376,7 @@ const homePackageImages = {
             <div class="home-project-grid">
               <% homeProjectList.forEach((project) => { %>
               <article class="home-project-card animate-on-scroll">
-                <a class="home-project-card__media" href="<%= project.href %>" tabindex="-1" aria-hidden="true">
+                <a class="home-project-card__media" href="<%= project.href %>" aria-label="<%= isEn ? 'View project' : 'Projekt ansehen' %> · <%= project.name %>">
                   <img src="<%= project.image %>"<%- projectImageAttrs(project.image, '(max-width: 768px) calc(100vw - 34px), 380px') %> alt="" width="<%= project.imageWidth %>" height="<%= project.imageHeight %>" loading="lazy" decoding="async">
                 </a>
                 <div class="home-project-card__body">
@@ -1082,26 +1082,6 @@ const homePackageImages = {
   </main>
   <%- include('partials/footer', { displayFounderName: 'Sören' }) %>
 
-  <!-- <script>
-        const stripe = Stripe("<%= stripePublishable %>");
-        document.querySelectorAll(".checkout-form").forEach((form) => {
-          form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const data = {
-              packageId: form.querySelector('input[name="packageId"]').value,
-              mode: form.querySelector('input[name="mode"]').value,
-            };
-            const response = await fetch(form.action, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(data),
-            });
-            const { sessionId, error } = await response.json();
-            if (error) return alert(error);
-            await stripe.redirectToCheckout({ sessionId });
-          });
-        });
-      </script> -->
   <script>
     // Beispiel in public/js/main.js
     document.querySelectorAll(".card-container").forEach((card) => {

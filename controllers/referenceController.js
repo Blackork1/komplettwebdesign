@@ -1,5 +1,7 @@
 import { getReferenceProjectBySlug, referenceProjects } from '../data/referenceProjects.js';
 
+const overviewDescription = 'Drei Berliner Webdesign-Projekte im Detail. Sieh den Relaunch von TM Sauber & Mehr im Vorher-Nachher-Vergleich sowie Websites für Café und Filmfestival.';
+
 function baseUrlFrom(res) {
   return (res.locals.canonicalBaseUrl || process.env.CANONICAL_BASE_URL || 'https://www.komplettwebdesign.de').replace(/\/$/, '');
 }
@@ -15,7 +17,7 @@ function overviewStructuredData(baseUrl) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Referenzen',
-    description: 'Ausgewählte Webdesign Referenzen von Komplett Webdesign.',
+    description: overviewDescription,
     url: `${baseUrl}/referenzen`,
     mainEntity: {
       '@type': 'ItemList',
@@ -74,8 +76,8 @@ export function listReferences(req, res) {
   const baseUrl = baseUrlFrom(res);
 
   res.render('references/index', {
-    title: 'Referenzen | Webdesign Projekte von Komplett Webdesign',
-    description: 'Ausgewählte Webdesign Referenzen mit Ausgangslage, Ziel, Umsetzung und qualitativem Ergebnis.',
+    title: 'Webdesign-Referenzen aus Berlin | Komplett Webdesign',
+    description: overviewDescription,
     canonicalUrl: `${baseUrl}/referenzen`,
     structuredDataBlocks: overviewStructuredData(baseUrl),
     projects: referenceProjects

@@ -87,6 +87,26 @@
         </div>
 
         <div class="admin-card">
+          <h2 class="inbox-side__title">Projekt einordnen</h2>
+          <form method="POST" action="/admin/anfragen/<%= conversation.id %>/projekt" class="inbox-note-form mailversand-form">
+            <input type="hidden" name="_csrf" value="<%= token %>">
+            <label for="lead-origin">Wie hat die Person dich gefunden?</label>
+            <select id="lead-origin" name="origin">
+              <% Object.entries(leadOrigins).forEach(([value, label]) => { %>
+              <option value="<%= value %>" <%= value === conversation.lead_origin ? 'selected' : '' %>><%= label %></option>
+              <% }); %>
+            </select>
+            <label for="lead-stage">Projektstand</label>
+            <select id="lead-stage" name="stage">
+              <% Object.entries(leadStages).forEach(([value, label]) => { %>
+              <option value="<%= value %>" <%= value === conversation.lead_stage ? 'selected' : '' %>><%= label %></option>
+              <% }); %>
+            </select>
+            <button type="submit" class="btn-ghost">Einordnung speichern</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
           <h2 class="inbox-side__title">Interne Notiz</h2>
           <form method="POST" action="/admin/anfragen/<%= conversation.id %>/notiz" class="inbox-note-form mailversand-form">
             <input type="hidden" name="_csrf" value="<%= token %>">

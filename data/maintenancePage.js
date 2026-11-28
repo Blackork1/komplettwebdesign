@@ -270,9 +270,17 @@ export const maintenancePage = Object.freeze({
     }
   },
   intro: {
-    title: 'Betreuung nach dem Website-Launch',
+    title: 'Kannst du meine bestehende Website übernehmen?',
     text:
-      'Eine Website ist nach dem Livegang nicht automatisch dauerhaft erledigt. Technik, Inhalte, externe Dienste und Kontaktwege können sich verändern. Wartung ist die planbare Betreuung, damit kleine Probleme früher auffallen und Änderungen geordnet umgesetzt werden.'
+      'Ja, wenn sich dein System zuverlässig betreuen lässt. Für die erste Einschätzung reichen die Webadresse und eine kurze Beschreibung des Problems. Gemeinsam klären wir, wer das Hosting verwaltet, welche Zugänge vorhanden sind und welche Aufgaben du abgeben möchtest.'
+  },
+  takeoverExample: {
+    title: 'Beispiel einer Übernahme für einen Berliner Betrieb',
+    steps: [
+      { title: '1. Ausgangslage prüfen', text: 'Der bisherige Ansprechpartner ist nicht mehr verfügbar. Die Website läuft, aber das Kontaktformular verschickt keine Bestätigung. Im ersten Gespräch klären wir System, Hosting, bisherigen Versand und vorhandene Sicherungen. Zugänge vereinbaren wir anschließend separat.' },
+      { title: '2. Einmalige Reparatur anbieten', text: 'Der Betrieb erhält einen Vorschlag für die Fehlersuche und die Reparatur. Erst nach der Freigabe prüfe ich den Versand und teste den Weg vom Formular bis ins Postfach. Ein Umzug auf ein anderes Hosting wäre eine eigene Entscheidung.' },
+      { title: '3. Laufende Betreuung festlegen', text: 'Für die Folgemonate vereinbaren wir Prüfrhythmus, Sicherungen, Ansprechpartner und den Umfang kleiner Änderungen. Im Angebot stehen einmalige Arbeiten, monatliche Wartung und Kosten externer Anbieter getrennt.' }
+    ]
   },
   whyMaintenance: {
     title: 'Warum Website-Wartung sinnvoll ist',

@@ -49,8 +49,8 @@ test('Relaunch, Audit und Landingpage besitzen den jeweils entscheidenden Beleg'
   assert.equal(report?.id, 'beispielbericht');
   assert.equal(report.findings.length, 3);
   assert.ok(report.findings.every((finding) => finding.title && finding.text && finding.href.startsWith('/')));
-  assert.match(landingpage.overview.proof.text, /ein Conversion-Ziel/i);
-  assert.equal(landingpage.overview.proof.href, '/');
+  assert.match(landingpage.overview.proof.label, /Büroreinigung/);
+  assert.equal(landingpage.overview.proof.href, '#muster-landingpage');
 });
 
 test('seo landing pages expose exactly the planned static money pages', () => {

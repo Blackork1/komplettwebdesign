@@ -215,9 +215,26 @@ export const FITNESS_PAGE = Object.freeze({
       id: 'probetraining',
       soft: true,
       chip: 'Anfragen',
-      title: 'Probetraining: der wichtigste Klick auf deiner Website',
-      text: 'Die meisten Mitgliedschaften beginnen mit einem Probetraining. Je einfacher der Weg dorthin, desto mehr Interessenten kommen tatsächlich vorbei. Das Formular fragt nur, was du für die Vorbereitung brauchst.',
+      title: 'Vom Kursplan zur Anfrage für ein Probetraining',
+      text: 'Wer zum ersten Mal vorbeikommen möchte, braucht einen passenden Einstieg und einen Termin. So könnte die Anfrage bei deinem Team ankommen. Erst wenn das Studio den Termin bestätigt, ist das Probetraining gebucht.',
       formLabel: 'Beispiel: Felder der Probetraining-Anfrage',
+      preview: {
+        title: 'Probetraining ausprobieren',
+        intro: 'Wähle ein Training und eine Wunschzeit. Die Vorschau bleibt auf dieser Seite. Es wird kein Termin reserviert.',
+        resultLabel: 'So liest sich die Anfrage im Studio',
+        choices: [
+          { label: 'Training', options: [
+            { label: 'Gerätetraining', text: 'Ich würde gern die Geräte kennenlernen und brauche eine Einweisung.' },
+            { label: 'Gruppenkurs', text: 'Ich würde gern einen Gruppenkurs ausprobieren. Gibt es einen Platz für Einsteiger?' },
+            { label: 'Personal Training', text: 'Ich interessiere mich für eine erste betreute Trainingseinheit.' }
+          ] },
+          { label: 'Wunschzeit', options: [
+            { label: 'Werktags vor der Arbeit', text: 'Werktags vor 9 Uhr hätte ich Zeit.' },
+            { label: 'Werktags nach der Arbeit', text: 'Werktags ab 18 Uhr passt es mir am besten.' },
+            { label: 'Samstagvormittag', text: 'Könnte ich am Samstagvormittag vorbeikommen?' }
+          ] }
+        ]
+      },
       fields: [
         { label: 'Was interessiert dich?', hint: 'Gerätetraining, Kurse, Personal Training' },
         { label: 'Wunschtermin', hint: 'Tag und Tageszeit' },

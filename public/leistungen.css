@@ -810,6 +810,31 @@
   margin-top: 14px;
 }
 
+#muster-landingpage {
+  padding-block: clamp(32px, 5vw, 64px);
+}
+
+#muster-landingpage > p {
+  max-width: 72ch;
+}
+
+.seo-landing__demo {
+  max-width: 72ch;
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--seo-landing-accent);
+  background: var(--seo-landing-soft);
+}
+
+.seo-landing__demo summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.seo-landing__demo[open] summary {
+  margin-bottom: 1rem;
+}
+
 .seo-landing__section-copy p:not(.seo-landing__eyebrow) {
   margin: 18px 0 0;
   color: var(--seo-landing-muted);

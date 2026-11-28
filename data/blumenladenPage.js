@@ -87,7 +87,7 @@ export const BLUMENLADEN_PAGE = Object.freeze({
   motion: true,
   tone: 'floral',
   metaTitle: 'Blumenladen-Website erstellen lassen | Florist & Onlineshop',
-  metaDescription: 'Website und Onlineshop für Blumenläden, Floristen und Gärtnereien: Sträuße zeigen, Bestellungen annehmen und lokal gefunden werden. Pakete {{price.start}}.',
+  metaDescription: 'Vorbestellung zur Abholung oder Blumen-Onlineshop mit Onlinezahlung im Paket Individuell {{price.individuell}}. Website mit Bestellanfrage {{price.start}}.',
   schema: {
     serviceName: 'Webdesign für Blumenläden',
     serviceType: ['Website für Blumenläden', 'Webdesign für Floristen', 'Onlineshop für Blumenläden', 'Website für Gärtnereien'],
@@ -96,7 +96,7 @@ export const BLUMENLADEN_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Floristik',
     h1: 'Blumenladen-Website erstellen lassen: für Floristen in Berlin',
-    lead: 'Können deine Kunden auf dem Handy einen Strauß zur Abholung bestellen? Im kostenlosen Erstgespräch schauen wir uns deinen Bestellweg an und klären, ob für deinen Laden eine Vorbestellung, ein Formular oder ein Shop passt.',
+    lead: 'Ein Wunschstrauß zur Abholung lässt sich schon per Formular anfragen (Paket Start {{price.start}}). Sollen Kunden feste Sträuße vorbestellen oder direkt online bezahlen, plane ich das im Paket Individuell ({{price.individuell}}).',
     example: { href: '#onlineshop', label: 'Drei Bestellwege für Blumenläden vergleichen' },
     highlights: [
       'Sträuße und Anlässe mit echten Fotos',
@@ -149,21 +149,24 @@ export const BLUMENLADEN_PAGE = Object.freeze({
       items: [
         {
           title: 'Bestellanfrage',
-          text: 'Kunden wählen Anlass, Budget, Farbwunsch und Abhol- oder Liefertermin, du bestätigst per Telefon oder E-Mail. Ideal für Sträuße nach Wunsch.',
-          points: ['Kein Zahlungssystem nötig', 'Du behältst jede Bestellung im Blick', 'Rückfragen zu Farbe und Budget sind eingeplant'],
-          label: 'In jedem Paket möglich'
+          text: '„Ein heller Geburtstagsstrauß für etwa 35 €, Abholung am Freitag?“ Der Laden erhält die Anfrage, klärt die Blumenwahl und bestätigt den Termin persönlich.',
+          points: ['Kein Zahlungssystem nötig', 'Du bestätigst Abholzeit und Auswahl persönlich', 'Einzelne Sträuße müssen nicht als Produkte gepflegt werden'],
+          label: 'Paket Start {{price.start}}',
+          link: { href: '/kontakt?projektart=webdesign&floristik=abholung', label: 'Website mit Bestellanfrage besprechen' }
         },
         {
           title: 'Vorbestellung zur Abholung',
-          text: 'Eine kleine Auswahl fester Sträuße mit Foto und Preis, die Kunden online reservieren und im Laden bezahlen. Praktisch vor Valentinstag und Muttertag, wenn das Telefon nicht stillsteht.',
-          points: ['Feste Sträuße mit Fotos und Preisen', 'Abholzeitfenster zur Auswahl', 'Bezahlung im Laden'],
-          label: 'Individuell-Paket {{price.individuell}}'
+          text: 'Der Frühlingsstrauß steht mit Foto und festem Preis im Sortiment. Eine Kundin wählt „Freitag, 15 bis 16 Uhr“, reserviert den Strauß und bezahlt bei der Abholung im Laden.',
+          points: ['Abholzeitfenster zur Auswahl', 'Bezahlung im Laden', 'Für wechselnde Wochensträuße können wir eine Pflege von Foto, Preis und Verfügbarkeit einrichten'],
+          label: 'Individuell-Paket {{price.individuell}}',
+          link: { href: '/kontakt?projektart=webdesign&floristik=vorbestellung', label: 'Vorbestellung mit Abholzeiten besprechen' }
         },
         {
           title: 'Onlineshop mit Lieferung',
-          text: 'Sträuße und Pflanzen online kaufen und bezahlen, mit Liefergebiet nach Postleitzahl, Wunschtermin und Grußkarte.',
-          points: ['Online bezahlen', 'Liefergebiet und Lieferkosten nach Postleitzahl', 'Grußkarte und Wunschtermin'],
-          label: 'Kleine Shops im Individuell-Paket, große Sortimente mit eigenem Shopsystem'
+          text: 'Für einen Geburtstagsgruß wählt der Käufer Strauß und Grußkarte. Nach Eingabe der Lieferpostleitzahl sieht er die Lieferkosten und bezahlt den Gesamtbetrag online.',
+          points: ['Online bezahlen', 'Liefergebiet und Lieferkosten nach Postleitzahl', 'Vorab klären wir, wer Sortiment, Liefergebühren und Bestellschluss pflegt'],
+          label: 'Individuell-Paket {{price.individuell}} für kleine Shops, große Sortimente mit eigenem Shopsystem',
+          link: { href: '/kontakt?projektart=webdesign&floristik=lieferung', label: 'Onlineshop mit Lieferung besprechen' }
         }
       ],
       note: 'Für einen Onlineshop brauchst du zusätzlich Rechtstexte wie AGB und Widerrufsinformationen. Ich binde sie technisch ein, die inhaltliche Prüfung übernimmt ein spezialisierter Anbieter oder eine Kanzlei.'

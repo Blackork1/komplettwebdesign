@@ -48,7 +48,7 @@ const renderedIndustryGroups = Array.isArray(
 
       <aside class="industries-hero__panel unified-hero__panel home-hero-reveal home-hero-reveal--visual animate-on-scroll">
         <figure class="industries-hero__media unified-hero__media-frame">
-          <img src="/images/branchen/features.webp" alt="Website-Funktionen für Branchen-Websites" loading="eager" fetchpriority="high">
+          <img <%- include('../partials/content-image-source', { source: '/images/branchen/features.webp', layout: 'hero' }) %> alt="Website-Funktionen für Branchen-Websites" loading="eager" fetchpriority="high">
         </figure>
         <p>
           Priorisiert werden Branchen, bei denen klare Leistungen, lokale Sichtbarkeit und schnelle Kontaktwege besonders wichtig sind.

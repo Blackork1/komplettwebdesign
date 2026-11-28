@@ -113,8 +113,8 @@ export function buildTesterSeoExtra({ base, canonical, copy, locale, appName }) 
   const orgSchema = buildOrganizationSchema(base);
 
   return `
-    <link rel="alternate" hreflang="${copy.localeCode}" href="${canonical}">
-    <link rel="alternate" hreflang="${locale === 'en' ? 'de-DE' : 'en-US'}" href="${alternateUrl}">
+    <link rel="alternate" hreflang="${locale === 'en' ? 'en' : 'de-DE'}" href="${canonical}">
+    <link rel="alternate" hreflang="${locale === 'en' ? 'de-DE' : 'en'}" href="${alternateUrl}">
     <link rel="alternate" hreflang="x-default" href="${xDefault}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="${copy.localeCode}">

@@ -90,7 +90,7 @@
 
     <% } else if (section.type === 'cards') { %>
     <section id="<%= section.id %>" class="<%= sectionClass(section) %>" aria-labelledby="<%= titleId %>">
-      <div class="wd-container">
+      <div class="wd-container"<% if (section.previousId) { %> id="<%= section.previousId %>"<% } %>>
         <div class="wd-section-head<%= rv %>">
           <span class="wd-chip"><%= section.chip %></span>
           <h2 id="<%= titleId %>"><%= section.title %></h2>
@@ -170,6 +170,7 @@
               <% }) %>
             </ul>
             <% if (item.label) { %><p class="niche-page__badge"><%= item.label %></p><% } %>
+            <% if (item.link) { %><p><a href="<%= item.link.href %>"><%= item.link.label %></a></p><% } %>
           </article>
           <% }) %>
         </div>
@@ -189,12 +190,35 @@
           <% }) %>
         </div>
         <div class="wd-card handwerk-page__form<%= rv %>" aria-label="<%= section.formLabel %>">
+          <% if (section.preview) { %>
+          <div data-inquiry-preview hidden>
+            <h3><%= section.preview.title %></h3>
+            <p><%= section.preview.intro %></p>
+            <% section.preview.choices.forEach((choice, index) => { const id = section.id + '-auswahl-' + index; %>
+            <p>
+              <label class="form-label" for="<%= id %>"><%= choice.label %></label>
+              <select id="<%= id %>" class="form-select">
+                <% choice.options.forEach((option) => { %>
+                <option value="<%= option.text %>"><%= option.label %></option>
+                <% }) %>
+              </select>
+            </p>
+            <% }) %>
+            <p><strong><%= section.preview.resultLabel %></strong></p>
+            <p role="status" aria-live="polite" aria-atomic="true" data-preview-result></p>
+          </div>
+          <% } %>
+          <div<% if (section.preview) { %> data-preview-fallback<% } %>>
           <p class="handwerk-page__label"><%= section.formLabel %></p>
           <ol>
             <% section.fields.forEach((field) => { %>
             <li><strong><%= field.label %></strong><span><%= field.hint %></span></li>
             <% }) %>
           </ol>
+          </div>
+          <% if (section.preview && section.preview.link) { %>
+          <p><a href="<%= section.preview.link.href %>"><%= section.preview.link.label %></a></p>
+          <% } %>
         </div>
       </div>
     </section>
@@ -237,7 +261,7 @@
 
     <% } else if (section.type === 'checklist') { %>
     <section id="<%= section.id %>" class="<%= sectionClass(section) %>" aria-labelledby="<%= titleId %>">
-      <div class="wd-container wd-split">
+      <div class="wd-container wd-split"<% if (section.previousId) { %> id="<%= section.previousId %>"<% } %>>
         <div<%- rvAttr %>>
           <span class="wd-chip"><%= section.chip %></span>
           <h2 id="<%= titleId %>"><%= section.title %></h2>
@@ -448,6 +472,9 @@
       </div>
     </section>
   </main>
+  <% if (pg.sections.some((section) => section.preview)) { %>
+  <script src="<%= asset('js/branche-anfrage-vorschau.js') %>" defer></script>
+  <% } %>
   <%- include('partials/footer') %>
 </body>
 </html>

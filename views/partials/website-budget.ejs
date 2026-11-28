@@ -1,0 +1,33 @@
+<section class="leistungen-examples" id="budgetplaner" aria-labelledby="budgetplaner-titel">
+  <h2 id="budgetplaner-titel">Was kostet mein Website-Projekt?</h2>
+  <p>Wähle den Umfang, eine gewünschte Funktion und die optionale Wartung. Die Schätzung verwendet die aktuellen Katalogpreise.</p>
+  <form class="contact-form" method="get" action="/webdesign-berlin/kosten-preise-pakete#budgetplaner">
+    <p><label for="budget-umfang">Seitenumfang</label><br>
+      <select id="budget-umfang" name="umfang" required>
+        <% budget.scopes.forEach(pkg => { %><option value="<%= pkg.packageKey %>" <%= budget.selection?.scope === pkg.packageKey ? 'selected' : '' %>><%= budget.scopeLabels[pkg.packageKey] %></option><% }) %>
+      </select></p>
+    <p><label for="budget-funktion">Zusätzliche Funktion</label><br>
+      <select id="budget-funktion" name="funktion">
+        <% Object.entries(budget.features).forEach(([key, label]) => { %><option value="<%= key %>" <%= budget.selection?.feature === key ? 'selected' : '' %>><%= label %></option><% }) %>
+      </select></p>
+    <p><label for="budget-betreuung">Optionale Betreuung</label><br>
+      <select id="budget-betreuung" name="betreuung">
+        <option value="keine">Keine Wartung einplanen</option>
+        <% budget.plans.forEach(plan => { %><option value="<%= plan.id %>" <%= budget.selection?.care === plan.id ? 'selected' : '' %>><%= plan.name %> · <%= plan.priceLabel %></option><% }) %>
+      </select></p>
+    <button class="btn btn-primary" type="submit">Budget berechnen</button>
+  </form>
+  <% if (budget.result) { %>
+    <article class="leistungen-example">
+      <h3>Deine Kostenschätzung</h3>
+      <dl>
+        <dt><%= budget.result.projectTitle %></dt><dd><%= budget.result.project %></dd>
+        <% if (budget.result.feature) { %><dt>Individuelle Kalkulation</dt><dd><%= budget.result.feature %> Dafür kann ein separates Angebot erforderlich sein.</dd><% } %>
+        <dt><%= budget.result.careTitle %></dt><dd><%= budget.result.care %></dd>
+        <% if (budget.result.year) { %><dt>Erstes Jahr für Erstellung und gewählte Wartung</dt><dd>ab <%= budget.result.year %></dd><% } %>
+      </dl>
+      <p>Hosting, Domain, E-Mail und Gebühren externer Anbieter können je nach Einrichtung hinzukommen. Der verbindliche Preis richtet sich nach dem Angebot.</p>
+      <a class="btn btn-primary" href="<%= budget.result.contact %>">Mit dieser Auswahl eine kurze Anfrage stellen</a>
+    </article>
+  <% } %>
+</section>

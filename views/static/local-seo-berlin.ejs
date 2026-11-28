@@ -58,7 +58,7 @@
   };
   const structuredDataBlocks = [webPageSchema, serviceSchema, breadcrumbSchema, faqSchema];
 %>
-<%- include('../partials/head', { structuredDataBlocks, canonicalUrl: pageUrl, title: page.title, description: page.description, extraCssAssets: ['leistungen.css'] }) %>
+<%- include('../partials/head', { structuredDataBlocks, canonicalUrl: pageUrl, title: page.title, description: page.description, extraCssAssets: ['leistungen.css'], heroPreloadSrc: page.heroImage?.src }) %>
 
 <body class="service-page service-page--local-seo local-seo-page">
   <%- include('../partials/header') %>
@@ -509,6 +509,7 @@
         </div>
       </div>
     </section>
+    <%- include('../partials/autor-stand', { stand: '2026-11-28' }) %>
   </main>
 
   <%- include('../partials/footer') %>

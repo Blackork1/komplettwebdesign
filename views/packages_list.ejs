@@ -2,6 +2,7 @@
   const siteBaseUrl = (typeof canonicalBaseUrl !== 'undefined' && canonicalBaseUrl
     ? canonicalBaseUrl
     : 'https://www.komplettwebdesign.de').replace(/\/$/, '');
+  const languageBase = siteBaseUrl + (isEn ? '/en' : '');
   const packagePathHints = ['/pakete/start', '/pakete/business', '/pakete/wachstum', '/pakete/individuell'];
   const visiblePackages = Array.isArray(packages) ? packages.filter((pkg) => pkg && pkg.isVisible !== false) : [];
   const contactPath = isEn ? '/en/kontakt' : '/kontakt';
@@ -9,10 +10,11 @@
   const dbComparisonRows = Array.isArray(comparisonRows) ? comparisonRows : [];
   const dbOverviewFaqs = Array.isArray(overviewFaqs) ? overviewFaqs : [];
   const dbGlobalNotes = Array.isArray(globalNotes) ? globalNotes : [];
-  const heroPriceLabel = lowestPriceLabel || (visiblePackages[0] && visiblePackages[0].priceLabel) || '';
+  const heroPriceLabel = lowestPriceLabel || '';
+  const heroPriceEn = heroPriceLabel && /^€/.test(heroPriceLabel) ? 'from ' + heroPriceLabel : heroPriceLabel;
   const packageSummary = packageSummaryLabel || visiblePackages
     .slice(0, 3)
-    .map((pkg) => `${pkg.name}: ${pkg.priceLabel}`)
+    .map((pkg) => [pkg.name, pkg.priceLabel].filter(Boolean).join(': '))
     .join(', ');
   const schemaFaqs = dbOverviewFaqs.filter((faq) => faq && faq.schemaEligible && faq.question && faq.answer);
   function canShowPackageDetail(pkg) {
@@ -22,7 +24,7 @@
   // Angebotskatalog: je Paket ein Angebot mit Mindestpreis aus der Preisverwaltung, verknüpft mit dem
   // Service der Detailseite (util/seoSchemas.js). Kein Festpreis, kein Product.
   const schemaPackages = visiblePackages.map((pkg) => {
-    const detailUrl = canShowPackageDetail(pkg) ? `${siteBaseUrl}${pkg.canonicalPath || `/pakete/${pkg.slug}`}` : '';
+    const detailUrl = canShowPackageDetail(pkg) ? `${languageBase}${pkg.canonicalPath || `/pakete/${pkg.slug}`}` : '';
     const cents = Number(pkg.priceAmountCents);
     return {
       "@type": "Offer",
@@ -32,7 +34,7 @@
         "priceCurrency": pkg.priceCurrency || 'EUR',
         "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": pkg.priceCurrency || 'EUR', "minPrice": cents / 100 }
       } : {}),
-      ...(!isEn && pkg.priceLabel ? { "description": `Einmaliger Projektpreis ${pkg.priceLabel}.` } : {})
+      ...(!isEn && pkg.priceLabel ? { "description": `Projektpreis ${pkg.priceLabel}.` } : {})
     };
   });
   const structuredDataBlocks = [
@@ -40,15 +42,15 @@
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": isEn ? "Home" : "Startseite", "item": `${siteBaseUrl}/` },
-        { "@type": "ListItem", "position": 2, "name": isEn ? "Packages" : "Pakete", "item": `${siteBaseUrl}/pakete` }
+        { "@type": "ListItem", "position": 1, "name": isEn ? "Home" : "Startseite", "item": (isEn ? languageBase : siteBaseUrl + "/") },
+        { "@type": "ListItem", "position": 2, "name": isEn ? "Packages" : "Pakete", "item": `${languageBase}/pakete` }
       ]
     },
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": title || (isEn ? "Website Packages - Komplett Webdesign Berlin" : "Website-Pakete - Komplett Webdesign Berlin"),
-      "url": `${siteBaseUrl}/pakete`,
+      "url": `${languageBase}/pakete`,
       "description": description || "",
       "inLanguage": isEn ? "en" : "de",
       "isPartOf": { "@type": "WebSite", "name": "Komplett Webdesign", "url": `${siteBaseUrl}/` }
@@ -56,9 +58,9 @@
     {
       "@context": "https://schema.org",
       "@type": "OfferCatalog",
-      "@id": `${siteBaseUrl}/pakete#katalog`,
+      "@id": `${languageBase}/pakete#katalog`,
       "name": isEn ? "Website packages by Komplett Webdesign" : "Website-Pakete von Komplett Webdesign",
-      "url": `${siteBaseUrl}/pakete`,
+      "url": `${languageBase}/pakete`,
       "itemListElement": schemaPackages
     },
     ...(schemaFaqs.length ? [{
@@ -151,7 +153,7 @@
           </nav>
           <h1 class="hero-title home-hero-reveal home-hero-reveal--h1 animate-on-scroll">
             <%= isEn
-              ? `Create a website in Berlin: packages${heroPriceLabel ? ` from ${heroPriceLabel.replace('€', 'EUR')}` : ''}`
+              ? `Create a website in Berlin: packages${heroPriceEn ? ' ' + heroPriceEn : ''}`
               : `Webdesign-Pakete für dein Unternehmen${heroPriceLabel ? ` ${/^ab\s/.test(heroPriceLabel) ? heroPriceLabel : `ab ${heroPriceLabel}`}` : ''}`
             %>
           </h1>
@@ -186,7 +188,7 @@
           <div class="hero-image-frame unified-hero__media-frame">
             <picture>
               <source srcset="/images/heroPakete.webp" type="image/webp" />
-              <img src="/images/heroPakete.webp" alt="<%= isEn ? 'Website packages overview' : 'Websitepakete im Überblick' %>" loading="eager" fetchpriority="high" decoding="async" />
+              <img <%- include('partials/content-image-source', { source: '/images/heroPakete.webp', layout: 'hero' }) %> alt="<%= isEn ? 'Website packages overview' : 'Websitepakete im Überblick' %>" loading="eager" fetchpriority="high" decoding="async" />
             </picture>
           </div>
         </div>
@@ -206,7 +208,7 @@
         <article class="intro-card">
           <h2><%= isEn ? 'Choose by scope' : 'Auswahl nach Umfang' %></h2>
           <p><%= isEn ? 'Each package has clear boundaries for page scope, feedback and optional extensions.' : 'Jedes Paket hat klare Grenzen für Seitenumfang, Feedbackrunden und optionale Erweiterungen.' %></p>
-          <a href="<%= isEn ? '/en' : '/' %>"><%= isEn ? 'Classify website creation in Berlin' : 'Website-Erstellung in Berlin einordnen' %></a>
+          <a href="<%= isEn ? '/en' : '/' %>"><%= isEn ? 'Explore web design in Berlin' : 'Website-Erstellung in Berlin einordnen' %></a>
         </article>
         <article class="intro-card">
           <h2><%= isEn ? 'Clear limits, fair prices' : 'Klare Grenzen, faire Preise' %></h2>
@@ -231,12 +233,12 @@
             <% const key = packageKey(pkg); %>
             <% if (packageFinderQuestions[key]) { %>
             <a class="packages-finder-card<%= pkg.isRecommended ? ' is-recommended' : '' %>" href="<%= packageUrl(pkg) %>">
-              <img src="<%= packageImage(pkg) %>" alt="Visualisierung für das <%= packageTitle(pkg) %>" width="720" height="480" loading="lazy" decoding="async">
+              <img <%- include('partials/content-image-source', { source: packageImage(pkg) }) %> alt="<%= isEn ? packageTitle(pkg) : 'Visualisierung für das ' + packageTitle(pkg) %>" loading="lazy" decoding="async">
               <div>
                 <span><%= pkg.priceLabel %></span>
                 <h3><%= packageFinderQuestions[key] %></h3>
                 <p><%= packageText(pkg) %></p>
-                <strong><%= packageTitle(pkg) %> ansehen →</strong>
+                <strong><%= isEn ? `View ${packageTitle(pkg)}` : `${packageTitle(pkg)} ansehen` %> →</strong>
               </div>
             </a>
             <% } %>
@@ -321,21 +323,21 @@
         <div class="packages-scope-grid">
           <article>
             <img src="/images/icons/check.svg" alt="" width="34" height="34" loading="lazy">
-            <h3>Im Website-Paket enthalten</h3>
-            <p>Der vereinbarte Seitenumfang, individuelles Layout, responsive Umsetzung, technische SEO-Grundlagen und die festgelegten Feedbackrunden.</p>
-            <a href="#vergleich">Leistungsumfang vergleichen</a>
+            <h3><%= isEn ? 'Included in your website package' : 'Im Website-Paket enthalten' %></h3>
+            <p><%= isEn ? 'The agreed pages, custom design, responsive development, technical SEO basics and the specified review rounds.' : 'Der vereinbarte Seitenumfang, individuelles Layout, responsive Umsetzung, technische SEO-Grundlagen und die festgelegten Feedbackrunden.' %></p>
+            <a href="#vergleich"><%= isEn ? 'Compare the scope' : 'Leistungsumfang vergleichen' %></a>
           </article>
           <article>
             <img src="/images/icons/individual1.svg" alt="" width="34" height="34" loading="lazy">
-            <h3>Optional ergänzbar</h3>
-            <p>Zusatzseiten, umfangreiche Texte, Local SEO, Buchungssystem, CMS, Shop, Mehrsprachigkeit oder besondere Schnittstellen.</p>
-            <a href="/leistungen/zusatzleistungen-webdesign">Zusatzleistungen ansehen</a>
+            <h3><%= isEn ? 'Optional additions' : 'Optional ergänzbar' %></h3>
+            <p><%= isEn ? 'Additional pages, copywriting, local SEO, bookings, a CMS, a shop, additional languages or integrations.' : 'Zusatzseiten, umfangreiche Texte, Local SEO, Buchungssystem, CMS, Shop, Mehrsprachigkeit oder besondere Schnittstellen.' %></p>
+            <% if (isEn) { %><a href="/en/kontakt">Discuss an optional feature</a><% } else { %><a href="/leistungen/zusatzleistungen-webdesign">Zusatzleistungen ansehen</a><% } %>
           </article>
           <article>
             <img src="/images/icons/support1.svg" alt="" width="34" height="34" loading="lazy">
-            <h3>Laufende Kosten nach dem Launch</h3>
-            <p>Domain, E-Mail, Hosting, Wartung, Lizenzen und externe Tools werden getrennt vom einmaligen Projektpreis betrachtet.</p>
-            <a href="/leistungen/laufende-kosten-website">Laufende Kosten einordnen</a>
+            <h3><%= isEn ? 'Running costs after launch' : 'Laufende Kosten nach dem Launch' %></h3>
+            <p><%= isEn ? 'Domain, email, hosting, maintenance, licences and third-party services are priced separately from website development.' : 'Domain, E-Mail, Hosting, Wartung, Lizenzen und externe Tools werden getrennt von der Website-Erstellung kalkuliert.' %></p>
+            <% if (isEn) { %><a href="/en/kontakt">Ask about ongoing costs</a><% } else { %><a href="/leistungen/laufende-kosten-website">Laufende Kosten einordnen</a><% } %>
           </article>
         </div>
       </div>
@@ -347,7 +349,7 @@
         <header class="section-header">
           <span class="section-eyebrow"><%= isEn ? 'Notes' : 'Hinweise' %></span>
           <h2><%= isEn ? 'Costs, add-ons and boundaries' : 'Kosten, Zusatzleistungen und Grenzen' %></h2>
-          <p class="section-lead"><%= isEn ? 'These notes are part of the public pricing logic.' : 'Diese Hinweise gehören zur öffentlichen Preis- und Angebotslogik.' %></p>
+          <p class="section-lead"><%= isEn ? 'Check which costs to allow for before deciding on a package.' : 'Diese Hinweise gehören zur öffentlichen Preis- und Angebotslogik.' %></p>
         </header>
         <div class="addons-grid">
           <% dbGlobalNotes.forEach((note) => { %>
@@ -367,7 +369,11 @@
         <header class="section-header">
           <span class="section-eyebrow">FAQ</span>
           <h2><%= isEn ? 'FAQ on packages and scope' : 'FAQ zu Paketen und Umfang' %></h2>
-          <p class="section-lead"><%= isEn ? 'Visible FAQ entries are maintained in the pricing admin.' : 'Sichtbare FAQ-Einträge werden im Preis-Admin gepflegt.' %></p>
+          <% if (isEn) { %>
+          <p class="section-lead">What your package includes and which costs may apply after launch.</p>
+          <% } else { %>
+          <p class="section-lead">Wann du bezahlst und welche laufenden Kosten nach dem Start dazukommen, erfährst du in den <a href="/faq#preise-kosten">Antworten zu Preisen und Bezahlung</a>.</p>
+          <% } %>
         </header>
         <div class="faq-list">
           <% dbOverviewFaqs.forEach((faq, idx) => { %>
@@ -402,7 +408,7 @@
         <ul>
           <li><a href="<%= isEn ? '/en' : '' %>/kontakt"><%= isEn ? 'Contact & initial meeting' : 'Kontakt und Erstgespräch' %></a></li>
           <li><a href="#paket-angebote"><%= isEn ? 'Packages & price overview' : 'Pakete und Preisübersicht' %></a></li>
-          <li><a href="/faq"><%= isEn ? 'Frequent questions' : 'Häufige Fragen' %></a></li>
+          <li><a href="<%= isEn ? '#faq' : '/faq' %>"><%= isEn ? 'Frequent questions' : 'Häufige Fragen' %></a></li>
         </ul>
       </div>
     </section>

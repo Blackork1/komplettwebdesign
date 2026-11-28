@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= (typeof lng !== 'undefined' && lng === 'en') ? 'en' : 'de' %>">
+<html lang="<%= (typeof lng !== 'undefined' && lng === 'en') ? 'en' : 'de' %>" id="top">
 
 <head>
   <%
@@ -35,8 +35,16 @@
     : [];
   %>
   <meta charset="UTF-8" />
+  <% if (typeof testerPrefill !== 'undefined' && testerPrefill) { %>
+  <script>
+    if (location.search) history.replaceState(history.state, '', location.pathname + '#projektanfrage');
+  </script>
+  <% } %>
   <title><%= pageTitle %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <% if (typeof heroPreloadSrc === 'string' && heroPreloadSrc) { %>
+  <link rel="preload" as="image" href="<%= heroPreloadSrc %>" fetchpriority="high" />
+  <% } %>
   <meta name="description" content="<%= pageDescription %>" />
   <% if (!hasRobots) { %>
   <meta name="robots" content="<%= robots || 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1' %>" />
@@ -196,32 +204,6 @@
   <% }) %>
   <%# Zuletzt: einheitlicher 16-px-Seitenabstand auf dem Smartphone für alle Seiten. %>
   <link rel="stylesheet" href="<%= cssAsset('mobile-gutter.css') %>" media="(max-width: 767.98px)" />
-
-  <% if (!trackingDisabled) { %>
-  <!-- Stripe lazy loader (wie bei dir) -->
-  <script>
-    window.ensureStripe = function(pk) {
-      return new Promise(resolve => {
-        if (window.Stripe) return resolve(window.Stripe(pk));
-        const s = document.createElement('script');
-        s.src = "https://js.stripe.com/v3/";
-        s.async = true;
-        s.onload = () => resolve(window.Stripe(pk));
-        document.head.appendChild(s);
-      });
-    };
-
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-open-checkout]');
-      if (!btn) return;
-      e.preventDefault();
-      const stripe = await window.ensureStripe("<%= process.env.STRIPE_PUBLISHABLE_KEY %>");
-      // await stripe.redirectToCheckout({ sessionId: '...' });
-    }, {
-      passive: false
-    });
-  </script>
-  <% } %>
 
   <!-- Favicon / Manifest -->
   <link rel="icon" type="image/png" sizes="16x16" href="/images/icon16.png" />

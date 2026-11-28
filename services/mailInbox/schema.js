@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS mail_conversations (
 );
 CREATE INDEX IF NOT EXISTS idx_mail_conversations_last ON mail_conversations (last_message_at DESC);
 CREATE INDEX IF NOT EXISTS idx_mail_conversations_email ON mail_conversations (lower(contact_email));
+ALTER TABLE mail_conversations ADD COLUMN IF NOT EXISTS lead_origin TEXT NOT NULL DEFAULT 'unbekannt';
+ALTER TABLE mail_conversations ADD COLUMN IF NOT EXISTS lead_stage TEXT NOT NULL DEFAULT 'ungeprueft';
 
 CREATE TABLE IF NOT EXISTS mail_messages (
   id SERIAL PRIMARY KEY,

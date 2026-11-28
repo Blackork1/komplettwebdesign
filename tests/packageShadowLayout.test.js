@@ -36,7 +36,7 @@ test('package overview keeps shadow-heavy card groups unclipped', () => {
 });
 
 test('package overview places image link and CTAs in the visual column', () => {
-  assert.match(packageListTemplate, /<div class="package-visual">[\s\S]*<a class="package-image-link" href="<%= packageUrl\(pkg\) %>"[\s\S]*<img src="<%= packageImage\(pkg\) %>"[\s\S]*<div class="package-actions package-actions--image">[\s\S]*packages_details_/);
+  assert.match(packageListTemplate, /<div class="package-visual">[\s\S]*<a class="package-image-link" href="<%= packageUrl\(pkg\) %>"[\s\S]*<img [\s\S]*?source: packageImage\(pkg\)[\s\S]*<div class="package-actions package-actions--image">[\s\S]*packages_details_/);
   assert.match(packageListTemplate, /<div class="package-actions package-actions--image">[\s\S]*packages_consult_/);
   assert.doesNotMatch(packageListTemplate, /package-overlay/);
   assert.match(packageListCss, /\.packages-page\s+\.package-frame:hover\s+img,[\s\S]*?\.packages-page\s+\.package-frame:focus-within\s+img\s*\{[\s\S]*?transform:\s*scale\(1\.04\);/);

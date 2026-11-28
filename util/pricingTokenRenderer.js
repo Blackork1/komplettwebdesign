@@ -1,5 +1,5 @@
 import ejs from 'ejs';
-import { buildPricingViewModel, formatPriceLabelForLocale, tidyPricePhrases } from './pricingViewModel.js';
+import { buildPricingViewModel, formatPriceLabelForLocale, tidyPricePhrases, replaceMissingLowestPrice } from './pricingViewModel.js';
 
 const TOKEN_PATTERN = /\{\{\s*([^{}]+?)\s*\}\}/g;
 
@@ -207,7 +207,10 @@ export function renderPricingTokens(value, pricingContext = {}, options = {}) {
   const lng = options.lng || 'de';
 
   function renderString(input) {
-    return tidyPricePhrases(String(input).replace(TOKEN_PATTERN, (match, token) => {
+    const text = input.includes('lowestPackagePriceLabel') && !resolvePricingToken('lowestPackagePriceLabel', pricingContext, { lng }).value
+      ? replaceMissingLowestPrice(input, lng)
+      : input;
+    return tidyPricePhrases(text.replace(TOKEN_PATTERN, (match, token) => {
       const resolved = resolvePricingToken(token, pricingContext, { lng });
       if (!resolved.known) {
         unknownTokens.add(String(token || '').trim());

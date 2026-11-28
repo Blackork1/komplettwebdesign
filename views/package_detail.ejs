@@ -211,7 +211,7 @@ const structuredDataBlocks = (typeof jsonLd !== 'undefined' && Array.isArray(jso
         </div>
         <div class="hero-visual">
           <div class="hero-image-frame unified-hero__media-frame">
-            <img src="<%= heroImage %>" alt="<%= isEnglish ? 'Preview of the package' : 'Vorschau des Pakets' %>" loading="lazy">
+            <img <%- include('partials/content-image-source', { source: heroImage, layout: 'hero' }) %> alt="<%= isEnglish ? 'Preview of the package' : 'Vorschau des Pakets' %>" loading="eager" fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
@@ -574,7 +574,7 @@ const structuredDataBlocks = (typeof jsonLd !== 'undefined' && Array.isArray(jso
           <% previewItems.forEach(preview => { %>
           <article class="preview-card <%= isCurrent(preview) ? 'is-current' : '' %>">
             <div class="preview-image">
-              <img src="<%= packageImage(preview) %>" alt="<%= packageTitle(preview) %>" loading="lazy">
+              <img <%- include('partials/content-image-source', { source: packageImage(preview) }) %> alt="<%= packageTitle(preview) %>" loading="lazy">
             </div>
             <div class="preview-body">
               <span class="preview-eyebrow"><%= preview.priceLabel %></span>

@@ -40,7 +40,7 @@
       <% (projects || []).forEach(function(project) { %>
       <article class="reference-card">
         <a class="reference-card__media" href="/referenzen/<%= project.slug %>" aria-label="<%= project.name %> ansehen">
-          <img src="<%= project.image %>" alt="<%= project.imageAlt %>" loading="lazy" />
+          <img <%- include('../partials/content-image-source', { source: project.image }) %> alt="<%= project.imageAlt %>" loading="lazy" />
         </a>
         <div class="reference-card__body">
           <p class="reference-card__industry"><%= project.industry %></p>

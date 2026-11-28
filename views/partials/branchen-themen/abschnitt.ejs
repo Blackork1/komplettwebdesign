@@ -13,6 +13,8 @@
       <p class="wd-lead"><%= section.intro %></p>
     </div>
     <%- include('./' + section.variant + '.ejs', { section, rv: themaRv }) %>
-    <% if (section.note) { %><p class="handwerk-page__center-note"><%= section.note %></p><% } %>
+    <% if (section.note) { %>
+    <p class="handwerk-page__center-note"><%= section.note %><% if (section.noteLink) { %> <a href="<%= section.noteLink.href %>"><%= section.noteLink.label %></a><% } %></p>
+    <% } %>
   </div>
 </section>

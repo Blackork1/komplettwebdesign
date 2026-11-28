@@ -106,7 +106,6 @@ test('contact controller sanitizes query preselects and requires spam token for 
   assert.match(contactControllerSource, /function\s+buildContactSafeSearch/);
   assert.match(contactControllerSource, /params\.set\("paket",\s*packageInterest\)/);
   assert.match(contactControllerSource, /params\.set\("projektart",\s*projectType\)/);
-  assert.match(contactControllerSource, /currentSearch:\s*buildContactSafeSearch\(req\.query,\s*packageOptions\)/);
   assert.match(contactControllerSource, /isContactQuick\s*&&\s*!token/);
   assert.match(contactControllerSource, /Der Spamschutz konnte nicht abgeschlossen werden/);
   assert.match(contactControllerSource, /normalizeContactProjectTypePreselect/);

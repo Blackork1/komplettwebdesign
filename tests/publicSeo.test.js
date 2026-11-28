@@ -24,6 +24,33 @@ test('public SEO middleware redirects GET, preserves query, and never redirects 
   assert.equal(continued, true);
 });
 
+test('doppelte Schrägstriche in öffentlichen Routen behalten Suchparameter und lokale Ziele', async () => {
+  const { publicSeoMiddleware } = await import('../middleware/publicSeo.js');
+  for (const method of ['GET', 'HEAD']) {
+    for (const [originalUrl, expected] of [
+      ['//pakete?quelle=F%C3%BChrung&variante=1&variante=2', '/pakete?quelle=F%C3%BChrung&variante=1&variante=2'],
+      ['/pakete//business', '/pakete/business'],
+      ['///kontakt', '/kontakt'],
+      ['/blog//Eintrag/', '/blog/Eintrag']
+    ]) {
+      let location;
+      publicSeoMiddleware({ method, originalUrl }, {
+        setHeader() {},
+        redirect(status, target) { assert.equal(status, 301); location = target; }
+      }, () => {});
+      assert.equal(location, expected);
+      assert.equal(new URL(location, 'https://kwd.test').origin, 'https://kwd.test');
+    }
+  }
+  for (const originalUrl of ['//api/Consent/', '/pfad\\verzeichnis/', 'ohne/Anfang/']) {
+    let continued = false;
+    publicSeoMiddleware({ method: 'GET', originalUrl }, {
+      setHeader() {}, redirect() { assert.fail('Eine nicht öffentliche oder ungültige Route soll nicht umgeleitet werden.'); }
+    }, () => { continued = true; });
+    assert.equal(continued, true);
+  }
+});
+
 test('utility pages and untranslated districts emit noindex including static demo HTML', async () => {
   const { publicSeoMiddleware } = await import('../middleware/publicSeo.js');
   for (const path of ['/demo/cq-compare', '/booking', '/en/booking', '/en/booking/thankyou', '/return_policy', '/swipeandcook-support', '/en/webdesign-berlin/mitte']) {

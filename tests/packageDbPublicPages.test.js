@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { withComparisonValueMap } from '../controllers/packagesController.js';
+import { englishComparison, englishPackage } from '../data/englishPackageCopy.js';
 
 const controllerSource = readFileSync(new URL('../controllers/packagesController.js', import.meta.url), 'utf8');
 const packagesListTemplate = readFileSync(new URL('../views/packages_list.ejs', import.meta.url), 'utf8') + readFileSync(new URL('../views/partials/package-collection.ejs', import.meta.url), 'utf8');
@@ -54,10 +56,10 @@ test('package overview starts with four decision questions and separates follow-
 });
 
 test('package overview comparison price row uses current package prices instead of stored static values', () => {
-  assert.match(controllerSource, /row\.rowKey === ['"]price['"]/);
-  assert.match(controllerSource, /dynamicPriceMap/);
-  assert.match(controllerSource, /pkg\.priceLabel/);
-  assert.match(controllerSource, /withComparisonValueMap\(comparisonRowsRaw,\s*comparisonPackages,\s*isEn\)/);
+  const pack = { packageKey: 'start', priceLabel: 'ab 889 €', pageScope: '1 bis 3 Seiten' };
+  const rows = [{ rowKey: 'price', values: [{packageKey: 'start', value: 'alter Preis'}] }];
+  assert.equal(withComparisonValueMap(rows, [pack])[0].valuesByPackage.start, 'ab 889 €');
+  assert.equal(englishComparison([englishPackage(pack)])[0].valuesByPackage.start, 'from €889');
 });
 
 test('package overview hero image frame matches the visible hero content height on desktop', () => {

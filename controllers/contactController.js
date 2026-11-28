@@ -1,3 +1,6 @@
+import { budgetEnquiry, readBudgetSelection } from '../data/websiteBudget.js';
+
+import { englishPriceLabel } from '../data/englishPackageCopy.js';
 /* =======================================================================
    controllers/contactController.js   –   Kontakt-/Buchungs-Hybrid
    • ReCAPTCHA v3
@@ -21,7 +24,6 @@ import { format } from "date-fns";
 import { renderBrandEmail } from "../services/emailTemplateService.js";
 import { logNewRequest, logOutgoingMail, ownerNotificationExtras, customerMessageId, summaryRowsToText } from "../services/mailInbox/requestLog.js";
 import pricingService from "../services/pricingService.js";
-import { toEnglishPriceLabel } from "../util/pricingViewModel.js";
 import {
     PACKAGE_GLOBAL_NOTES,
     budgetOptions,
@@ -584,7 +586,7 @@ function localizePackageFormOption(option, lng) {
 
     return {
         ...option,
-        label: toEnglishPriceLabel(option.label),
+        label: englishPriceLabel(option.label.replace(/^Wachstum\b/, 'Growth').replace(/^Individuell\b/, 'Custom').replace(/ ab /, ' from ')),
         hint: option.hint
             ? "Website package with clear scope."
             : option.hint
@@ -669,14 +671,47 @@ function buildContactPreselect(query = {}, packageOptions = []) {
     };
 }
 
-function buildContactSafeSearch(query = {}, packageOptions = []) {
+const FLORIST_ENQUIRIES = Object.freeze({
+    abholung: {
+        de: 'Ich möchte für meinen Blumenladen eine Website mit Anfragen zur Abholung planen.',
+        en: 'I would like a website where customers can enquire about collecting flowers from my shop.'
+    },
+    vorbestellung: {
+        de: 'Ich möchte für meinen Blumenladen verbindliche Vorbestellungen zur Abholung ermöglichen.',
+        en: 'I want customers to place confirmed pre-orders for collection at my flower shop.'
+    },
+    lieferung: {
+        de: 'Ich möchte für meinen Blumenladen einen Shop mit Onlinezahlung und Lieferung planen.',
+        en: 'I would like an online flower shop with online payments and local delivery.'
+    }
+});
+
+function validFloristEnquiry(model) {
+    return typeof model === 'string' && Object.hasOwn(FLORIST_ENQUIRIES, model);
+}
+
+function enquiryMessage(query, lng, budgetPlans) {
+    const model = query?.floristik;
+    const florist = validFloristEnquiry(model) ? FLORIST_ENQUIRIES[model][lng] : '';
+    return [florist, budgetEnquiry(query, lng, budgetPlans)].filter(Boolean).join('\n');
+}
+
+function buildContactSafeSearch(query = {}, packageOptions = [], budgetPlans = []) {
     const params = new URLSearchParams();
     const packageInterest = normalizeContactOption("packageInterest", query.paket || query.packageInterest, "", packageOptions);
     const projectType = normalizeContactProjectTypePreselect(query.projektart || query.projectType);
     if (packageInterest) params.set("paket", packageInterest);
     if (projectType) params.set("projektart", projectType);
-    const value = params.toString();
-    return value ? `?${value}` : "";
+    if (query.projektart === 'website-2027') params.set('projektart', 'website-2027');
+    if (validFloristEnquiry(query.floristik)) params.set('floristik', query.floristik);
+    const budget = query.quelle === 'budgetplaner' && readBudgetSelection(query, budgetPlans);
+    if (budget) {
+        params.set('quelle', 'budgetplaner');
+        params.set('umfang', budget.scope);
+        params.set('funktion', budget.feature);
+        params.set('betreuung', budget.care);
+    }
+    return params.size ? '?' + params.toString() : '';
 }
 
 function pickValidatedDefaults(query = {}, values = {}, packageOptions = []) {
@@ -1025,16 +1060,17 @@ function addLeadQualificationRows(rows, qualification, lng, { packageOptions = [
 }
 
 async function buildContactViewModel(req, res, overrides = {}) {
-    const lng = resolveContactLocale(req);
+    const lng = overrides.testerFields ? (req.baseUrl === "/en/kontakt" ? "en" : "de") : resolveContactLocale(req);
     const isEn = lng === "en";
     const contactPath = isEn ? "/en/kontakt" : "/kontakt";
     const baseUrl = (res.locals.canonicalBaseUrl || "https://www.komplettwebdesign.de").replace(/\/$/, "");
     const canonical = `${baseUrl}${contactPath}`;
     const packageOptions = overrides.packageOptions || await buildContactPackageOptions(lng);
-    const lowestLabel = isEn
-        ? toEnglishPriceLabel(res.locals.lowestPackagePriceLabel || await pricingService.getLowestVisiblePackagePriceLabel())
-        : (res.locals.lowestPackagePriceLabel || await pricingService.getLowestVisiblePackagePriceLabel());
-    const testerPrefill = buildTesterPrefill(req, lng);
+    const lowestPrice = Object.hasOwn(res.locals, 'lowestPackagePriceLabel')
+      ? res.locals.lowestPackagePriceLabel
+      : await pricingService.getLowestVisiblePackagePriceLabel();
+    const lowestLabel = isEn ? englishPriceLabel(lowestPrice) : lowestPrice;
+    const testerPrefill = buildTesterPrefill(overrides.testerFields ?? req.query, lng);
     const formValues = pickValidatedDefaults(req.query, overrides.formValues || {}, packageOptions);
     if (testerPrefill && !overrides.formValues) {
         Object.assign(formValues, {
@@ -1046,6 +1082,11 @@ async function buildContactViewModel(req, res, overrides = {}) {
             message: testerPrefill.suggestedMessage
         });
     }
+    const budgetPlans = req.query?.quelle === 'budgetplaner' && req.query.betreuung && req.query.betreuung !== 'keine'
+        ? await pricingService.getVisibleMaintenancePlans()
+        : [];
+    const safeContactSearch = buildContactSafeSearch(req.query, packageOptions, budgetPlans);
+    const enquiryPrefill = enquiryMessage(req.query, lng, budgetPlans);
     const localizedFaqs = contactFaqs.map(item => ({
         question: isEn && item.questionEn ? item.questionEn : item.question,
         answer: isEn && item.answerEn ? item.answerEn : item.answer
@@ -1057,8 +1098,8 @@ async function buildContactViewModel(req, res, overrides = {}) {
     return {
         title: isEn ? "Request your website project | Komplett Webdesign Berlin" : "Kontakt aufnehmen | Webdesign-Projekt in Berlin anfragen",
         description: isEn
-            ? `Request your website project in Berlin. Packages from ${lowestLabel}, personal assessment and clear project scope.`
-            : `Frage dein Website-Projekt in Berlin an. Pakete ab ${lowestLabel}, persönliche Einschätzung und klare Projektabgrenzung.`,
+            ? `Request your website project in Berlin. ${lowestLabel ? 'Packages from ' + lowestLabel + '. ' : ''}Get a personal assessment and a clear project scope.`
+            : `Frage dein Website-Projekt in Berlin an. ${lowestLabel ? 'Pakete ab ' + lowestLabel + '. ' : ''}Erhalte eine persönliche Einschätzung und einen klaren Projektumfang.`,
         keywords: isEn
             ? "web design berlin contact, website project request, web design package berlin"
             : "webdesign berlin kontakt, website projekt anfragen, webdesign paket berlin",
@@ -1083,11 +1124,13 @@ async function buildContactViewModel(req, res, overrides = {}) {
             en: `${baseUrl}/en/kontakt`,
             xDefault: `${baseUrl}/kontakt`
         },
-        currentSearch: buildContactSafeSearch(req.query, packageOptions),
+        currentSearch: safeContactSearch,
+        contactLanguageSuffix: safeContactSearch + (enquiryPrefill ? "#schnellanfrage" : ""),
         lng,
         contactAction: contactPath,
         sitekey: process.env.RECAPTCHA_SITEKEY,
         testerPrefill,
+        enquiryMessage: enquiryPrefill,
         contactFormOptions: buildContactFormOptions(lng, packageOptions),
         quickContactProjectTypeOptions: contactProjectTypePreselects.map(option => localizedOption(option, lng)),
         quickContactProjectTypePreselect: normalizeContactProjectTypePreselect(req.query?.projektart || req.query?.projectType) || "webdesign",
@@ -1148,11 +1191,10 @@ function resolveContactLocale(req) {
     return "de";
 }
 
-function buildTesterPrefill(req, lng) {
-    const query = req.query || {};
-    if (String(query.source || "").trim() !== "website-tester") return null;
+function buildTesterPrefill(query = {}, lng) {
+    if (query.source !== "website-tester") return null;
 
-    const clean = (value, limit = 180) => String(value || "").trim().slice(0, limit);
+    const clean = (value, limit = 180) => typeof value === "string" ? value.trim().slice(0, limit) : "";
     const domain = clean(query.domain, 180);
     const scoreBandRaw = clean(query.scoreBand, 32).toLowerCase();
     const scoreBand = ["gut", "mittel", "kritisch"].includes(scoreBandRaw) ? scoreBandRaw : "mittel";
@@ -1175,6 +1217,7 @@ function buildTesterPrefill(req, lng) {
         auditId,
         domain,
         scoreBand,
+        scoreLabel,
         topIssues,
         suggestedMessage
     };
@@ -1183,8 +1226,14 @@ function buildTesterPrefill(req, lng) {
 /* ---------- GET /kontakt --------------------------------------------- */
 export async function showForm(req, res) {
     const freieTermine = await Apt.getOpenSlotPerDay(3);
+    const options = req.method === "POST" ? { testerFields: req.body } : {};
+    const viewModel = await buildContactViewModel(req, res, options);
+    if (viewModel.testerPrefill) {
+        res.setHeader("Referrer-Policy", "no-referrer");
+        res.setHeader("Cache-Control", "no-store");
+    }
     res.render("kontakt", {
-        ...await buildContactViewModel(req, res),
+        ...viewModel,
         freieTermine
     });
 }

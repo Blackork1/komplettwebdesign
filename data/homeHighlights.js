@@ -91,20 +91,16 @@ const BASE_HERO_BRIDGE_HIGHLIGHTS = Object.freeze([
   }
 ]);
 
-function normalizePriceLabel(label, lng = 'de') {
-  const fallback = lng === 'en' ? 'a scoped estimate' : 'klarer Kalkulation';
-  const normalizedLabel = String(label || '').trim();
-  return normalizedLabel || fallback;
-}
-
 export function buildHomeHeroBridgeHighlights({ lng = 'de', lowestPackagePriceLabel = '' } = {}) {
-  const priceLabel = normalizePriceLabel(lowestPackagePriceLabel, lng);
+  const priceLabel = String(lowestPackagePriceLabel || '').trim();
 
   return BASE_HERO_BRIDGE_HIGHLIGHTS.map((item) => {
     const rawLabel = lng === 'en' ? item.labelEn : item.label;
     return Object.freeze({
       ...item,
-      label: rawLabel.replace('{{lowestPackagePriceLabel}}', priceLabel)
+      label: item.key === 'packages-from' && !priceLabel
+        ? (lng === 'en' ? 'Packages by quote' : 'Pakete auf Anfrage')
+        : rawLabel.replace('{{lowestPackagePriceLabel}}', priceLabel)
     });
   });
 }

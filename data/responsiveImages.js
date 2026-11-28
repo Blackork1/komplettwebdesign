@@ -1,6 +1,72 @@
 // Kleinere Varianten großer Bilder für srcset, damit Handys nicht die Desktop-Datei laden.
 // Schlüssel: Bildpfad im src-Attribut. Werte: [Breite in Pixeln, Datei], aufsteigend.
 export const RESPONSIVE_IMAGES = Object.freeze({
+  '/images/blogW.webp': [
+    [720, '/images/blogW-720.webp'],
+    [1200, '/images/blogW-1200.webp'],
+    [4032, '/images/blogW.webp']
+  ],
+  '/images/branchen/features.webp': [
+    [720, '/images/branchen/features-720.webp'],
+    [1440, '/images/branchen/features.webp']
+  ],
+  '/images/default-blog.webp': [
+    [720, '/images/default-blog-720.webp'],
+    [979, '/images/default-blog.webp']
+  ],
+  '/images/heroPakete.webp': [
+    [720, '/images/heroPakete-720.webp'],
+    [1024, '/images/heroPakete.webp']
+  ],
+  '/images/paket-business.webp': [
+    [720, '/images/paket-business-720.webp'],
+    [1200, '/images/paket-business.webp']
+  ],
+  '/images/paket-individuell.webp': [
+    [720, '/images/paket-individuell-720.webp'],
+    [1200, '/images/paket-individuell.webp']
+  ],
+  '/images/paket-start.webp': [
+    [720, '/images/paket-start-720.webp'],
+    [1200, '/images/paket-start.webp']
+  ],
+  '/images/paket-wachstum.webp': [
+    [720, '/images/paket-wachstum-720.webp'],
+    [1200, '/images/paket-wachstum.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/galerie.webp': [
+    [720, '/images/references/kurdisches-filmfestival/galerie-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/galerie.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/mediathek.webp': [
+    [720, '/images/references/kurdisches-filmfestival/mediathek-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/mediathek.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/news.webp': [
+    [720, '/images/references/kurdisches-filmfestival/news-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/news.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/newsletter.webp': [
+    [720, '/images/references/kurdisches-filmfestival/newsletter-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/newsletter.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/spenden.webp': [
+    [720, '/images/references/kurdisches-filmfestival/spenden-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/spenden.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/startseite.webp': [
+    [720, '/images/references/kurdisches-filmfestival/startseite-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/startseite.webp']
+  ],
+  '/images/references/kurdisches-filmfestival/tickets.webp': [
+    [720, '/images/references/kurdisches-filmfestival/tickets-720.webp'],
+    [1440, '/images/references/kurdisches-filmfestival/tickets.webp']
+  ],
+  '/images/review-bg.webp': [
+    [720, '/images/review-bg-720.webp'],
+    [1200, '/images/review-bg-1200.webp'],
+    [3294, '/images/review-bg.webp']
+  ],
   '/images/home-hero-sauber-desktop.webp': [
     [720, '/images/home-hero-sauber-desktop-720.webp'],
     [1152, '/images/home-hero-sauber-desktop.webp']

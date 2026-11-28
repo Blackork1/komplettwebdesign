@@ -127,6 +127,11 @@ export const leistungenOverviewPage = Object.freeze({
   ]),
   relatedContent: Object.freeze([
     Object.freeze({
+      label: 'Die eigene Website vor dem Relaunch prüfen',
+      href: '/ratgeber/homepage-checker-website-check',
+      text: 'Prüfe am Handy, ob Kunden dein Angebot verstehen, dir vertrauen und den Kontaktweg finden. Die Checkliste hilft bei der Entscheidung, welche Seiten überarbeitet werden müssen.'
+    }),
+    Object.freeze({
       label: 'Website-Kosten im Blog erklärt',
       href: '/blog/webdesign-preise-2027',
       text: 'Einmalige Projektkosten und typische Preisfaktoren im bestehenden Blogartikel nachvollziehen.'

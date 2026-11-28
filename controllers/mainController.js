@@ -1,3 +1,4 @@
+import { englishPackage } from '../data/englishPackageCopy.js';
 import { SITE_FACTS } from '../helpers/siteFacts.js';
 import pool from '../util/db.js';
 import User from '../models/User.js';
@@ -144,7 +145,7 @@ const HOMEPAGE_I18N = {
     heroBullet3: 'Struktur, Design und Entwicklung mit Fokus auf Kontaktanfragen',
     heroCtaPrimary: 'Beratungsgespräch anfragen',
     heroCtaSecondary: 'Pakete ansehen',
-    heroTrustNote: 'Kostenlose Ersteinschätzung',
+    heroTrustNote: 'Kostenlose Ersteinschätzung per Telefon oder Video. Ein Treffen in Berlin ist nach Absprache möglich.',
     heroBadge1: 'Start {{price.start}}',
     heroBadge2: 'Business {{price.business}}',
     heroBadge3: 'Wachstum {{price.wachstum}}',
@@ -191,7 +192,7 @@ const HOMEPAGE_I18N = {
     heroBullet3: 'Packages from {{lowestPackagePriceLabel.en}} with clear scope boundaries',
     heroCtaPrimary: 'Request website project',
     heroCtaSecondary: 'View packages',
-    heroTrustNote: 'Free initial assessment',
+    heroTrustNote: 'Free initial consultation by phone or video. We can also arrange a meeting in Berlin.',
     heroBadge1: 'Start {{price.start.en}}',
     heroBadge2: 'Business {{price.business.en}}',
     heroBadge3: 'Growth {{price.wachstum.en}}',
@@ -237,62 +238,22 @@ async function localizeHomepagePackages(packages, lng) {
     premium: 'wachstum'
   };
 
-  const englishNames = {
-    start: 'Start',
-    business: 'Business',
-    wachstum: 'Growth',
-    individuell: 'Individual'
-  };
-
-  const englishDescriptions = {
-    start: 'For founders, solo professionals and local providers that need a compact custom website with clear scope.',
-    business: 'For small businesses that need multiple content pages, clear offer structure and technical SEO basics.',
-    wachstum: 'For larger websites, relaunches and stronger page structures with several service pages.',
-    individuell: 'For custom functionality such as booking flows, CMS, multilingual setup or small shop features after review.'
-  };
-
-  const englishFeatures = {
-    start: [
-      '1 to 3 content pages or one clearly structured one-pager',
-      'Responsive web design for mobile, tablet and desktop',
-      'Technical SEO basics and supplied-content integration'
-    ],
-    business: [
-      'Approx. 4 to 7 content pages',
-      'Clear inquiry flow and technical SEO structure',
-      'Additional pages and local SEO add-ons available separately'
-    ],
-    wachstum: [
-      'Approx. 8 to 12 content pages in the agreed scope',
-      'Stronger structure for relaunches and several service pages',
-      'Booking, CMS or shop functionality treated as add-ons or custom work'
-    ],
-    individuell: [
-      'Custom scope after feasibility review',
-      'Suitable for booking, CMS, multilingual setup or special features',
-      'Third-party and running costs clarified separately'
-    ]
-  };
-
-  return Promise.all(packages.map(async (pkg) => {
+  return Promise.all(packages.map(async pkg => {
     const rawSlug = String(pkg.slug || pkg.name || '').toLowerCase();
     const slug = legacySlugMap[rawSlug] || rawSlug;
-    const features = await pricingService.getPackageFeatures(pkg.id).catch(() => []);
-    const featureTexts = features.map((item) => item.text).filter(Boolean);
-
+    const card = isEn ? englishPackage({ ...pkg, slug }) : pkg;
+    const features = isEn ? card.features : await pricingService.getPackageFeatures(pkg.id)
+      .then(items => items.map(item => item.text).filter(Boolean))
+      .catch(() => []);
     return {
       ...pkg,
       id: pkg.id || slug,
       display: true,
-      name: isEn ? (englishNames[slug] || pkg.name) : pkg.name,
-      description: isEn
-        ? (englishDescriptions[slug] || pkg.shortDescription || pkg.description)
-        : (pkg.shortDescription || pkg.description),
-      features: isEn
-        ? (englishFeatures[slug] || featureTexts)
-        : featureTexts,
-      price: isEn ? pkg.priceLabel?.replace(/^ab\s+/i, 'from ').replace(/\s*€\b/g, ' EUR').replace(/(\d)\.(\d{3})/g, '$1,$2').replace(/oder nach Aufwand/i, 'or by effort') : pkg.priceLabel,
-      priceLabel: isEn ? pkg.priceLabel?.replace(/^ab\s+/i, 'from ').replace(/\s*€\b/g, ' EUR').replace(/(\d)\.(\d{3})/g, '$1,$2').replace(/oder nach Aufwand/i, 'or by effort') : pkg.priceLabel
+      name: card.name,
+      description: card.shortDescription || card.description,
+      features,
+      price: card.priceLabel,
+      priceLabel: card.priceLabel
     };
   }));
 }
@@ -304,7 +265,9 @@ export async function getIndex(req, res) {
     const base = (res.locals.canonicalBaseUrl || process.env.BASE_URL || 'https://www.komplettwebdesign.de').replace(/\/$/, '');
     const visiblePackages = res.locals.visiblePackages || await pricingService.getPackagesForHome();
     const packagePriceMap = res.locals.packagePriceMap || await pricingService.getPackagePriceMap();
-    const lowestPackagePriceLabel = res.locals.lowestPackagePriceLabel || await pricingService.getLowestVisiblePackagePriceLabel();
+    const lowestPackagePriceLabel = Object.hasOwn(res.locals, 'lowestPackagePriceLabel')
+      ? res.locals.lowestPackagePriceLabel
+      : await pricingService.getLowestVisiblePackagePriceLabel();
     const pricing = res.locals.packagePricing || buildPricingViewModel({
       visiblePackages,
       packagePriceMap,
@@ -312,8 +275,16 @@ export async function getIndex(req, res) {
       contactPackageOptions: res.locals.packageContactOptions || []
     });
     const copy = interpolatePricingTokens(HOMEPAGE_I18N[lng], pricing, { lng });
-    const homepageFaq = interpolatePricingTokens(HOMEPAGE_FAQ[lng] || HOMEPAGE_FAQ.de, pricing, { lng });
     const localizedLowestPackagePriceLabel = pricing.lowestLabel(lng);
+    let faqSource = HOMEPAGE_FAQ[lng] || HOMEPAGE_FAQ.de;
+    if (!localizedLowestPackagePriceLabel) {
+      const quoteAnswer = lng === 'en'
+        ? 'I quote each project after reviewing the pages, content and features you need.'
+        : 'Du erhältst ein individuelles Angebot für die Seiten, Inhalte und Funktionen, die deine Website braucht.';
+      faqSource = faqSource.filter(item => !item.q.includes('{{lowestPackagePriceLabel'))
+        .map(item => item.a.includes('{{lowestPackagePriceLabel') ? { ...item, a: quoteAnswer } : item);
+    }
+    const homepageFaq = interpolatePricingTokens(faqSource, pricing, { lng });
     const heroBridgeHighlights = buildHomeHeroBridgeHighlights({
       lng,
       lowestPackagePriceLabel: localizedLowestPackagePriceLabel
@@ -438,9 +409,7 @@ export async function getIndex(req, res) {
       srcsetFor,
       lowestPackagePriceLabel: localizedLowestPackagePriceLabel,
       lng,
-      copy,
-      stripePublishable: process.env.STRIPE_PUBLISHABLE_KEY,
-      YOUR_DOMAIN: process.env.YOUR_DOMAIN
+      copy
     });
   } catch (err) {
     console.error(err);

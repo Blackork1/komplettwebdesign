@@ -358,9 +358,24 @@ export const SEO_LANDING_PAGES = Object.freeze([
         heading: 'Beispielbericht für Komplett Webdesign',
         body: 'Meine Prüffrage war, ob jemand vom Suchergebnis bis zur passenden Anfrage kommt. Diese drei Ausschnitte zeigen, was ich gefunden, wie ich es eingeordnet und wie ich es geprüft habe.',
         findings: [
-          { title: 'Zuerst den Anfrageweg reparieren', text: 'Mitten auf der Business-Paketseite führte „Projekt anfragen“ zum allgemeinen Kontakt. Wer seinen Leistungsumfang schon gewählt hatte, verlor damit den Paketbezug. Der Button öffnet jetzt das Formular auf derselben Seite. Dort ist das Business-Paket bereits hinterlegt.', href: '/pakete/business#kontaktformular', label: 'Formular des Business-Pakets öffnen' },
-          { title: 'Danach den nächsten Schritt im Ratgeber klären', text: 'Der Makler-Check erklärte ausführlich, wie Eigentümer eine Bewertung anfragen können. Oben schickte „Alle Artikel“ Leser wieder zur Blogübersicht. Wer den beschriebenen Ablauf für das eigene Büro umsetzen lassen möchte, erreicht jetzt direkt das Angebot für Makler-Websites.', href: '/blog/immobilienmakler-homepage-check', label: 'Einstieg des Makler-Checks ansehen' },
-          { title: 'Eine funktionierende Weiterleitung beibehalten', text: 'Die frühere Adresse des Kostenratgebers leitet mit HTTP 301 direkt zum aktuellen Artikel weiter. Der Zielartikel lädt erfolgreich und zeigt auf seine eigene Adresse als Original. An diesem Übergang war keine Reparatur nötig.', href: '/blog/webdesign-preise-2027', label: 'Aktuellen Kostenratgeber ansehen' }
+          {
+            title: 'Zuerst den Anfrageweg reparieren',
+            text: 'Mitten auf der Business-Paketseite führte „Projekt anfragen“ zum allgemeinen Kontakt. Wer seinen Leistungsumfang schon gewählt hatte, verlor damit den Paketbezug. Der Button öffnet jetzt das Formular auf derselben Seite. Dort ist das Business-Paket bereits hinterlegt.',
+            image: { src: '/images/leistungen/beispielaudit/business-anfrage.webp', width: 748, height: 416, alt: 'Im Business-Paket steht „Business-Website planen“ direkt über „Pakete vergleichen“.' },
+            href: '/pakete/business#kontaktformular', label: 'Formular des Business-Pakets öffnen'
+          },
+          {
+            title: 'Danach den nächsten Schritt im Ratgeber klären',
+            text: 'Der Makler-Check erklärte ausführlich, wie Eigentümer eine Bewertung anfragen können. Oben schickte „Alle Artikel“ Leser wieder zur Blogübersicht. Wer den beschriebenen Ablauf für das eigene Büro umsetzen lassen möchte, erreicht jetzt direkt das Angebot für Makler-Websites.',
+            image: { src: '/images/leistungen/beispielaudit/makler-check.webp', width: 765, height: 165, alt: 'Der Makler-Check bietet „Website für mein Maklerbüro planen“ als ersten Schritt an.' },
+            href: '/blog/immobilienmakler-homepage-check', label: 'Einstieg des Makler-Checks ansehen'
+          },
+          {
+            title: 'Eine funktionierende Weiterleitung beibehalten',
+            text: 'Die frühere Adresse des Kostenratgebers leitet mit HTTP 301 direkt zum aktuellen Artikel weiter. Der Zielartikel lädt erfolgreich und zeigt auf seine eigene Adresse als Original. An diesem Übergang war keine Reparatur nötig.',
+            image: { src: '/images/leistungen/beispielaudit/preisartikel.webp', width: 765, height: 249, alt: 'Am Ziel der Weiterleitung steht der Artikel „Webdesign-Preise 2027: Was kostet eine Website?“.' },
+            href: '/blog/webdesign-preise-2027', label: 'Aktuellen Kostenratgeber ansehen'
+          }
         ]
       },
       {
@@ -671,13 +686,13 @@ export const SEO_LANDING_PAGES = Object.freeze([
         { label: 'Leistungsumfang', text: 'Konzept und Seitenaufbau, individuelles Design, Umsetzung für Handy und Desktop, Formular oder Anruf-Button, SEO-Grundlage und Livegang. Texte und Tracking auf Wunsch.' },
         { label: 'Nicht enthalten', text: 'Anzeigenschaltung und laufende Kampagnenbetreuung, Rechtstexte sowie externe Tools. Das klären wir vorab, damit Umfang und Kosten klar sind.' },
         { label: 'Ablauf', text: 'Kurzes Gespräch, Inhalte sammeln, Entwurf und Umsetzung, Feedback und Livegang. Meist in 1–2 Wochen, sobald Texte und Bilder vorliegen.' },
-        { label: 'Ergebnis oder Beleg', text: 'Eine Seite mit einem klaren Ziel: Nutzen, Angebot, Vertrauen und Kontakt in einer logischen Reihenfolge, schnell geladen auf jedem Handy.' },
+        { label: 'Ergebnis oder Beleg', text: 'Am Muster für eine Büroreinigung siehst du, was eine Hausverwaltung nach dem Klick auf eine Anzeige vorfindet und wie daraus eine Besichtigungsanfrage wird.' },
         { label: 'Kosten und nächster Schritt', text: 'Ab 799 €, je nach Umfang bis etwa 1.499 €. Nach deiner kurzen Anfrage bekommst du ein Angebot mit klarem Preis für deinen Umfang.' }
       ],
       proof: {
-        label: 'Landingpage oder komplette Website?',
-        href: '/',
-        text: 'Eine Landingpage bündelt alles auf ein Conversion-Ziel. Auf der Startseite siehst du, wann mehrere Leistungen und Seiten eine vollständige Website sinnvoller machen.'
+        label: 'Muster-Landingpage für eine Büroreinigung ansehen',
+        href: '#muster-landingpage',
+        text: 'Vom konkreten Angebot bis zur Besichtigung. Du kannst den Anfrageweg auf dieser Seite ausprobieren.'
       }
     },
     intro: 'Du brauchst eine Seite für ein konkretes Angebot, eine Google-Ads-Kampagne oder eine neue Leistung? Ich erstelle dir eine individuelle Landingpage: klar aufgebaut, schnell geladen und auf genau eine Anfrage ausgerichtet. Ab 799 €, meist in 1–2 Wochen online, sobald Texte und Bilder vorliegen.',

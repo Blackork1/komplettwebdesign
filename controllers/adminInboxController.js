@@ -1,5 +1,5 @@
 // Admin „Anfragen“: Mailverlauf je Kontakt mit Anfrage, Bestätigung, Antworten und Postfach-Mails.
-import { mailConversationRepository, CONVERSATION_STATUSES } from '../repositories/mailConversationRepository.js';
+import { mailConversationRepository, CONVERSATION_STATUSES, LEAD_ORIGINS, LEAD_STAGES } from '../repositories/mailConversationRepository.js';
 import { sendConversationMail, replySubject } from '../services/mailInbox/outboundService.js';
 import { runMailSync, mailSyncConfig } from '../services/mailInbox/mailSyncService.js';
 import { SOURCE_LABELS, splitQuoted } from '../services/mailInbox/inboxService.js';
@@ -27,6 +27,7 @@ const NOTICES = Object.freeze({
   'gesendet-ohne-ablage': { type: 'success', message: 'Antwort verschickt. Im Gesendet-Ordner deines Postfachs konnte sie nicht abgelegt werden.' },
   notiz: { type: 'success', message: 'Notiz gespeichert.' },
   status: { type: 'success', message: 'Status geändert.' },
+  projekt: { type: 'success', message: 'Herkunft und Projektstand gespeichert.' },
   abgerufen: { type: 'success', message: 'Postfach abgerufen.' },
   'abruf-aus': { type: 'error', message: 'Postfach-Abruf ist hier nicht aktiv (Zugangsdaten fehlen oder MAIL_SYNC_ENABLED ist aus).' },
   'abruf-laeuft': { type: 'success', message: 'Der Abruf läuft gerade schon. Lade die Seite gleich neu.' },
@@ -118,6 +119,8 @@ export function createAdminInboxController({
       sourceLabel: SOURCE_LABELS[conversation.source] || conversation.source,
       statusLabels: STATUS_LABELS,
       statuses: CONVERSATION_STATUSES,
+      leadOrigins: LEAD_ORIGINS,
+      leadStages: LEAD_STAGES,
       messages: conversation.messages.map(presentMessage),
       createdAt: formatDateTime(conversation.created_at),
       notice: notice || NOTICES[req.query?.hinweis] || null,
@@ -234,6 +237,17 @@ export function createAdminInboxController({
       return res.redirect(`/admin/anfragen/${id}?hinweis=status`);
     },
 
+    async assessLead(req, res) {
+      const id = parseId(req.params.id);
+      const { origin, stage } = req.body;
+      if (!id) return res.redirect('/admin/anfragen');
+      if (!Object.hasOwn(LEAD_ORIGINS, origin) || !Object.hasOwn(LEAD_STAGES, stage)) {
+        return res.status(400).send('Bitte wähle eine gültige Herkunft und einen Projektstand aus.');
+      }
+      await repo.setLeadAssessment(id, origin, stage);
+      return res.redirect(`/admin/anfragen/${id}?hinweis=projekt`);
+    },
+
     async addNote(req, res) {
       const id = parseId(req.params.id);
       if (!id) return res.redirect('/admin/anfragen');
@@ -325,6 +339,7 @@ export const inboxList = controller.list;
 export const inboxShow = controller.show;
 export const inboxReply = controller.reply;
 export const inboxSetStatus = controller.setStatus;
+export const inboxAssessLead = controller.assessLead;
 export const inboxAddNote = controller.addNote;
 export const inboxNewForm = controller.newForm;
 export const inboxCreate = controller.create;

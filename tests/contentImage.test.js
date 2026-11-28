@@ -24,3 +24,30 @@ test('Cloudinary variants use automatic format and quality without changing unre
   const signed = 'https://res.cloudinary.com/example/image/upload/s--signature--/v123/photo.jpg';
   assert.equal(contentImage(signed).src, signed);
 });
+
+test('das Artikelbild behält sein gemessenes Hochformat auf der Karte und wird nicht hochskaliert', async () => {
+  const { renderFile } = await import('ejs');
+  const { load } = await import('cheerio');
+  const { fileURLToPath } = await import('node:url');
+  const { contentImage } = await import('../helpers/contentImage.js');
+  const source = 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1757959183/blog_images/s5b7lec4arxyzxn6owq3.webp';
+  const card = fileURLToPath(new URL('../views/blog/partials/post-card.ejs', import.meta.url));
+  const image = load(await renderFile(card, { post: { title: 'Artikel', slug: 'artikel', image_url: source }, contentImage }))('img');
+  assert.equal(image.attr('width'), '405');
+  assert.equal(image.attr('height'), '720');
+  assert.equal(image.attr('srcset'), image.attr('src') + ' 405w');
+  assert.equal(image.attr('loading'), 'lazy');
+  assert.equal(contentImage(source.replace('v1757959183', 'v1757959184')).width, undefined);
+});
+
+test('der Artikeltext ergänzt bekannte Originalmaße auch bei schon beschrifteten Bildern', async () => {
+  const { ensureContentImageAlt } = await import('../services/blogPostPresentationService.js');
+  const { load } = await import('cheerio');
+  const src = 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1756650496/admin_gallery/sbjnycvmfh90bx9r6nsm.webp';
+  const html = ensureContentImageAlt('<img src="' + src + '" alt="A"><img src="https://example.org/b.jpg" alt="">');
+  const images = load(html)('img');
+  assert.equal(images.eq(0).attr('width'), '960');
+  assert.equal(images.eq(0).attr('height'), '540');
+  assert.equal(images.eq(1).attr('width'), undefined);
+  assert.equal(images.eq(1).attr('alt'), '');
+});

@@ -1,4 +1,6 @@
 import pool from '../util/db.js';
+import { lowestOneTimePackagePrice } from '../util/priceFormatter.js';
+import { mapPublicPackage } from '../util/packageMapper.js';
 
 const PUBLIC_PACKAGE_COLUMNS = `
   id, package_key, name, display_name, slug, canonical_path,
@@ -471,13 +473,13 @@ export function createPricingRepository(db = pool) {
   async function getLowestVisiblePackagePrice() {
     const { rows } = await db.query(
       `
-        SELECT MIN(price_amount_cents) AS lowest_price_amount_cents
+        SELECT price_amount_cents, price_currency, price_type, price_prefix, price_suffix, price_label_override
         FROM pricing_packages
         WHERE ${PUBLIC_PACKAGE_WHERE}
           AND price_amount_cents IS NOT NULL
       `
     );
-    return rows[0]?.lowest_price_amount_cents ?? null;
+    return lowestOneTimePackagePrice(rows.map(mapPublicPackage));
   }
 
   async function getPackagePriceMap() {

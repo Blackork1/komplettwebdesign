@@ -3,9 +3,15 @@ import { isNoindexBlogSlug } from '../data/blogRedirects.js';
 const OPAQUE_PREFIXES = ['/admin', '/api', '/auth', '/webhook', '/uploads', '/assets', '/images', '/js', '/css', '/fonts', '/create-checkout-session'];
 const matchesPrefix = (path, prefix) => path === prefix || path.startsWith(`${prefix}/`);
 
+export function isLocalRequestPath(path) {
+  return path.startsWith('/') && !/[\\\u0000-\u001f\u007f]/.test(path);
+}
+
 export function canonicalPublicPath(path = '/') {
-  if (OPAQUE_PREFIXES.some(prefix => matchesPrefix(path.toLowerCase(), prefix)) || /\.[a-z0-9]{2,8}$/i.test(path)) return path;
-  const collapsed = path.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+  if (!isLocalRequestPath(path)) return path;
+  const withSingleSlashes = path.replace(/\/{2,}/g, '/');
+  if (OPAQUE_PREFIXES.some(prefix => matchesPrefix(withSingleSlashes.toLowerCase(), prefix)) || /\.[a-z0-9]{2,8}$/i.test(path)) return path;
+  const collapsed = withSingleSlashes.replace(/\/+$/, '') || '/';
   const normalized = /^\/blog\//i.test(collapsed)
     ? `/blog/${collapsed.slice('/blog/'.length)}`
     : collapsed.toLowerCase();

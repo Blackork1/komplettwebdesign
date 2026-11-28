@@ -28,7 +28,7 @@
           </div>
         </div>
         <figure class="reference-detail-hero__image unified-hero__media-frame">
-          <img src="<%= project.image %>" alt="<%= project.imageAlt %>" />
+          <img <%- include('../partials/content-image-source', { source: project.image, layout: 'hero' }) %> alt="<%= project.imageAlt %>" loading="eager" fetchpriority="high" decoding="async" />
         </figure>
       </div>
     </header>
@@ -78,6 +78,9 @@
           Mehr zur Herangehensweise findest du auf der Seite
           <a href="<%= project.relaunchUrl || '/leistungen/website-relaunch' %>">Website Relaunch Berlin</a>.
         </p>
+        <% if (project.liveInquiryUrl) { %>
+        <p>Auf der <a href="<%= project.liveUrl %>">veröffentlichten Website von <%= project.name %></a> findest du die Reinigungsleistungen. Im <a href="<%= project.liveInquiryUrl %>">Anfrageformular des Betriebs</a> kannst du den nächsten Schritt selbst ansehen.</p>
+        <% } %>
       </div>
 
       <div class="reference-before-after__grid">
@@ -100,7 +103,7 @@
               data-reference-lightbox-alt="<%= item.alt %>"
             >
               <span><%= item.label %></span>
-              <img src="<%= item.previewImage %>" alt="<%= item.alt %>" loading="lazy" />
+              <img <%- include('../partials/content-image-source', { source: item.previewImage }) %> alt="<%= item.alt %>" loading="lazy" />
             </button>
             <% }); %>
           </div>
@@ -120,7 +123,7 @@
         <% project.additionalScreens.forEach(function(screen) { %>
         <article class="reference-added-screen">
           <figure>
-            <img src="<%= screen.image %>" alt="<%= screen.alt || `${screen.title} für ${project.name}` %>" loading="lazy" />
+            <img <%- include('../partials/content-image-source', { source: screen.image }) %> alt="<%= screen.alt || `${screen.title} für ${project.name}` %>" loading="lazy" />
           </figure>
           <div>
             <h3><%= screen.title %></h3>
@@ -205,7 +208,7 @@
         <% otherProjects.forEach(function(item) { %>
         <article class="reference-card">
           <a class="reference-card__media" href="/referenzen/<%= item.slug %>" aria-label="<%= item.name %> ansehen">
-            <img src="<%= item.image %>" alt="<%= item.imageAlt %>" loading="lazy" />
+            <img <%- include('../partials/content-image-source', { source: item.image }) %> alt="<%= item.imageAlt %>" loading="lazy" />
           </a>
           <div class="reference-card__body">
             <p class="reference-card__industry"><%= item.industry %></p>

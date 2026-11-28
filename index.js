@@ -4,7 +4,7 @@ import pricingService from './services/pricingService.js';
 import { contentImage } from './helpers/contentImage.js';
 import { buildOrganizationSchema, buildPersonSchema } from './helpers/entitySchema.js';
 import { SITE_FACTS } from './helpers/siteFacts.js';
-import { publicSeoMiddleware, shouldNoindexPublicPath, canonicalPublicPath } from './middleware/publicSeo.js';
+import { publicSeoMiddleware, shouldNoindexPublicPath, canonicalPublicPath, isLocalRequestPath } from './middleware/publicSeo.js';
 import { webcrypto } from 'crypto';
 if (!global.crypto) {
   global.crypto = webcrypto;
@@ -266,7 +266,9 @@ if (isProd) {
       // Pfad + Query aus req.originalUrl (inkl. "/kontakt" oder "?foo=bar")
       const original = req.originalUrl || '/';
       const queryStart = original.indexOf('?');
-      const suffix = canonicalPublicPath(queryStart < 0 ? original : original.slice(0, queryStart)) + (queryStart < 0 ? '' : original.slice(queryStart));
+      const requestPath = queryStart < 0 ? original : original.slice(0, queryStart);
+      if (!isLocalRequestPath(requestPath)) return next();
+      const suffix = canonicalPublicPath(requestPath) + (queryStart < 0 ? '' : original.slice(queryStart));
       const targetHost = needsCanonicalHost ? configuredCanonicalHost : hostname;
       const redirectTo = `https://${targetHost}${suffix}`;
       return res.redirect(301, redirectTo);
@@ -319,6 +321,10 @@ app.set('views', path.join(__dirname, 'views'));
 const staticOpts = isProd
   ? { immutable: true, maxAge: '365d' }
   : { maxAge: 0 };
+// Crawl-Regeln können sich kurzfristig ändern. Der Jahrescache gilt für versionierte Assets.
+app.get('/robots.txt', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'robots.txt'), { maxAge: isProd ? '5m' : 0 });
+});
 app.get('/demo/cq-compare', async (_req, res, next) => {
   try {
     const html = await fs.readFile(path.join(publicDir, 'demo', 'cq-compare', 'index.html'), 'utf8');
@@ -347,9 +353,7 @@ app.use(createSwipeAndCookInviteRouter({
   associationConfig: loadSwipeAndCookAssociationConfig(process.env),
   invitePageConfig: loadSwipeAndCookInvitePageConfig(process.env)
 }));
-// app.get('/sitemap.xml', (_req, res) => {
-//   res.sendFile(path.join(__dirname, 'public', 'sitemap.xml'));
-// });
+app.use(sitemapRoutes);
 app.use('/webhook', webhookRoutes);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -491,9 +495,6 @@ app.use(adminRatgeberRoutes);
 app.use(testRouter);
 app.use(adminLeistungenRoutes);
 app.use(leistungenRoutes);
-
-// Sitemap
-app.use("/", sitemapRoutes);
 
 // 404-Handler
 app.use(errorController.get404);

@@ -69,6 +69,10 @@
     </section>
     <% } %>
 
+    <% if (page.slug === 'landingpage-erstellen-lassen') { %>
+    <%- include('muster-landingpage', { page }) %>
+    <% } %>
+
     <% if (page.visual?.image?.src) { %>
     <section class="seo-landing__container seo-landing__visual-feature" aria-labelledby="seo-landing-visual-title">
       <figure class="seo-landing__visual-frame">
@@ -102,6 +106,7 @@
           <% section.findings.forEach(function(finding) { %>
           <article>
             <h3><%= finding.title %></h3>
+            <img class="img-fluid" src="<%= finding.image.src %>" width="<%= finding.image.width %>" height="<%= finding.image.height %>" alt="<%= finding.image.alt %>" loading="lazy" decoding="async">
             <p><%= finding.text %></p>
             <a href="<%= finding.href %>"><%= finding.label %></a>
           </article>
@@ -160,6 +165,9 @@
         <% } %>
       </div>
     </section>
+    <% if (page.path.startsWith('/leistungen/')) { %>
+    <%- include('../partials/autor-stand', { stand: '2026-11-28' }) %>
+    <% } %>
   </article>
 </main>
 

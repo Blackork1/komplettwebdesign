@@ -42,6 +42,7 @@
   const privacyHref = '/datenschutz';
   const noticesHref = '/hinweise-rechtstexte-seo-datenschutz';
   const quickProjectOptions = Array.isArray(quickContactProjectTypeOptions) ? quickContactProjectTypeOptions : [];
+  const initialEnquiryMessage = typeof enquiryMessage === 'string' ? enquiryMessage : '';
   const selectedQuickProjectType = quickContactProjectTypePreselect || 'webdesign';
   const quickProjectRequiresWebsite = quickProjectOptions.some((option) => (
     option.value === selectedQuickProjectType && option.requiresWebsiteUrl
@@ -83,7 +84,7 @@
         <span>
           <%= testerPrefill.domain || (isEn ? 'Website provided' : 'Website hinterlegt') %>
           <% if (testerPrefill.scoreBand) { %>
-            · <%= isEn ? 'Score band' : 'Score-Band' %>: <%= testerPrefill.scoreBand %>
+            · <%= isEn ? 'Score band' : 'Score-Band' %>: <%= testerPrefill.scoreLabel %>
           <% } %>
         </span>
       </div>
@@ -102,7 +103,7 @@
       <button class="contact-choice__more" type="button" data-contact-mode="detailed" aria-controls="contact-detailed-panel" aria-expanded="false"><%= isEn ? 'Detailed project request' : 'Ausführliche Projektanfrage' %> <span aria-hidden="true">↗</span></button>
     </section>
 
-    <section class="contact-panel contact-quick" id="contact-quick-panel" aria-labelledby="contact-quick-title" hidden>
+    <section class="contact-panel contact-quick" id="contact-quick-panel" aria-labelledby="contact-quick-title" <%= initialEnquiryMessage ? '' : 'hidden' %>>
       <div class="contact-form-shell contact-form-shell--quick">
         <div class="contact-form-intro">
           <h2 id="contact-quick-title"><%= isEn ? 'Get a first assessment' : 'Erste Einschätzung anfragen' %></h2>
@@ -142,7 +143,7 @@
             </div>
             <div class="contact-field contact-field--full">
               <label for="quick-message"><%= isEn ? 'What should I assess? (optional)' : 'Was soll ich einschätzen? (optional)' %></label>
-              <textarea id="quick-message" name="message" rows="5" maxlength="5000" placeholder="<%= isEn ? 'Your idea in a few words…' : 'Deine Idee in ein paar Worten …' %>"></textarea>
+              <textarea id="quick-message" name="message" rows="5" maxlength="5000" placeholder="<%= isEn ? 'Your idea in a few words…' : 'Deine Idee in ein paar Worten …' %>"><%= initialEnquiryMessage %></textarea>
               <p class="contact-help"><%= isEn ? 'A few bullet points are enough.' : 'Ein paar Stichpunkte reichen für den Anfang.' %></p>
             </div>
           </div>
@@ -167,7 +168,7 @@
       </div>
     </section>
 
-    <section class="contact-panel contact-detailed" id="contact-detailed-panel" aria-labelledby="contact-detailed-title" hidden>
+    <section class="contact-panel contact-detailed" id="contact-detailed-panel" aria-labelledby="contact-detailed-title" <%= typeof testerPrefill !== 'undefined' && testerPrefill ? '' : 'hidden' %>>
       <div class="contact-form-shell">
         <div class="contact-form-intro">
           <h2 id="contact-detailed-title"><%= isEn ? 'Your project' : 'Dein Projekt' %></h2>
@@ -711,10 +712,11 @@
     var requestedProjectType = contactParams.get('projektart') || contactParams.get('projectType') || '';
     var hasQuickPreselect = canonicalQuickProjectTypes.indexOf(requestedProjectType) !== -1;
     var hasDetailedPreselect = contactParams.has('paket')
+      || <%= Boolean(typeof testerPrefill !== 'undefined' && testerPrefill) %>
       || contactParams.get('source') === 'website-tester'
       || ((contactParams.has('projektart') || contactParams.has('projectType')) && !hasQuickPreselect);
 
-    if (window.location.hash === '#schnellanfrage') showPanel('quick', false);
+    if (window.location.hash === '#schnellanfrage' || <%= Boolean(initialEnquiryMessage) %>) showPanel('quick', false);
     else if (window.location.hash === '#projektanfrage' || hasDetailedPreselect || document.querySelector('[data-form-has-errors="true"]')) showPanel('detailed', false);
     else if (hasQuickPreselect) showPanel('quick', false);
     else hidePanels(false);

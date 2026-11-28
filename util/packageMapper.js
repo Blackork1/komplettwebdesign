@@ -1,4 +1,4 @@
-import { formatCurrencyCents, getPriceLabel, getPublicPackageLabel } from './priceFormatter.js';
+import { formatCurrencyCents, getPriceLabel, getPublicPackageLabel, maintenancePriceLabel } from './priceFormatter.js';
 
 function value(row, camelName, snakeName) {
   return row?.[camelName] ?? row?.[snakeName] ?? null;
@@ -190,19 +190,21 @@ export function mapMaintenancePlan(row) {
   if (!row) return null;
 
   const planKey = value(row, 'planKey', 'plan_key');
-  const priceLabel = value(row, 'priceLabel', 'price_label')
-    || (Number.isInteger(value(row, 'priceFromCents', 'price_from_cents'))
-      ? `ab ${formatCurrencyCents(value(row, 'priceFromCents', 'price_from_cents'), 'EUR')}/Monat`
-      : 'nach Angebot');
+  const billingCycle = value(row, 'billingCycle', 'billing_cycle');
+  const priceFromCents = value(row, 'priceFromCents', 'price_from_cents');
+  const customLabel = value(row, 'priceLabel', 'price_label');
+  // Standard labels may predate a change to the amount or billing cycle in the CMS.
+  const isStandardLabel = /^ab\s+[\d.,]+\s*€(?:\s*\/\s*(?:Monat|Jahr)|\s+einmalig)$/i.test(customLabel || '');
+  const priceLabel = customLabel && !isStandardLabel ? customLabel : maintenancePriceLabel(priceFromCents, billingCycle);
 
   return {
     id: planKey,
     dbId: value(row, 'id', 'id'),
     planKey,
     name: value(row, 'name', 'name'),
-    priceFromCents: value(row, 'priceFromCents', 'price_from_cents'),
+    priceFromCents,
     priceLabel,
-    billingCycle: value(row, 'billingCycle', 'billing_cycle'),
+    billingCycle,
     shortDescription: value(row, 'shortDescription', 'short_description'),
     included: value(row, 'included', 'included') || [],
     notIncluded: value(row, 'notIncluded', 'not_included') || [],

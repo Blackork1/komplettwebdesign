@@ -22,7 +22,7 @@ export function buildPackageOffer({ pack, url, baseUrl, lng = "de" }) {
       priceCurrency: currency,
       minPrice: cents / 100
     },
-    ...(lng !== "en" && pack?.priceLabel ? { description: `Einmaliger Projektpreis ${pack.priceLabel}.` } : {}),
+    ...(pack?.priceLabel ? { description: `${lng === "en" ? "Project price" : "Projektpreis"} ${pack.priceLabel}.` } : {}),
     seller: { "@id": `${baseUrl}/#organization` }
   };
 }

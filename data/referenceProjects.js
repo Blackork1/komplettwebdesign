@@ -60,7 +60,8 @@ export const referenceProjects = [
     quoteAuthor: 'TM Sauber & Mehr',
     image: 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1778179218/admin_gallery/lfhdeq3nkirr9wijelqb.webp',
     imageAlt: 'Neu gestaltete Website von TM Sauber und Mehr mit klarer Leistungsübersicht',
-    liveUrl: '',
+    liveUrl: 'https://www.sauber-mehr.de/',
+    liveInquiryUrl: 'https://www.sauber-mehr.de/kontakt',
     relaunchUrl: '/leistungen/website-relaunch',
     services: [
       'Relaunch von Startseite und Leistungsdarstellung',
