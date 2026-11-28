@@ -8,7 +8,7 @@ import { MARKETING_IMAGES } from './marketingImages.js';
 
 const HERO_IMAGE = MARKETING_IMAGES.industryFloristHero;
 
-export const BLUMENLADEN_CONTENT_UPDATED_ISO = '2026-11-11';
+export const BLUMENLADEN_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const DPA_SOURCE = 'Fachverband Deutscher Floristen, 2026';
 
@@ -96,7 +96,8 @@ export const BLUMENLADEN_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Floristik',
     h1: 'Blumenladen-Website erstellen lassen: für Floristen in Berlin',
-    lead: 'Deine Website zeigt Sträuße, Anlässe und Öffnungszeiten so, dass Kunden Lust auf einen Besuch oder eine Bestellung bekommen. Ich plane und baue sie persönlich: mit Bildern aus deinem Laden, einem Bestellweg, der zu deinem Alltag passt, und den Angaben, die Google für die lokale Suche braucht.',
+    lead: 'Können deine Kunden auf dem Handy einen Strauß zur Abholung bestellen? Im kostenlosen Erstgespräch schauen wir uns deinen Bestellweg an und klären, ob für deinen Laden eine Vorbestellung, ein Formular oder ein Shop passt.',
+    example: { href: '#onlineshop', label: 'Drei Bestellwege für Blumenläden vergleichen' },
     highlights: [
       'Sträuße und Anlässe mit echten Fotos',
       'Bestellanfrage, Vorbestellung oder Onlineshop',

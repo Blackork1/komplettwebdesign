@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Praxen und Patienten, Konkurrenzseiten, IFK zur Fachkräfteengpassanalyse
 // der Bundesagentur für Arbeit und das BVerwG-Urteil zur sektoralen Heilpraktikererlaubnis.
 
-export const PHYSIOTHERAPIE_CONTENT_UPDATED_ISO = '2026-11-11';
+export const PHYSIOTHERAPIE_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const IFK_SOURCE = 'IFK zur BA-Engpassanalyse, August 2025';
 
@@ -91,7 +91,8 @@ export const PHYSIOTHERAPIE_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Physiotherapie',
     h1: 'Website für Physiotherapie-Praxen in Berlin erstellen lassen',
-    lead: 'Wer eine Verordnung in der Hand hat, sucht eine Praxis in der Nähe mit freien Terminen, oft mit Hausbesuch oder Kassenzulassung. Wer Physiotherapeutin oder Physiotherapeut ist, sucht einen guten Arbeitsplatz. Deine Website muss beide überzeugen. Ich plane und baue sie persönlich, mit klarer Terminanfrage und einer Karriereseite, die Bewerbungen bringt.',
+    lead: 'Wer eine Verordnung hat, sucht eine passende Behandlung und einen freien Termin. Im kostenlosen Erstgespräch schauen wir auf deiner Praxis-Website, wie Patienten Leistungen, Hausbesuche und die Terminanfrage finden.',
+    example: { href: '#termin', label: 'Beispiel für die Terminanfrage einer Physiotherapiepraxis ansehen' },
     highlights: [
       'Kasse, Privat und Selbstzahler sauber getrennt',
       'Terminanfrage mit Verordnung in einer Minute',

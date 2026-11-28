@@ -3,7 +3,7 @@
 // vom 24.10.2026, siehe komplettwebdesign.de-audit/handwerker-content-brief.md.
 // Preise kommen als Platzhalter ({{price.start}} usw.) und werden beim Rendern ersetzt.
 
-export const HANDWERKER_CONTENT_UPDATED_ISO = '2026-11-11';
+export const HANDWERKER_CONTENT_UPDATED_ISO = '2026-11-28';
 
 export const HANDWERKER_FAQ = Object.freeze([
   {
@@ -82,7 +82,8 @@ export const HANDWERKER_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Handwerker und Baufirmen',
     h1: 'Website für Handwerker in Berlin erstellen lassen',
-    lead: 'Deine Website für den Handwerksbetrieb zeigt in wenigen Sekunden, welche Arbeiten du übernimmst, in welchen Berliner Bezirken du unterwegs bist und wie Kunden dich erreichen. Ich plane und baue sie persönlich: mit Leistungsseiten, echten Projektbildern und einem Anfrageweg, der brauchbare Anfragen statt Rückfragen bringt.',
+    lead: 'Erkennen Auftraggeber auf deiner Website, welche Arbeiten dein Handwerksbetrieb übernimmt und in welchen Bezirken du unterwegs bist? Im kostenlosen Erstgespräch schauen wir, wie sie dir eine Anfrage mit Ort, Aufgabe und gewünschtem Zeitraum schicken können.',
+    example: { href: '#beispielaufbau', label: 'Beispielaufbau einer Handwerker-Website ansehen' },
     highlights: [
       'Leistungen und Einsatzgebiet auf einen Blick',
       'Anruf, WhatsApp oder Anfrage mit einem Tipp',

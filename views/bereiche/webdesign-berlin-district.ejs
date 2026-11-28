@@ -56,6 +56,15 @@ const structuredDataBlocks = [
       <span class="wd-chip"><%= districtPage.label %></span>
       <h1 id="district-hero-title"><%= districtPage.h1 %></h1>
       <p class="wd-lead"><%= districtPage.lead %></p>
+      <% if (districtPage.projectInquiry) { %>
+      <div class="wd-actions">
+        <%- include('../partials/website-projektwahl', { trackingPrefix: 'district_hero' }) %>
+      </div>
+      <p class="wd-link-row">
+        <a href="<%= districtPage.projectInquiry.exampleHref %>" data-track="district_hero_example"><%= districtPage.projectInquiry.exampleLabel %></a>
+        <a href="/pakete" data-track="district_hero_packages">Pakete ansehen</a>
+      </p>
+      <% } %>
       <% if (Array.isArray(districtPage.heroHighlights) && districtPage.heroHighlights.length) { %>
       <ul class="wd-hero-bullets" aria-label="Schwerpunkte für <%= district.name %>">
         <% districtPage.heroHighlights.forEach((item) => { %>
@@ -66,10 +75,12 @@ const structuredDataBlocks = [
         <% }) %>
       </ul>
       <% } %>
+      <% if (!districtPage.projectInquiry) { %>
       <div class="wd-actions">
         <a class="btn btn-primary" href="<%= contactPath %>" data-track="district_hero_contact">Kostenloses Erstgespräch</a>
         <a class="btn btn-secondary" href="/pakete" data-track="district_hero_packages">Pakete ansehen</a>
       </div>
+      <% } %>
     </div>
     <figure class="wd-hero__media">
       <img src="<%= districtPage.heroImage %>" alt="<%= districtPage.imageAlt %>" width="<%= heroSize[0] %>" height="<%= heroSize[1] %>" loading="eager" fetchpriority="high" decoding="async">
@@ -236,10 +247,17 @@ const structuredDataBlocks = [
       <div class="wd-cta">
         <h2 id="district-cta-title"><%= districtPage.cta ? districtPage.cta.title : `Website erstellen lassen in ${district.name}` %></h2>
         <% if (districtPage.cta && districtPage.cta.text) { %><p class="wd-lead"><%= districtPage.cta.text %></p><% } %>
+        <% if (districtPage.projectInquiry) { %>
+        <div class="wd-actions">
+          <%- include('../partials/website-projektwahl', { trackingPrefix: 'district_final' }) %>
+        </div>
+        <p><a href="tel:<%= phone %>" data-track="district_final_phone"><%= phoneDisplay %></a></p>
+        <% } else { %>
         <div class="wd-actions">
           <a class="btn btn-primary" href="<%= contactPath %>" data-track="district_final_contact">Kostenloses Erstgespräch</a>
           <a class="btn btn-secondary" href="tel:<%= phone %>" data-track="district_final_phone"><%= phoneDisplay %></a>
         </div>
+        <% } %>
       </div>
       <% if (Array.isArray(otherDistricts) && otherDistricts.length) { %>
       <nav class="district-bezirk__others" aria-label="Weitere Bezirksseiten">

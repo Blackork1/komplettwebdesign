@@ -7,7 +7,7 @@ import { MARKETING_IMAGES } from './marketingImages.js';
 
 const HERO_IMAGE = MARKETING_IMAGES.industryRealEstateHero;
 
-export const IMMOBILIENMAKLER_CONTENT_UPDATED_ISO = '2026-11-11';
+export const IMMOBILIENMAKLER_CONTENT_UPDATED_ISO = '2026-11-28';
 
 export const IMMOBILIENMAKLER_FAQ = Object.freeze([
   {
@@ -93,7 +93,8 @@ export const IMMOBILIENMAKLER_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Makler',
     h1: 'Website für Immobilienmakler in Berlin erstellen lassen',
-    lead: 'Deine Website überzeugt Eigentümer, bevor sie dich anrufen: mit deiner Erfahrung in der Region, einem klaren Vorgehen und echten Referenzen. Ich plane und baue sie persönlich, mit Objektseiten, einer einfachen Anfrage zur Immobilienbewertung und den Angaben, die Google für die lokale Suche braucht.',
+    lead: 'Du möchtest von Eigentümern gefunden werden, die einen Verkauf planen? Im kostenlosen Erstgespräch schauen wir, wie deine Website von der ersten Frage zur Bewertungsanfrage führt und welche Angaben du für den Rückruf brauchst.',
+    example: { href: '#bewertung', label: 'Beispiel für eine Bewertungsanfrage ansehen' },
     highlights: [
       'Eigentümer gewinnen statt nur Objekte zeigen',
       'Anfrage zur Immobilienbewertung mit wenigen Angaben',

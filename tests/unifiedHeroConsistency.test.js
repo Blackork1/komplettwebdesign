@@ -85,8 +85,8 @@ test('shared unified heroes can use the homepage reveal sequence', () => {
 
   assert.match(files.industriesIndex, /id="industries-hero-title" class="display-5 fw-bold mb-3 home-hero-reveal home-hero-reveal--h1 animate-on-scroll"/);
   assert.match(files.industriesIndex, /class="industries-hero__actions unified-hero__actions home-hero-reveal home-hero-reveal--actions animate-on-scroll"/);
-  assert.match(files.industriesIndex, /class="btn btn-primary" href="\/kontakt">Projekt anfragen<\/a>/);
-  assert.match(files.industriesIndex, /class="btn btn-secondary" href="\/pakete">Pakete ansehen<\/a>/);
+  assert.ok(files.industriesIndex.includes("include('../partials/website-projektwahl', { trackingPrefix: 'branchen_hero' })"));
+  assert.match(files.industriesIndex, /href="\/pakete" data-track="branchen_hero_prices">Pakete ansehen<\/a>/);
   assert.match(files.industriesIndex, /class="industries-hero__panel unified-hero__panel home-hero-reveal home-hero-reveal--visual animate-on-scroll"/);
 
   assert.match(files.seoLanding, /class="[^"]*seo-landing__hero-kicker[^"]*home-hero-reveal home-hero-reveal--support animate-on-scroll[^"]*"/);

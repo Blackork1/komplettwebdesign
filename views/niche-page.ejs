@@ -2,7 +2,6 @@
   // Branchenseiten mit eigenem Inhalt (z. B. Reinigung, Blumenladen). Inhalte aus data/*Page.js,
   // Abschnitte in der Reihenfolge von page.sections. Optik wie /handwerker.
   const pg = nichePage;
-  const contact = pg.cta.contact || { href: '/kontakt', label: 'Kostenloses Erstgespräch' };
   const faqList = Array.isArray(nicheFaq) ? nicheFaq : [];
   const related = Array.isArray(typeof relatedIndustries !== 'undefined' ? relatedIndustries : null) ? relatedIndustries : [];
   const cards = Array.isArray(typeof packageCards !== 'undefined' ? packageCards : null) ? packageCards : [];
@@ -42,6 +41,13 @@
         <span class="wd-chip"><%= pg.hero.chip %></span>
         <h1 id="niche-hero-title"><%= pg.hero.h1 %></h1>
         <p class="wd-lead"><%= pg.hero.lead %></p>
+        <div class="wd-actions">
+          <%- include('partials/website-projektwahl', { trackingPrefix: track + '_hero' }) %>
+        </div>
+        <p class="wd-link-row">
+          <a href="<%= pg.hero.example.href %>" data-track="<%= track %>_hero_example"><%= pg.hero.example.label %></a>
+          <a href="#preise" data-track="<%= track %>_hero_prices">Preise ansehen</a>
+        </p>
         <ul class="wd-hero-bullets" aria-label="Schwerpunkte">
           <% pg.hero.highlights.forEach((item) => { %>
           <li>
@@ -50,12 +56,6 @@
           </li>
           <% }) %>
         </ul>
-        <div class="wd-actions">
-          <a class="btn btn-primary" href="<%= contact.href %>" data-track="<%= track %>_hero_contact"><%= contact.label %></a>
-          <a class="btn btn-secondary" href="#preise" data-track="<%= track %>_hero_prices">Preise ansehen</a>
-        </div>
-        <% if (pg.hero.example) { %><p><a href="<%= pg.hero.example.href %>"><%= pg.hero.example.label %></a></p><% } %>
-        <% if (pg.cta.newWebsite) { %><p><a href="<%= pg.cta.newWebsite.href %>"><%= pg.cta.newWebsite.label %></a></p><% } %>
       </div>
       <figure class="wd-hero__media">
         <%# Seitenverhältnis reservieren: Die Regel „aspect-ratio: auto“ im CSS hebt sonst die Angabe aus width/height auf, und der Hero wächst erst beim Laden des Bildes. %>
@@ -427,9 +427,9 @@
           <h2 id="niche-cta-title"><%= pg.cta.title %></h2>
           <p class="wd-lead"><%= pg.cta.text %></p>
           <div class="wd-actions">
-            <a class="btn btn-primary" href="<%= contact.href %>" data-track="<%= track %>_final_contact"><%= contact.label %></a>
-            <% if (phoneHref) { %><a class="btn btn-secondary" href="tel:<%= phoneHref %>" data-track="<%= track %>_final_phone"><%= phoneText %></a><% } %>
+            <%- include('partials/website-projektwahl', { trackingPrefix: track + '_final' }) %>
           </div>
+          <% if (phoneHref) { %><p><a href="tel:<%= phoneHref %>" data-track="<%= track %>_final_phone"><%= phoneText %></a></p><% } %>
         </div>
         <aside class="handwerk-page__meta" aria-label="Autor und Quellen">
           <p>Von <a href="/about">Sören Blocksdorf</a>, Webdesigner in Berlin<% if (updatedLabel) { %> · Stand: <time datetime="<%= updatedIso %>"><%= updatedLabel %></time><% } %></p>

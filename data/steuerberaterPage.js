@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Kanzleien und Mandanten, Konkurrenzseiten und die Berufsstatistik 2025
 // der Bundessteuerberaterkammer.
 
-export const STEUERBERATER_CONTENT_UPDATED_ISO = '2026-11-11';
+export const STEUERBERATER_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const BSTBK_SOURCE = 'BStBK-Berufsstatistik 2025';
 
@@ -91,7 +91,8 @@ export const STEUERBERATER_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Steuerberater',
     h1: 'Website für Steuerberater und Kanzleien in Berlin',
-    lead: 'Mandanten suchen eine Kanzlei, die zu ihnen passt und überhaupt noch Kapazität hat. Steuerfachangestellte suchen einen Arbeitgeber, bei dem digital gearbeitet wird. Deine Website zeigt beides, sachlich, wie es das Berufsrecht verlangt. Ich plane und baue sie persönlich, mit klaren Mandantengruppen, einer Anfrage, die vorsortiert, und einer Karriereseite.',
+    lead: 'Du möchtest vor einem Erstgespräch wissen, ob ein neues Mandat zu deiner Kanzlei passt? Wir schauen uns im kostenlosen Gespräch an, wie deine Website Leistungen, freie Kapazitäten und den Weg zur Mandatsanfrage erklärt.',
+    example: { href: '#mandatsanfrage', label: 'Beispiel für eine Mandatsanfrage ansehen' },
     highlights: [
       'Mandantengruppen und freie Kapazitäten klar benannt',
       'Belegaustausch und DATEV-Zugänge an einer Stelle',

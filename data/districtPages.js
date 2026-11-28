@@ -336,15 +336,17 @@ export const DISTRICT_PAGES = Object.freeze({
   },
 
   mitte: {
-    label: 'Zentrum mit Konkurrenz',
+    updatedIso: '2026-11-28',
+    label: 'Webdesign für Berlin-Mitte',
     h1: 'Webdesign in Berlin-Mitte: klare Websites für Dienstleister',
     metaTitle: 'Webdesign Berlin-Mitte | Websites für Dienstleister',
-    metaDescription: 'Website für Beratung, Kanzlei, Agentur oder Gastronomie in Berlin-Mitte: klare Positionierung, schnelle Technik und Englisch für internationale Kunden.',
-    lead: 'In Mitte arbeiten Beratungen, Kanzleien, Agenturen und Start-ups dicht an dicht – vom Hackeschen Markt über die Friedrichstraße bis nach Moabit und Wedding, die ebenfalls zum Bezirk gehören. Wer hier Kundschaft gewinnen will, muss sich klar abgrenzen. Ich baue Websites, die in Sekunden zeigen, wofür du stehst, und internationalen Kunden den Weg zur Anfrage leicht machen.',
+    metaDescription: 'Webdesign für Unternehmen in Berlin-Mitte. Neue Website oder Relaunch? Sieh dir eine Berliner Arbeitsprobe an und besprich dein Vorhaben kostenlos mit Sören.',
+    lead: 'Du berätst Unternehmen in Moabit, führst eine Kanzlei an der Friedrichstraße oder ein Studio in Wedding? Ich bin Sören und gestalte Websites in Berlin. Im kostenlosen Erstgespräch per Telefon oder Video besprechen wir, wen du erreichen möchtest und wie diese Menschen bei dir anfragen können.',
+    projectInquiry: { exampleHref: '/referenzen/kurdisches-filmfestival', exampleLabel: 'Programm und Ticketwege am Beispiel des Kurdischen Filmfestivals Berlin ansehen' },
     heroHighlights: [
-      'Klare Positionierung statt austauschbarer Werbesprache',
-      'Deutsch und Englisch für internationale Kundschaft',
-      'Schnelle, schlanke Technik ohne Baukasten'
+      'Bei einer bestehenden Website schauen wir gemeinsam auf deinen aktuellen Anfrageweg.',
+      'Bei einer neuen Website klären wir, welche Leistungen, Beispiele und Kontaktmöglichkeiten du brauchst.',
+      'Für die Umsetzung bekommst du ein separates Angebot. Eine englische Fassung ist auf Wunsch möglich.'
     ],
     heroImage: 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1755194773/admin_gallery/s4bjmdaw4yrjdf8hs7o0.webp',
     imageAlt: 'Bundeskanzleramt im Regierungsviertel von Berlin-Mitte in der Abenddämmerung',
@@ -389,14 +391,15 @@ export const DISTRICT_PAGES = Object.freeze({
     },
     packageLead: 'Für Beratungen und Kanzleien mit mehreren Leistungen passt meist das Business-Paket, mit englischer Fassung und Fallbeispielen oft das Wachstum-Paket.',
     faq: [
+      { q: 'Wie läuft das kostenlose Erstgespräch für mein Projekt in Berlin-Mitte ab?', a: 'Schick mir deine Webadresse oder beschreibe kurz dein neues Vorhaben. Per Telefon oder Video besprechen wir dein Angebot, deine Kundschaft und den ersten sinnvollen Schritt. Ich arbeite in Berlin-Lichtenberg. Wenn du ein Treffen in Mitte wünschst, klären wir Ort und Termin vorab.' },
       { q: 'Wie hebe ich mich in Mitte von großen Agentur-Websites ab?', a: 'Nicht mit mehr Effekten, sondern mit Klarheit: eine Kernbotschaft, konkrete Leistungen und echte Beispiele. Eine schnelle, aufgeräumte Website wirkt oft professioneller als eine überladene.' },
       { q: 'Brauche ich eine englische Website?', a: 'Wenn du internationale Kundschaft hast oder gewinnen willst, ja – zumindest für Start, Leistungen und Kontakt. Ich plane Mehrsprachigkeit als Zusatzleistung und achte auf saubere Sprachversionen für Google.' },
       { q: 'Gehören Moabit und Wedding auch zu Mitte?', a: 'Ja. Seit der Bezirksreform 2001 gehören Moabit, Wedding, Gesundbrunnen, Tiergarten und das Hansaviertel zum Bezirk Mitte. Für deine Website zählt aber vor allem, wo deine Kundschaft wohnt und sucht.' },
       { q: 'Kann das Kontaktformular Anfragen vorsortieren?', a: 'Ja. Mit wenigen gezielten Fragen, etwa zu Anliegen, Zeitrahmen oder Budget, bekommst du Anfragen, die besser zu dir passen. Das Formular bleibt trotzdem kurz.' }
     ],
     cta: {
-      title: 'Eine klare Website für dein Angebot im Zentrum Berlins',
-      text: 'Beschreib kurz dein Angebot und deine Wunschkundschaft. Ich sage dir, wie sich deine Website in Mitte klar abheben kann.'
+      title: 'Welches Vorhaben möchtest du besprechen?',
+      text: 'Schick mir deine Webadresse oder einen Satz zu deiner neuen Geschäftsidee. Wir besprechen kostenlos, wie deine Kunden vom ersten Besuch zur passenden Anfrage kommen.'
     },
     hubTeaser: 'Für Beratung, Kanzleien, Agenturen und Gastro im Zentrum: klare Positionierung, schnell und auf Wunsch zweisprachig.'
   }
@@ -404,4 +407,8 @@ export const DISTRICT_PAGES = Object.freeze({
 
 export function getDistrictPageContent(slug) {
   return DISTRICT_PAGES[slug] || null;
+}
+
+export function getDistrictUpdatedIso(slug) {
+  return getDistrictPageContent(slug)?.updatedIso || DISTRICT_CONTENT_UPDATED_ISO;
 }

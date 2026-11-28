@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Praxen und Kundschaft, Suchergebnisse, Masseur- und Physiotherapeutengesetz,
 // Heilmittelwerbegesetz und die Verjährungsregeln für Gutscheine.
 
-export const WELLNESS_CONTENT_UPDATED_ISO = '2026-11-11';
+export const WELLNESS_CONTENT_UPDATED_ISO = '2026-11-28';
 
 export const WELLNESS_FAQ = Object.freeze([
   {
@@ -89,7 +89,8 @@ export const WELLNESS_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Massage und Wellness',
     h1: 'Website für Massagepraxen, Wellness-Studios und Day Spas in Berlin',
-    lead: 'Wer eine Massage sucht, will wissen: Welche Massage passt zu mir, was kostet sie und wann ist ein Termin frei? Und wer ein Geschenk sucht, will einen Gutschein, am besten sofort. Deine Website erledigt beides, ruhig im Auftritt und schnell auf dem Handy. Ich plane und baue sie persönlich, passend zur Atmosphäre deiner Räume.',
+    lead: 'Ein Gast möchte eine Massage buchen, ein anderer einen Gutschein verschenken. Im kostenlosen Erstgespräch schauen wir, wie beide auf deiner Website die passende Behandlung, ihren Preis und den nächsten Schritt finden.',
+    example: { href: '#gutscheinseite', label: 'Beispiel für eine Gutscheinseite ansehen' },
     highlights: [
       'Massagen mit Dauer und Preis',
       'Online-Buchung und Gutscheine',

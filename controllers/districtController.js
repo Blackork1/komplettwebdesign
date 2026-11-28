@@ -6,7 +6,7 @@ import { SEO_RECOVERY_REDIRECTS } from "../data/seoIntentRegistry.js";
 import { webdesignBerlinPage } from "../data/webdesignBerlinPage.js";
 import { SITE_FACTS, formatGoogleRating } from "../helpers/siteFacts.js";
 import { interpolatePricingTokens } from "../util/pricingViewModel.js";
-import { DISTRICT_PAGES, DISTRICT_CONTENT_UPDATED_ISO } from "../data/districtPages.js";
+import { DISTRICT_PAGES, getDistrictUpdatedIso } from "../data/districtPages.js";
 
 export async function renderDistrictPage(req, res, next) {
   try {
@@ -158,7 +158,7 @@ export async function renderDistrictPage(req, res, next) {
       otherDistricts: DISTRICTS
         .filter((item) => item.slug !== slug)
         .map((item) => ({ name: item.name, href: `/webdesign-berlin/${item.slug}` })),
-      districtLastUpdatedIso: DISTRICT_CONTENT_UPDATED_ISO,
+      districtLastUpdatedIso: getDistrictUpdatedIso(slug),
       seoGuides: interpolatePricingTokens(SEO_GUIDE_CLUSTER.filter((guide) => !SEO_RECOVERY_REDIRECTS[`/ratgeber/${guide.slug}`]), pricing, { lng }).slice(0, 6).map((guide) => ({
         title: guide.title,
         excerpt: guide.excerpt,

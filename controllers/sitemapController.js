@@ -2,7 +2,7 @@ import { shouldNoindexPublicPath, canonicalPublicPath } from '../middleware/publ
 // controllers/sitemapController.js
 import pool from "../util/db.js";
 import { DISTRICTS } from "../models/districtModel.js";
-import { DISTRICT_CONTENT_UPDATED_ISO } from "../data/districtPages.js";
+import { getDistrictUpdatedIso } from "../data/districtPages.js";
 import { createModifiedDateResolver } from "../helpers/contentDates.js";
 import { SEO_GUIDE_CLUSTER } from "../data/seoGuideCluster.js";
 import { SEO_RECOVERY_REDIRECTS } from "../data/seoIntentRegistry.js";
@@ -140,7 +140,7 @@ export async function sitemapXml(req, res, next) {
     // Bezirke
     const districtRoutesDe = DISTRICTS.filter((d) => shouldIncludeDistrictInSitemap(d.slug)).map(d => ({
       loc: `${base}/webdesign-berlin/${d.slug}`,
-      lastmod: DISTRICT_CONTENT_UPDATED_ISO,
+      lastmod: getDistrictUpdatedIso(d.slug),
       changefreq: "monthly",
       priority: 0.8
     }));

@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Studios und Kundschaft, Suchergebnisse und das Heilmittelwerbegesetz.
 // Gesucht wird vor allem „Kosmetikstudio“, deshalb steht der Begriff vor „Beautysalon“.
 
-export const BEAUTYSALON_CONTENT_UPDATED_ISO = '2026-11-11';
+export const BEAUTYSALON_CONTENT_UPDATED_ISO = '2026-11-28';
 
 export const BEAUTYSALON_FAQ = Object.freeze([
   {
@@ -89,7 +89,8 @@ export const BEAUTYSALON_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Beauty',
     h1: 'Website für Kosmetikstudios, Nagelstudios und Beautysalons in Berlin',
-    lead: 'Bevor jemand eine Behandlung bucht, will sie wissen: Was genau passiert, wie lange dauert es, was kostet es und wie sieht das Ergebnis aus? Deine Website beantwortet das mit klaren Behandlungsseiten, echten Fotos und einem Termin-Button, der auf dem Handy immer erreichbar ist. Ich plane und baue sie persönlich, passend zum Stil deines Studios.',
+    lead: 'Sind Dauer, Preis und Ablauf einer Behandlung klar, bevor jemand bei dir bucht? Im kostenlosen Erstgespräch schauen wir anhand einer Behandlung, was Interessierte auf deiner Studio-Website auf dem Weg zum Termin brauchen.',
+    example: { href: '#behandlungs-steckbrief', label: 'Beispiel für eine Behandlungsseite ansehen' },
     highlights: [
       'Behandlungen mit Dauer und Preis',
       'Online-Termin und Gutscheine',

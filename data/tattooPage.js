@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Studios und Kundschaft, Suchergebnisse und die Bundestagsdrucksache 20/841,
 // die eine YouGov-Umfrage von 2021 zitiert.
 
-export const TATTOO_CONTENT_UPDATED_ISO = '2026-11-11';
+export const TATTOO_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const YOUGOV_SOURCE = 'YouGov 2021, zitiert in BT-Drucksache 20/841';
 
@@ -91,7 +91,8 @@ export const TATTOO_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Tattoo-Studios',
     h1: 'Website für Tattoo-Studios und Tätowierer in Berlin',
-    lead: 'Instagram zeigt deine Arbeiten. Aber wer ein Tattoo plant, hat Fragen, die ein Feed nicht beantwortet: Welcher Artist passt zu meinem Stil, was kostet es ungefähr, wie läuft die Anzahlung und gibt es Walk-in-Tage? Deine Website beantwortet das und sammelt Anfragen mit Motiv, Größe und Körperstelle. Ich plane und baue sie persönlich, im Stil deines Studios.',
+    lead: 'Wie finden Interessierte den passenden Artist für ihren Stil und welche Angaben brauchst du zum Motiv? Im kostenlosen Erstgespräch schauen wir, wie deine Studio-Website vom Portfolio zur konkreten Tattoo-Anfrage führt.',
+    example: { href: '#anfrage', label: 'Beispiel für eine Tattoo-Anfrage ansehen' },
     highlights: [
       'Artists mit Stil und Portfolio',
       'Anfrage mit Motiv, Größe und Referenzbildern',

@@ -3,7 +3,7 @@
 // „restaurant homepage erstellen“, „gastronomie website erstellen lassen“), der DEHOGA-Zahlenspiegel I/2026
 // und das Referenzprojekt Zur alten Backstube.
 
-export const RESTAURANT_CONTENT_UPDATED_ISO = '2026-11-11';
+export const RESTAURANT_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const DEHOGA_SOURCE = 'DEHOGA-Zahlenspiegel I/2026';
 
@@ -91,7 +91,8 @@ export const RESTAURANT_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Gastronomie',
     h1: 'Restaurant-Website erstellen lassen: für Gastronomie in Berlin',
-    lead: 'Deine Website macht Appetit, bevor jemand einen Tisch reserviert: mit Bildern deiner Gerichte, einer Speisekarte, die auf dem Handy lesbar ist, und einem einfachen Weg zur Reservierung. Ich plane und baue sie persönlich, passend zu deiner Küche und deinem Alltag.',
+    lead: 'Finden Gäste auf dem Handy die aktuelle Speisekarte und einen freien Tisch? Im kostenlosen Erstgespräch gehen wir den Weg zur Reservierung durch und klären, wie deine Website mit dem Ablauf im Restaurant zusammenpasst.',
+    example: { href: '/referenzen/zur-alten-backstube', label: 'Am Café Zur alten Backstube ein Beispiel aus der Gastronomie ansehen' },
     highlights: [
       'Speisekarte als Text statt PDF',
       'Reservierung mit einem Tipp',

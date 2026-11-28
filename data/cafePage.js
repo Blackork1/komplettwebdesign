@@ -3,7 +3,7 @@
 // „seo cafes“), das Referenzprojekt Zur alten Backstube und die frühere Seite /webdesign-cafe/kosten
 // (4-Wochen-Ablauf), die seit 26.10.2026 hierher weiterleitet.
 
-export const CAFE_CONTENT_UPDATED_ISO = '2026-11-11';
+export const CAFE_CONTENT_UPDATED_ISO = '2026-11-28';
 
 export const CAFE_FAQ = Object.freeze([
   {
@@ -85,7 +85,8 @@ export const CAFE_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Cafés',
     h1: 'Café-Website erstellen lassen: Webdesign für Cafés in Berlin',
-    lead: 'Deine Website zeigt, wie es sich bei dir anfühlt, bevor jemand die Tür öffnet: mit Bildern aus deinem Café, einer Karte, die auf dem Handy lesbar ist, und aktuellen Öffnungszeiten. Ich plane und baue sie persönlich, mit einem einfachen Weg zur Reservierung oder Tortenbestellung.',
+    lead: 'Wer dein Café entdeckt, möchte wissen, wann geöffnet ist, was es gibt und ob sich ein Tisch reservieren lässt. Im kostenlosen Erstgespräch besprechen wir, wie Gäste genau das auf deiner Website finden.',
+    example: { href: '/referenzen/zur-alten-backstube', label: 'Website des Cafés Zur alten Backstube ansehen' },
     highlights: [
       'Atmosphäre mit echten Bildern',
       'Karte und Öffnungszeiten immer aktuell',

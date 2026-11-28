@@ -16,7 +16,7 @@
 //   kita-hero-mobile.webp  720 × 480  Hero auf dem Handy (srcset über data/responsiveImages.js), bei neuem Hero neu erzeugen
 //   kita-hero-720.webp     720 × 540  Karte auf /branchen: 4:3-Ausschnitt des Hero-Bildes, bei neuem Hero neu erzeugen
 
-export const KITA_CONTENT_UPDATED_ISO = '2026-11-10';
+export const KITA_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const IMAGE_BASE = '/images/branchen/kita';
 const DESTATIS_SOURCE = 'Destatis, 2026';
@@ -113,7 +113,8 @@ export const KITA_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Kitas und Tagespflege',
     h1: 'Website für Kitas, Kinderläden und Tagesmütter in Berlin',
-    lead: 'Eltern vergleichen Kindertagesstätten und Kindertagespflege online, bevor sie anrufen. Eine gute Kita-Website beantwortet ihre ersten Fragen sofort: Konzept, Öffnungszeiten, freie Plätze. Ich plane und baue sie persönlich, für Kitas, Kindergärten, Elterninitiativen, Tagesmütter und Tagesväter. So kommen Platzanfragen sortiert bei dir an, und Erzieherinnen und Erzieher sehen, wie dein Team arbeitet.',
+    lead: 'Eltern möchten wissen, ob Öffnungszeiten, Betreuungskonzept und freie Plätze zu ihrer Familie passen. Im kostenlosen Erstgespräch klären wir, wie deine Kita-Website diese Fragen beantwortet und welche Angaben ihr für die erste Platzanfrage braucht.',
+    example: { href: '#platzanfrage', label: 'Beispiel für eine Platzanfrage ansehen' },
     highlights: [
       'Konzept, Tagesablauf und Eingewöhnung verständlich erklärt',
       'Platzanfrage mit allen Angaben statt Zettelwirtschaft',

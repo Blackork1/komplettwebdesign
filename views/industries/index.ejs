@@ -38,12 +38,12 @@ const renderedIndustryGroups = Array.isArray(
         </nav>
         <h1 id="industries-hero-title" class="display-5 fw-bold mb-3 home-hero-reveal home-hero-reveal--h1 animate-on-scroll">Webdesign für Berliner Branchen.</h1>
         <p class="lead mb-4 unified-hero__lead home-hero-reveal home-hero-reveal--support animate-on-scroll">
-          Finde deine Branche mit Beispielen, Funktionen, SEO-Tipps und passenden Paketempfehlungen.
+          Wähle deine Branche und sieh dir an, wie deine Kunden zum Termin, zur Bestellung oder zur Angebotsanfrage kommen. Im kostenlosen Erstgespräch besprechen wir den passenden Weg für deinen Betrieb.
         </p>
         <div class="industries-hero__actions unified-hero__actions home-hero-reveal home-hero-reveal--actions animate-on-scroll">
-          <a class="btn btn-primary" href="/kontakt">Projekt anfragen</a>
-          <a class="btn btn-secondary" href="/pakete">Pakete ansehen</a>
+          <%- include('../partials/website-projektwahl', { trackingPrefix: 'branchen_hero' }) %>
         </div>
+        <p><a href="#branchenliste">Direkt zu den Branchen</a> · <a href="/pakete" data-track="branchen_hero_prices">Pakete ansehen</a></p>
       </div>
 
       <aside class="industries-hero__panel unified-hero__panel home-hero-reveal home-hero-reveal--visual animate-on-scroll">
@@ -89,7 +89,7 @@ const renderedIndustryGroups = Array.isArray(
     </div>
   </section>
 
-  <div class="industry-groups" aria-label="Branchen nach Bedarf">
+  <div id="branchenliste" class="industry-groups" aria-label="Branchen nach Bedarf">
     <% renderedIndustryGroups.forEach(function(group){ %>
       <% if (group.items && group.items.length) { %>
       <section class="industry-group" aria-labelledby="industry-group-<%= group.key %>">

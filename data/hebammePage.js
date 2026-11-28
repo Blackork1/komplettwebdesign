@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Hebammen und Familien, Suchergebnisse, das bifg-Faktenblatt zu Hebammenkapazitäten
 // und § 24d SGB V.
 
-export const HEBAMME_CONTENT_UPDATED_ISO = '2026-11-11';
+export const HEBAMME_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const BIFG_SOURCE = 'bifg-Faktenblatt Hebammen, 2026';
 
@@ -91,7 +91,8 @@ export const HEBAMME_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Hebammen',
     h1: 'Website für Hebammen und Hebammenpraxen in Berlin',
-    lead: 'Schwangere müssen ihre Hebamme selbst finden, und in Berlin suchen viele lange. Deine Website beantwortet die Fragen, die dir sonst täglich per Telefon und Mail gestellt werden: Hast du für meinen Geburtstermin noch Platz, kommst du in meinen Bezirk und welche Kurse gibt es? Ich plane und baue sie persönlich, warm im Ton und so, dass Anfragen gleich alle wichtigen Angaben enthalten.',
+    lead: 'Passt der Geburtstermin zu deinen freien Kapazitäten und liegt die Familie in deinem Einzugsgebiet? Im kostenlosen Erstgespräch klären wir, wie deine Website beides vor einer Betreuungsanfrage verständlich macht.',
+    example: { href: '#anfrage', label: 'Beispiel für eine Betreuungsanfrage ansehen' },
     highlights: [
       'Freie Plätze nach Geburtstermin auf einen Blick',
       'Einzugsgebiet nach Bezirk oder Postleitzahl',

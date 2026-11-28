@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Praxen und Patienten, Konkurrenzseiten, Bitkom-Umfrage vom Dezember 2025
 // und das Merkblatt der Ärztekammer Berlin zu Ankündigungsmöglichkeiten einer Arztpraxis.
 
-export const ARZT_CONTENT_UPDATED_ISO = '2026-11-11';
+export const ARZT_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const BITKOM_SOURCE = 'Bitkom, Dezember 2025';
 
@@ -91,7 +91,8 @@ export const ARZT_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Arztpraxen',
     h1: 'Website für Arztpraxen: Praxis-Homepage erstellen lassen in Berlin',
-    lead: 'Patientinnen und Patienten wollen vor allem wissen: Nimmt die Praxis neue Patienten an, wann ist geöffnet und wie bekomme ich einen Termin, ohne in der Warteschleife zu hängen? Ich plane und baue deine Praxis-Website persönlich, sachlich im Ton, wie es die Berufsordnung verlangt, und so, dass dein Team weniger Anrufe beantworten muss.',
+    lead: 'Rufen viele Menschen wegen derselben Fragen zu Sprechzeiten, Aufnahme oder Terminen an? Im kostenlosen Erstgespräch schauen wir, wo deine Praxis-Website diese Fragen beantworten kann und wie Patienten zur richtigen Anlaufstelle gelangen.',
+    example: { href: '#praxisschild', label: 'Beispiel für die wichtigsten Praxisangaben ansehen' },
     highlights: [
       'Sprechzeiten und neue Patienten auf einen Blick',
       'Termin, Rezept und Überweisung ohne Telefonschleife',

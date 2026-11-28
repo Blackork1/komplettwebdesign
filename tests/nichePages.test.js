@@ -67,15 +67,19 @@ test('Title, Description und Überschrift treffen die gesuchten Begriffe', async
   }
 });
 
-test('Die Reinigungsseite führt bestehende Websites und Neuprojekte zur passenden Kurzanfrage', async () => {
-  const { main } = await render('reinigung');
-  for (const position of ['hero', 'final']) {
-    assert.ok(main.includes(`href="/kontakt?projektart=website-relaunch" data-track="reinigung_${position}_contact">Meine Website besprechen`));
+test('Alle Branchenseiten verbinden Beispiele und beide Projektarten mit dem Kontaktformular', async () => {
+  for (const slug of Object.keys(NICHE_PAGES)) {
+    const { model, main } = await render(slug);
+    const hero = main.slice(0, main.indexOf('</section>'));
+    const footer = main.slice(main.indexOf('id="kontakt"'));
+    for (const block of [hero, footer]) {
+      assert.ok(block.includes('href="/kontakt?projektart=website-relaunch"'), slug);
+      assert.ok(block.includes('href="/kontakt?projektart=webdesign"'), slug);
+    }
+    const { href } = model.nichePage.hero.example;
+    assert.ok(hero.includes(`href="${href}"`), slug);
+    if (href.startsWith('#')) assert.ok(main.includes(`id="${href.slice(1)}"`), slug);
   }
-  const hero = main.slice(0, main.indexOf('</section>'));
-  assert.ok(hero.includes('href="/referenzen/tm-sauber-mehr"'));
-  assert.ok(hero.includes('href="/kontakt?projektart=webdesign"'));
-  assert.ok((await render('blumenladen')).main.includes('href="/kontakt" data-track="blumenladen_hero_contact"'));
 });
 
 test('Seiten rendern ohne offene Platzhalter, mit Preisen und vollständigen strukturierten Daten', async () => {

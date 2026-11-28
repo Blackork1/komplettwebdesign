@@ -3,7 +3,7 @@
 // „fitnessstudio website agentur“, „webdesign fitnessstudio“, „webdesign für personal trainer“) und die
 // DSSV-Eckdaten der deutschen Fitnesswirtschaft 2026. Die Adresse bleibt aus der alten Branchenseite bestehen.
 
-export const FITNESS_CONTENT_UPDATED_ISO = '2026-11-11';
+export const FITNESS_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const DSSV_SOURCE = 'DSSV-Eckdaten 2026';
 
@@ -91,7 +91,8 @@ export const FITNESS_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Fitness',
     h1: 'Website für Fitnessstudios und Personal Trainer in Berlin',
-    lead: 'Deine Website zeigt in wenigen Sekunden, wie bei dir trainiert wird, was es kostet und wie man zum Probetraining kommt. Ich plane und baue sie persönlich: mit echten Bildern aus deinem Studio, klaren Tarifen und einem Weg zur Anfrage, der zu deiner Studio-Software passt.',
+    lead: 'Wie gelangen Interessierte vom Kursplan zum ersten Probetraining in deinem Studio? Im kostenlosen Erstgespräch finden wir heraus, wo ein Link zur vorhandenen Studio-Software genügt und wo auf der Website Angaben fehlen.',
+    example: { href: '#probetraining', label: 'Beispiel für die Anfrage zum Probetraining ansehen' },
     highlights: [
       'Kurse, Trainingsbereiche und Team auf einen Blick',
       'Probetraining mit einem Tipp anfragen',

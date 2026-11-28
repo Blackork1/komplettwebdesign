@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Werkstätten und Autofahrern, Suchergebnisse und der Fahrzeugbestand
 // am 1. Januar 2026 laut Kraftfahrt-Bundesamt.
 
-export const AUTOWERKSTATT_CONTENT_UPDATED_ISO = '2026-11-11';
+export const AUTOWERKSTATT_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const KBA_SOURCE = 'Kraftfahrt-Bundesamt, März 2026';
 
@@ -91,7 +91,8 @@ export const AUTOWERKSTATT_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Kfz-Werkstätten',
     h1: 'Website für Kfz-Werkstätten und Autowerkstätten in Berlin',
-    lead: 'Wer eine Werkstatt sucht, will schnell wissen: Macht ihr das an meinem Auto, was kostet es ungefähr und wann habt ihr einen Termin? Deine Website beantwortet das auf dem Handy in Sekunden, mit Leistungen, Richtpreisen und einer Terminanfrage, die gleich Fahrzeug und Kilometerstand abfragt. Ich plane und baue sie persönlich, passend zu deiner Werkstatt.',
+    lead: 'Finden Autofahrer auf deiner Website den passenden Service und können sie gleich ihr Fahrzeug nennen? Im kostenlosen Erstgespräch schauen wir, welche Angaben dein Team für einen Werkstatttermin wirklich braucht.',
+    example: { href: '#termin', label: 'Beispiel für die Werkstattanfrage ansehen' },
     highlights: [
       'Leistungen und Marken auf einen Blick',
       'Terminanfrage mit Fahrzeugdaten',

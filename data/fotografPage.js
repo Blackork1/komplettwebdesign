@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Fotografen und Kundschaft, Konkurrenzseiten, Kunsturhebergesetz,
 // Urheberrechtsgesetz und Preisangabenverordnung.
 
-export const FOTOGRAF_CONTENT_UPDATED_ISO = '2026-11-11';
+export const FOTOGRAF_CONTENT_UPDATED_ISO = '2026-11-28';
 
 export const FOTOGRAF_FAQ = Object.freeze([
   {
@@ -89,7 +89,8 @@ export const FOTOGRAF_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Fotografen',
     h1: 'Website für Fotografen: Portfolio-Website erstellen lassen in Berlin',
-    lead: 'Deine Bilder verkaufen, aber nur, wenn sie schnell laden und die richtigen Leute sie finden. Brautpaare suchen „Hochzeitsfotograf Berlin Preise“, Bewerberinnen „Bewerbungsfotos Berlin Mitte“, Firmen „Businessfotos Berlin“. Deine Website zeigt für jede dieser Anfragen das passende Portfolio, Pakete und einen einfachen Weg zum Termin. Ich plane und baue sie persönlich, mit Galerien, die auch auf dem Handy schnell sind.',
+    lead: 'Ein Paar plant eine Hochzeit, ein Unternehmen braucht Teamfotos. Finden beide das richtige Portfolio und den Weg zur Anfrage? Im kostenlosen Erstgespräch besprechen wir, wie deine Website gezielt zu den Shootings führt, die du anbieten möchtest.',
+    example: { href: '#anfrage', label: 'Beispiel für eine Shooting-Anfrage ansehen' },
     highlights: [
       'Portfolio nach Genre statt Bildersammlung',
       'Pakete und Preise, die Anfragen vorsortieren',

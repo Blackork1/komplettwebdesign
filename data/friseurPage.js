@@ -3,7 +3,7 @@
 // Google-Suchvorschläge von Salons und Kundschaft, Konkurrenzseiten und die Pressemitteilung
 // des Zentralverbands des Deutschen Friseurhandwerks vom 29.06.2026.
 
-export const FRISEUR_CONTENT_UPDATED_ISO = '2026-11-11';
+export const FRISEUR_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const ZV_SOURCE = 'Zentralverband Friseurhandwerk, Juni 2026';
 
@@ -91,7 +91,8 @@ export const FRISEUR_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Friseure',
     h1: 'Website für Friseure und Barbershops in Berlin erstellen lassen',
-    lead: 'Wer einen neuen Friseur sucht, entscheidet auf dem Handy: Was kostet ein Schnitt, ist heute noch etwas frei, und gefällt mir, was der Salon macht? Deine Website zeigt Preise, Arbeiten und Team und führt mit einem Tipp zur Terminbuchung. Ich plane und baue sie persönlich, passend zum Stil deines Salons.',
+    lead: 'Wie kommt jemand vom Foto eines Haarschnitts zum passenden Preis und zu einem freien Termin? Im kostenlosen Erstgespräch gehen wir diesen Weg auf deiner Salon-Website durch und schauen, wie dein Buchungssystem hineinpasst.',
+    example: { href: '#terminwege', label: 'Terminwege für einen Salon vergleichen' },
     highlights: [
       'Online-Termin oder Walk-in klar geregelt',
       'Preisliste, die auf dem Handy lesbar ist',

@@ -26,6 +26,13 @@
         <span class="wd-chip"><%= hw.hero.chip %></span>
         <h1 id="handwerk-hero-title"><%= hw.hero.h1 %></h1>
         <p class="wd-lead"><%= hw.hero.lead %></p>
+        <div class="wd-actions">
+          <%- include('partials/website-projektwahl', { trackingPrefix: 'handwerk_hero' }) %>
+        </div>
+        <p class="wd-link-row">
+          <a href="<%= hw.hero.example.href %>" data-track="handwerk_hero_example"><%= hw.hero.example.label %></a>
+          <a href="#preise" data-track="handwerk_hero_prices">Preise ansehen</a>
+        </p>
         <ul class="wd-hero-bullets" aria-label="Schwerpunkte der Handwerker-Website">
           <% hw.hero.highlights.forEach((item) => { %>
           <li>
@@ -34,10 +41,6 @@
           </li>
           <% }) %>
         </ul>
-        <div class="wd-actions">
-          <a class="btn btn-primary" href="/kontakt" data-track="handwerk_hero_contact">Kostenloses Erstgespräch</a>
-          <a class="btn btn-secondary" href="#preise" data-track="handwerk_hero_prices">Preise ansehen</a>
-        </div>
       </div>
       <figure class="wd-hero__media">
         <img src="<%= hw.hero.image %>" alt="<%= hw.hero.imageAlt %>" width="<%= heroSize[0] %>" height="<%= heroSize[1] %>" loading="eager" fetchpriority="high" decoding="async">
@@ -338,9 +341,9 @@
           <h2 id="handwerk-cta-title"><%= hw.cta.title %></h2>
           <p class="wd-lead"><%= hw.cta.text %></p>
           <div class="wd-actions">
-            <a class="btn btn-primary" href="/kontakt" data-track="handwerk_final_contact">Kostenloses Erstgespräch</a>
-            <% if (phoneHref) { %><a class="btn btn-secondary" href="tel:<%= phoneHref %>" data-track="handwerk_final_phone"><%= phoneText %></a><% } %>
+            <%- include('partials/website-projektwahl', { trackingPrefix: 'handwerk_final' }) %>
           </div>
+          <% if (phoneHref) { %><p><a href="tel:<%= phoneHref %>" data-track="handwerk_final_phone"><%= phoneText %></a></p><% } %>
         </div>
         <aside class="handwerk-page__meta" aria-label="Autor und Quellen">
           <p>Von <a href="/about">Sören Blocksdorf</a>, Webdesigner in Berlin<% if (updatedLabel) { %> · Stand: <time datetime="<%= updatedIso %>"><%= updatedLabel %></time><% } %></p>

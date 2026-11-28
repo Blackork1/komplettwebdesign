@@ -355,9 +355,7 @@ export const REINIGUNG_PAGE = Object.freeze({
   ],
   cta: {
     title: 'Was würdest du an deiner Website gern ändern?',
-    text: 'Nenn mir deine Webadresse und deinen wichtigsten Wunsch. Wir besprechen kostenlos, welcher erste Schritt sinnvoll ist. Wenn du eine ausführliche Prüfung oder die Umsetzung möchtest, bekommst du dafür ein separates Angebot.',
-    contact: { href: '/kontakt?projektart=website-relaunch', label: 'Meine Website besprechen' },
-    newWebsite: { href: '/kontakt?projektart=webdesign', label: 'Meine erste Website anfragen' }
+    text: 'Nenn mir deine Webadresse und deinen wichtigsten Wunsch. Wir besprechen kostenlos, welcher erste Schritt sinnvoll ist. Wenn du eine ausführliche Prüfung oder die Umsetzung möchtest, bekommst du dafür ein separates Angebot.'
   },
   serviceLinks: [
     { label: 'Pakete und Preise vergleichen', href: '/pakete' },
