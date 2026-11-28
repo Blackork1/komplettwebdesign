@@ -23,7 +23,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
     primaryKeyword: 'website relaunch berlin',
     parentBreadcrumb: { label: 'Leistungen', href: '/leistungen' },
     title: 'Website Relaunch Berlin | Website modernisieren',
-    description: 'Website-Relaunch in Berlin: veraltete Website modernisieren, Struktur verbessern, Weiterleitungen beachten und technisch sauber mit Node.js/EJS umsetzen.',
+    description: 'Website-Relaunch in Berlin für kleine Unternehmen. Sieh am Beispiel TM Sauber & Mehr, wie sich der Anfrageweg ändert, und besprich deine Website kostenlos.',
     h1: 'Website Relaunch Berlin für moderne Unternehmenswebsites',
     editorialImage: MARKETING_IMAGES.serviceRelaunch,
     overview: {
@@ -33,13 +33,13 @@ export const SEO_LANDING_PAGES = Object.freeze([
         { label: 'Leistungsumfang', text: 'Bestandsaufnahme, URL- und Weiterleitungsplan, Inhaltsübernahme, neue Struktur, Design und technische Umsetzung.' },
         { label: 'Nicht enthalten', text: 'Vollständige Migration, alle Weiterleitungen, neue Langtexte, Sonderfunktionen und laufende SEO-Betreuung nur nach Vereinbarung.' },
         { label: 'Ablauf', text: 'Bestand prüfen, Ziele und URLs ordnen, Inhalte vorbereiten, umsetzen, testen, freigeben und nach dem Livegang kontrollieren.' },
-        { label: 'Ergebnis oder Beleg', text: 'Ein nachvollziehbarer Neustart mit geprüften Kontaktwegen; das reale Relaunch-Projekt TM Sauber & Mehr zeigt den Ansatz.' },
+        { label: 'Ergebnis oder Beleg', text: 'Die Arbeitsprobe für TM Sauber & Mehr zeigt Startseite und Leistungsseite vor und nach dem Relaunch.' },
         { label: 'Kosten und nächster Schritt', text: 'Der Preis richtet sich nach Umfang, Migration und Funktionen. Eine kurze Anfrage klärt Paket und Risiken.' }
       ],
       proof: {
-        label: 'Relaunch-Referenz TM Sauber & Mehr ansehen',
+        label: 'Vorher und nachher bei TM Sauber & Mehr ansehen',
         href: '/referenzen/tm-sauber-mehr',
-        text: 'Reales Projekt mit neuer Seitenstruktur, klarerer Leistungsdarstellung und persönlicher Team-Seite.'
+        text: 'Vergleiche, wo Besucher die Reinigungsleistungen finden und wie sie eine Besichtigung anfragen können.'
       }
     },
     intro: 'Deine bestehende Website wirkt veraltet, ist mobil schwach, bringt zu wenig Anfragen oder passt nicht mehr zu deinem Angebot. Ich plane Website-Relaunches für kleine Unternehmen in Berlin und Brandenburg mit neuer Struktur, sauberer Technik, bewusster SEO-Risiko-Prüfung und klaren Anfragewegen.',

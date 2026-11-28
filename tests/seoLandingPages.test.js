@@ -137,7 +137,7 @@ test('website relaunch phase 10b contains required sections, cautious pricing an
   assert.equal(page.title, 'Website Relaunch Berlin | Website modernisieren');
   assert.equal(
     page.description,
-    'Website-Relaunch in Berlin: veraltete Website modernisieren, Struktur verbessern, Weiterleitungen beachten und technisch sauber mit Node.js/EJS umsetzen.'
+    'Website-Relaunch in Berlin für kleine Unternehmen. Sieh am Beispiel TM Sauber & Mehr, wie sich der Anfrageweg ändert, und besprich deine Website kostenlos.'
   );
   assert.equal(page.h1, 'Website Relaunch Berlin für moderne Unternehmenswebsites');
   assert.deepEqual(

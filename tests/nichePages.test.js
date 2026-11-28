@@ -67,6 +67,17 @@ test('Title, Description und Überschrift treffen die gesuchten Begriffe', async
   }
 });
 
+test('Die Reinigungsseite führt bestehende Websites und Neuprojekte zur passenden Kurzanfrage', async () => {
+  const { main } = await render('reinigung');
+  for (const position of ['hero', 'final']) {
+    assert.ok(main.includes(`href="/kontakt?projektart=website-relaunch" data-track="reinigung_${position}_contact">Meine Website besprechen`));
+  }
+  const hero = main.slice(0, main.indexOf('</section>'));
+  assert.ok(hero.includes('href="/referenzen/tm-sauber-mehr"'));
+  assert.ok(hero.includes('href="/kontakt?projektart=webdesign"'));
+  assert.ok((await render('blumenladen')).main.includes('href="/kontakt" data-track="blumenladen_hero_contact"'));
+});
+
 test('Seiten rendern ohne offene Platzhalter, mit Preisen und vollständigen strukturierten Daten', async () => {
   for (const slug of Object.keys(NICHE_PAGES)) {
     const { model, html, main, text } = await render(slug);

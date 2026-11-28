@@ -3,7 +3,7 @@
 // „website reinigungsunternehmen“), das Referenzprojekt TM Sauber & Mehr und die
 // BIV-Konjunkturumfrage vom April 2026. Preise kommen als Platzhalter und werden beim Rendern ersetzt.
 
-export const REINIGUNG_CONTENT_UPDATED_ISO = '2026-11-11';
+export const REINIGUNG_CONTENT_UPDATED_ISO = '2026-11-28';
 
 const BIV_SOURCE = 'BIV-Konjunkturumfrage, Frühjahr 2026';
 
@@ -99,12 +99,13 @@ export const REINIGUNG_PAGE = Object.freeze({
   hero: {
     chip: 'Webdesign für Gebäudereinigung',
     h1: 'Website für Reinigungsfirmen und Gebäudeservice in Berlin',
-    lead: 'Deine Website zeigt Hausverwaltungen, Büros und Privatkunden in wenigen Sekunden, welche Reinigung du übernimmst, für welche Objekte und in welchen Bezirken. Ich plane und baue sie persönlich: mit klaren Leistungsseiten, Nachweisen, die Vertrauen schaffen, und einer Angebotsanfrage, die gleich die wichtigsten Angaben abfragt.',
+    lead: 'Du möchtest mehr Büros reinigen oder für Hausverwaltungen arbeiten? Schick mir deine Webadresse und sag mir, welche Aufträge du suchst. Im kostenlosen Erstgespräch schauen wir gemeinsam, wie ein Auftraggeber auf deiner Website von der passenden Leistung zur Angebotsanfrage kommt. Ich zeige dir, was ich zuerst ändern würde.',
     highlights: [
-      'Leistungen nach Reinigungsart und Objekt',
-      'Angebotsanfrage mit Fläche, Turnus und Bezirk',
-      'Nachweise, Team und Bewertungen, die Vertrauen schaffen'
+      'Findet eine Hausverwaltung die passende Reinigung für ihr Objekt?',
+      'Sieht sie, in welchen Bezirken dein Team arbeitet?',
+      'Kann sie auf dem Handy mit wenigen Angaben ein Angebot anfordern?'
     ],
+    example: { href: '/referenzen/tm-sauber-mehr', label: 'Vorher und nachher bei TM Sauber & Mehr ansehen' },
     image: 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1769938589/admin_gallery/dtaagkdge9twn0pdgrhk.webp',
     imageAlt: 'Gebäudereiniger reinigen an Seilen die Glasfassade eines Bürogebäudes',
     imageSize: [1080, 608]
@@ -250,8 +251,8 @@ export const REINIGUNG_PAGE = Object.freeze({
       id: 'praxisbeispiel',
       soft: true,
       chip: 'Praxisbeispiel',
-      title: 'Praxisbeispiel: Relaunch für TM Sauber & Mehr',
-      text: 'TM Sauber & Mehr ist ein Reinigungsbetrieb aus Berlin. Die alte Website zeigte das Angebot, aber Struktur, Leistungen und Vertrauen kamen nicht klar genug rüber, um neue Anfragen zu gewinnen.',
+      title: 'So sieht ein Relaunch für eine Reinigungsfirma aus',
+      text: 'Die Arbeitsprobe für TM Sauber & Mehr zeigt Startseite und Leistungsseite vor und nach der Überarbeitung. Schau dir zum Beispiel an, wo Interessenten jetzt anrufen oder eine Besichtigung anfragen können.',
       doneTitle: 'Was ich umgesetzt habe',
       done: [
         'Startseite und Leistungsseite neu aufgebaut, damit Besucher schneller sehen, welche Reinigung angeboten wird',
@@ -259,13 +260,11 @@ export const REINIGUNG_PAGE = Object.freeze({
         'Anruf und WhatsApp direkt im ersten Bildschirm erreichbar gemacht',
         'Eine neue Team-Seite ergänzt, damit persönliche Ansprechpartner sichtbar werden'
       ],
-      resultTitle: 'Ergebnis',
+      resultTitle: 'Das kannst du im Vergleich sehen',
       result: [
-        'Interessenten können Leistungen und Kontaktwege schneller einordnen',
-        'Der Betrieb wirkt online persönlicher und professioneller'
+        'Anruf und WhatsApp sind auf der neuen Startseite direkt erreichbar.',
+        'Die Leistungsseite erklärt den Weg von der Kontaktaufnahme über die Besichtigung bis zum Angebot.'
       ],
-      quote: 'Super Service und top Preis-Leistung. Alle unsere Wünsche wurden schnell, professionell und unkompliziert umgesetzt.',
-      quoteAuthor: 'TM Sauber & Mehr',
       image: {
         src: 'https://res.cloudinary.com/dvd2cd2be/image/upload/v1778179327/admin_gallery/kdzgzbanbnaz0zqu6fqv.webp',
         alt: 'Neue Leistungsseite von TM Sauber & Mehr mit Reinigungsleistungen und dem Weg zum Angebot in drei Schritten',
@@ -355,8 +354,10 @@ export const REINIGUNG_PAGE = Object.freeze({
     { type: 'faq', id: 'faq', chip: 'FAQ', title: 'Häufige Fragen zur Website für Reinigungsfirmen' }
   ],
   cta: {
-    title: 'Lass uns über deinen Reinigungsbetrieb sprechen',
-    text: 'Erzähl mir kurz, welche Reinigung du anbietest, für welche Objekte und wo deine Teams unterwegs sind. Ich sage dir ehrlich, welche Seiten du brauchst und welches Paket passt.'
+    title: 'Was würdest du an deiner Website gern ändern?',
+    text: 'Nenn mir deine Webadresse und deinen wichtigsten Wunsch. Wir besprechen kostenlos, welcher erste Schritt sinnvoll ist. Wenn du eine ausführliche Prüfung oder die Umsetzung möchtest, bekommst du dafür ein separates Angebot.',
+    contact: { href: '/kontakt?projektart=website-relaunch', label: 'Meine Website besprechen' },
+    newWebsite: { href: '/kontakt?projektart=webdesign', label: 'Meine erste Website anfragen' }
   },
   serviceLinks: [
     { label: 'Pakete und Preise vergleichen', href: '/pakete' },

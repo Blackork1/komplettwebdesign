@@ -42,7 +42,7 @@ export const referenceProjects = [
     industry: 'Gebäudereinigung und Service',
     title: 'TM Sauber & Mehr: Website-Relaunch für Reinigungsleistungen',
     metaDescription: 'Referenzprojekt TM Sauber & Mehr: Website-Relaunch für einen Reinigungsbetrieb mit klaren Leistungen, neuer Team-Seite und direktem Anfrageweg.',
-    summary: 'Ein Relaunch, der die bestehende Website klarer strukturiert, Leistungen besser vergleichbar macht und Vertrauen durch eine neue Team-Seite stärkt.',
+    summary: 'Diese Arbeitsprobe zeigt die Startseite und die Leistungsseite von TM Sauber & Mehr vor und nach dem Relaunch. Vergleiche, wo eine Hausverwaltung die passende Reinigung findet und eine Besichtigung anfragen kann.',
     problem: 'Die vorhandene Website zeigte das Angebot, aber Struktur, Leistungsdarstellung und Vertrauenselemente wirkten nicht mehr so klar, wie es für neue Anfragen nötig ist.',
     goal: 'Der Relaunch sollte die wichtigsten Seiten verständlicher machen, Anfragewege stärker hervorheben und den Betrieb persönlicher präsentieren.',
     implementation: [
@@ -70,7 +70,7 @@ export const referenceProjects = [
     suitableFor: 'Lokale Dienstleistungsbetriebe, deren bestehende Website Inhalte, Leistungen und Vertrauen nicht mehr klar genug vermittelt.',
     relatedServiceHref: '/branchen/webdesign-reinigung',
     relatedServiceLabel: 'Webdesign für Reinigungsfirmen ansehen',
-    primaryOutcome: 'Leistungen, persönliche Ansprechpartner und Anfragewege lassen sich nach dem Relaunch schneller einordnen.',
+    primaryOutcome: 'Die Leistungsseite erklärt die drei Schritte von der ersten Anfrage über die Besichtigung bis zum Angebot.',
     nextStepLabel: 'Relaunch für mein Unternehmen prüfen',
     nextStepHref: '/kontakt?projektart=website-relaunch',
     beforeAfterComparisons: [
