@@ -326,7 +326,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
     primaryKeyword: 'website audit',
     parentBreadcrumb: { label: 'Leistungen', href: '/leistungen' },
     title: 'Website-Audit: SEO, Technik und Inhalte prüfen',
-    description: 'Du möchtest wissen, warum deine Website wenige Anfragen bringt? Sieh dir einen Beispielbericht an und erfahre, wie ich SEO, Inhalte und Kontaktwege prüfe.',
+    description: 'Bringt deine Website zu wenige Anfragen? Ich prüfe, wie Kunden dein Angebot finden und dich erreichen. Du erfährst, welche Änderungen Vorrang haben.',
     h1: 'Website-Audit für Unternehmen, die mehr Anfragen gewinnen möchten',
     editorialImage: MARKETING_IMAGES.serviceAudit,
     overview: {
@@ -336,13 +336,13 @@ export const SEO_LANDING_PAGES = Object.freeze([
         { label: 'Leistungsumfang', text: 'SEO, Technik, Ladezeit, mobile Nutzung, Inhalte, Trust und Anfragewege werden im vereinbarten Rahmen zusammen geprüft.' },
         { label: 'Nicht enthalten', text: 'Kein Penetration-Test, kein Rechtsgutachten, keine vollständige Langzeit-SEO-Analyse und keine automatische Umsetzung aller Empfehlungen.' },
         { label: 'Ablauf', text: 'Ziel und Website-URL klären, Bereiche untersuchen, Auffälligkeiten bewerten, Maßnahmen priorisieren und Ergebnis besprechen.' },
-        { label: 'Ergebnis oder Beleg', text: 'Im Beispielbericht siehst du drei Entscheidungen aus der Prüfung dieser Website und kannst die betreffenden Seiten selbst öffnen.' },
+        { label: 'Ergebnis oder Beleg', text: 'Du erfährst, auf welchen Seiten sich Änderungen lohnen und womit du anfangen kannst.' },
         { label: 'Kosten und nächster Schritt', text: 'Für ein Angebot schickst du mir deine Webadresse und dein Ziel. Vor der Beauftragung klären wir, welche Seiten ich prüfe und was das kostet.' }
       ],
       proof: {
-        label: 'Beispielbericht dieser Website lesen',
-        href: '#beispielbericht',
-        text: 'Drei Befunde zeigen, wie ich die Reihenfolge festlege und woran du erkennst, ob eine Änderung funktioniert.'
+        label: 'Was du nach dem Audit erhältst',
+        href: '#deliverables',
+        text: 'So kannst du die Empfehlungen für deine Website nutzen.'
       }
     },
     intro: 'Du möchtest wissen, ob Interessenten dein Angebot bei Google finden und wo der Weg zur Anfrage stockt. Ich prüfe beides an deiner Website. Du erfährst, welche Seite du zuerst ändern solltest, was dafür nötig ist und wie du das Ergebnis kontrollierst.',
@@ -353,29 +353,16 @@ export const SEO_LANDING_PAGES = Object.freeze([
     },
     sections: [
       {
-        id: 'beispielbericht',
-        eyebrow: 'Einblick in die Prüfung vom 28. November 2026',
-        heading: 'Beispielbericht für Komplett Webdesign',
-        body: 'Meine Prüffrage war, ob jemand vom Suchergebnis bis zur passenden Anfrage kommt. Diese drei Ausschnitte zeigen, was ich gefunden, wie ich es eingeordnet und wie ich es geprüft habe.',
-        findings: [
-          {
-            title: 'Zuerst den Anfrageweg reparieren',
-            text: 'Mitten auf der Business-Paketseite führte „Projekt anfragen“ zum allgemeinen Kontakt. Wer seinen Leistungsumfang schon gewählt hatte, verlor damit den Paketbezug. Der Button öffnet jetzt das Formular auf derselben Seite. Dort ist das Business-Paket bereits hinterlegt.',
-            image: { src: '/images/leistungen/beispielaudit/business-anfrage.webp', width: 748, height: 416, alt: 'Im Business-Paket steht „Business-Website planen“ direkt über „Pakete vergleichen“.' },
-            href: '/pakete/business#kontaktformular', label: 'Formular des Business-Pakets öffnen'
-          },
-          {
-            title: 'Danach den nächsten Schritt im Ratgeber klären',
-            text: 'Der Makler-Check erklärte ausführlich, wie Eigentümer eine Bewertung anfragen können. Oben schickte „Alle Artikel“ Leser wieder zur Blogübersicht. Wer den beschriebenen Ablauf für das eigene Büro umsetzen lassen möchte, erreicht jetzt direkt das Angebot für Makler-Websites.',
-            image: { src: '/images/leistungen/beispielaudit/makler-check.webp', width: 765, height: 165, alt: 'Der Makler-Check bietet „Website für mein Maklerbüro planen“ als ersten Schritt an.' },
-            href: '/blog/immobilienmakler-homepage-check', label: 'Einstieg des Makler-Checks ansehen'
-          },
-          {
-            title: 'Eine funktionierende Weiterleitung beibehalten',
-            text: 'Die frühere Adresse des Kostenratgebers leitet mit HTTP 301 direkt zum aktuellen Artikel weiter. Der Zielartikel lädt erfolgreich und zeigt auf seine eigene Adresse als Original. An diesem Übergang war keine Reparatur nötig.',
-            image: { src: '/images/leistungen/beispielaudit/preisartikel.webp', width: 765, height: 249, alt: 'Am Ziel der Weiterleitung steht der Artikel „Webdesign-Preise 2027: Was kostet eine Website?“.' },
-            href: '/blog/webdesign-preise-2027', label: 'Aktuellen Kostenratgeber ansehen'
-          }
+        id: 'deliverables',
+        legacyAnchor: 'beispielbericht',
+        showInquiry: true,
+        eyebrow: 'Dein Auditbericht',
+        heading: 'Dein Maßnahmenplan für die Website',
+        body: 'Du erfährst, welche Seiten du zuerst überarbeiten solltest und warum. Wir besprechen die Empfehlungen in der Reihenfolge, in der du sie umsetzen kannst.',
+        points: [
+          'Wo ansetzen? Ich benenne die betroffene Seite und beschreibe, was Interessenten dort beim Suchen, Lesen oder Anfragen aufhält.',
+          'Was zuerst ändern? Du erhältst für die wichtigsten Punkte einen konkreten Vorschlag und eine Begründung für die Reihenfolge.',
+          'Wie das Ergebnis prüfen? Zu den empfohlenen Änderungen erfährst du, woran du erkennst, ob sie wie vorgesehen funktionieren.'
         ]
       },
       {
@@ -497,17 +484,6 @@ export const SEO_LANDING_PAGES = Object.freeze([
           'Impressum, Datenschutzerklärung und Cookie-Hinweise nur als sichtbare/technische Punkte einordnen',
           'externe Dienste und Consent-Themen vorsichtig dokumentieren',
           'ersetzt keine Rechtsberatung und kein Datenschutzgutachten'
-        ]
-      },
-      {
-        id: 'deliverables',
-        eyebrow: 'Ergebnis',
-        heading: 'Was du nach dem Audit bekommst',
-        body: 'Das Ergebnis ist keine lose Liste von Einzelproblemen. Du bekommst priorisierte Schwachstellen, konkrete Empfehlungen, schnelle Verbesserungsmöglichkeiten und eine Einschätzung, ob Optimierung, Relaunch, Local SEO oder Wartung als nächster Schritt sinnvoll ist.',
-        points: [
-          'priorisierte Handlungsempfehlungen statt ungewichteter Fehlerliste',
-          'SEO-, Technik-, UX-, Conversion- und Local-SEO-Hinweise im vereinbarten Umfang',
-          'je nach Paket schriftliche Zusammenfassung, Checkliste, Maßnahmenplan oder Gespräch'
         ]
       },
       {

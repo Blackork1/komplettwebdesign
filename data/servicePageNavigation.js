@@ -2,7 +2,7 @@
 const sections = {
   '/leistungen': ['Leistungen', [['uebersicht', 'Alle Leistungen'], ['auswahlhilfe', 'Auswahlhilfe'], ['wissen', 'Ratgeber']]],
   '/leistungen/website-relaunch': ['Website-Relaunch', [['seoSafeMigration', 'SEO beim Relaunch'], ['pricing', 'Kosten'], ['process', 'Ablauf']]],
-  '/leistungen/website-audit': ['Website-Audit', [['beispielbericht', 'Beispielbericht'], ['deliverables', 'Das erhältst du'], ['pricing', 'Kosten']]],
+  '/leistungen/website-audit': ['Website-Audit', [['deliverables', 'Dein Auditbericht'], ['auditAreas', 'Prüfbereiche'], ['pricing', 'Kosten']]],
   '/leistungen/landingpage-erstellen-lassen': ['Landingpages', [['muster-landingpage', 'Muster-Landingpage'], ['included', 'Leistungsumfang'], ['process', 'Ablauf']]],
   '/leistungen/laufende-kosten-website': ['Laufende Kosten', [['cost-overview', 'Kostenübersicht'], ['examples', 'Rechenbeispiele'], ['maintenance-plans', 'Wartungstarife']]],
   '/leistungen/zusatzleistungen-webdesign': ['Zusatzleistungen', [['add-on-overview', 'Erweiterungen'], ['package-boundary', 'Paketumfang'], ['faq', 'Häufige Fragen']]],

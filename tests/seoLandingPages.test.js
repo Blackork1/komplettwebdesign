@@ -39,16 +39,16 @@ test('kommerzielle Landingpages zeigen Ausgangslage, Umfang, Grenzen, Ablauf, Er
   }
 });
 
-test('Relaunch, Audit und Landingpage besitzen den jeweils entscheidenden Beleg', () => {
+test('Relaunch und Landingpage verlinken ihre Arbeitsprobe, das Audit den Leistungsumfang', () => {
   const relaunch = getSeoLandingPage('website-relaunch-berlin');
   const audit = getSeoLandingPage('website-audit');
   const landingpage = getSeoLandingPage('landingpage-erstellen-lassen');
 
   assert.equal(relaunch.overview.proof.href, '/referenzen/tm-sauber-mehr');
   const report = audit.sections.find((section) => '#' + section.id === audit.overview.proof.href);
-  assert.equal(report?.id, 'beispielbericht');
-  assert.equal(report.findings.length, 3);
-  assert.ok(report.findings.every((finding) => finding.title && finding.text && finding.href.startsWith('/')));
+  assert.equal(report?.id, 'deliverables');
+  assert.equal(report.legacyAnchor, 'beispielbericht');
+  assert.doesNotMatch(JSON.stringify(audit), /Beispielbericht für Komplett Webdesign|\/images\/leistungen\/beispielaudit\/|Prüfung dieser Website/i);
   assert.match(landingpage.overview.proof.label, /Büroreinigung/);
   assert.equal(landingpage.overview.proof.href, '#muster-landingpage');
 });
@@ -223,12 +223,12 @@ test('website audit phase 10d contains required sections, cautious pricing and s
   assert.ok(page);
   assert.equal(page.path, '/leistungen/website-audit');
   assert.equal(page.title, 'Website-Audit: SEO, Technik und Inhalte prüfen');
-  assert.match(page.description, /Beispielbericht/);
+  assert.match(page.description, /welche Änderungen Vorrang haben/);
   assert.match(page.h1, /Website-Audit.*Anfragen/);
   assert.deepEqual(
     page.sections.map((section) => section.id),
     [
-      'beispielbericht',
+      'deliverables',
       'freeVsPaid',
       'targetGroups',
       'auditAreas',
@@ -240,7 +240,6 @@ test('website audit phase 10d contains required sections, cautious pricing and s
       'conversion',
       'localSeo',
       'legalBoundary',
-      'deliverables',
       'relaunchConnection',
       'pricing',
       'process',

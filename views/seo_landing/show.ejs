@@ -99,28 +99,18 @@
     <section class="seo-landing__container seo-landing__section-list" aria-label="Leistungsdetails">
       <% page.sections.forEach(function(section, index) { %>
       <section class="seo-landing__section" id="<%= section.id || ('section-' + index) %>" aria-labelledby="seo-landing-section-<%= index %>">
-        <div class="seo-landing__section-copy">
+        <div class="seo-landing__section-copy"<% if (section.legacyAnchor) { %> id="<%= section.legacyAnchor %>"<% } %>>
           <% if (section.eyebrow) { %>
           <p class="seo-landing__eyebrow"><%= section.eyebrow %></p>
           <% } %>
           <h2 id="seo-landing-section-<%= index %>"><%= section.heading %></h2>
           <p><%= section.body %></p>
-          <% if (section.findings?.length) { %>
-          <a class="btn btn-primary" href="<%= page.cta.href %>" data-track="cta" data-cta-name="audit_beispielbericht_anfrage" data-cta-location="beispielbericht">Audit für meine Website anfragen</a>
+          <% if (section.showInquiry) { %>
+          <div class="seo-landing__actions">
+            <a class="btn btn-primary" href="<%= page.cta.href %>" data-track="cta" data-cta-name="audit_leistungsumfang_anfrage" data-cta-location="deliverables"><%= page.cta.label %></a>
+          </div>
           <% } %>
         </div>
-        <% if (section.findings?.length) { %>
-        <div class="seo-landing__overview-grid">
-          <% section.findings.forEach(function(finding) { %>
-          <article>
-            <h3><%= finding.title %></h3>
-            <img class="img-fluid" src="<%= finding.image.src %>" width="<%= finding.image.width %>" height="<%= finding.image.height %>" alt="<%= finding.image.alt %>" loading="lazy" decoding="async">
-            <p><%= finding.text %></p>
-            <a href="<%= finding.href %>"><%= finding.label %></a>
-          </article>
-          <% }); %>
-        </div>
-        <% } %>
         <% if (Array.isArray(section.points) && section.points.length) { %>
         <ul class="seo-landing__check-list">
           <% section.points.forEach(function(point) { %>
