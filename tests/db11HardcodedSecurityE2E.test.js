@@ -11,8 +11,8 @@ const pricingService = read('services/pricingService.js');
 const packagesPartial = read('views/partials/packages.ejs');
 const llmsText = read('public/llms.txt');
 const pricingMarkdown = read('public/pricing.md');
-const kitaJson = read('public/jsons/kita.json');
-const realKitoJson = read('public/jsons/realKito.json');
+const kitaJson = read('data/importvorlagen/kita.json');
+const realKitoJson = read('data/importvorlagen/realKito.json');
 const packagesController = read('controllers/packagesController.js');
 const contactController = read('controllers/contactController.js');
 const sitemapController = read('controllers/sitemapController.js');
@@ -23,8 +23,8 @@ const publicCleanupFiles = [
   ['views/partials/packages.ejs', packagesPartial],
   ['public/llms.txt', llmsText],
   ['public/pricing.md', pricingMarkdown],
-  ['public/jsons/kita.json', kitaJson],
-  ['public/jsons/realKito.json', realKitoJson],
+  ['data/importvorlagen/kita.json', kitaJson],
+  ['data/importvorlagen/realKito.json', realKitoJson],
   ['helpers/pageSchema.js', pageSchema]
 ];
 

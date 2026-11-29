@@ -12,12 +12,12 @@ export const lowercaseDuForms = (text) => String(text ?? '').replace(MID_SENTENC
 export const BLOG_QUALITY_CORRECTIONS = Object.freeze({
   'seo-fuer-blumenladen': {
     replacements: [
-      ['schau dir auch unsere Seite zu <a href="/branchen/webdesign-blumenladen">', 'schau dir auch meine Seite zu <a href="/branchen/webdesign-blumenladen">'],
-      ['zeigen wir dir auch auf unserer Seite zu', 'zeige ich dir auch auf meiner Seite zu'],
-      ['Dann schau dir unsere Seite zu', 'Dann schau dir meine Seite zu'],
+      ['schau dir auch unsere Seite zu <a href="/branchen/webdesign-blumenladen">', 'schau dir das Angebot für <a href="/branchen/webdesign-blumenladen">'],
+      ['zeigen wir dir auch auf unserer Seite zu', 'zeigt dir das Angebot für'],
+      ['Dann schau dir unsere Seite zu', 'Dann schau dir das Angebot für'],
       ['an oder nimm direkt Kontakt auf. Wir helfen dir dabei,', 'an oder nimm direkt Kontakt auf. Ich helfe dir dabei,'],
-      ['findest du auf unserer Unterseite zu', 'findest du auf meiner Unterseite zu'],
-      ['findest du auf unserer Seite auch einen Überblick zu unseren <a href="/pakete">', 'findest du auf meiner Seite auch einen Überblick über meine <a href="/pakete">'],
+      ['findest du auf unserer Unterseite zu', 'siehst du am Beispiel für'],
+      ['findest du auf unserer Seite auch einen Überblick zu unseren <a href="/pakete">', 'findest du Preise und Leistungsumfang in meinen <a href="/pakete">'],
       ['kannst du uns jederzeit über', 'kannst du mir jederzeit über'],
       ['Dann sende uns einfach eine Anfrage. Wir schauen uns an, wie deine Website aktuell aufgestellt ist,', 'Dann sende mir einfach eine Anfrage. Ich schaue mir an, wie deine Website aktuell aufgestellt ist,']
     ]
@@ -28,7 +28,7 @@ export const BLOG_QUALITY_CORRECTIONS = Object.freeze({
       ['Wir helfen Dir dabei, Deine Website klarer', 'Ich helfe Dir dabei, Deine Website klarer'],
       [
         'Für Komplett Webdesign kann zum Beispiel eine spezialisierte Seite wie <a href="/branchen/webdesign-blumenladen">Webdesign für Blumenläden</a> sinnvoll sein, weil',
-        'Auf meiner eigenen Website gibt es zum Beispiel eine Seite zu <a href="/branchen/webdesign-blumenladen">Webdesign für Blumenläden</a>, weil'
+        'Beim <a href="/branchen/webdesign-blumenladen">Webdesign für Blumenläden</a> lohnt sich eine eigene Seite zum Lieferservice, weil'
       ],
       [
         'auf Deutsch ist er seit Oktober 2025 verfügbar.',

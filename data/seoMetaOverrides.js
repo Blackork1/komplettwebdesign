@@ -51,7 +51,7 @@ export function resolveHeadline(pathname, storedHeadline) {
 export const SEO_DESCRIPTION_MAX_LENGTH = 160;
 
 export const SHORT_SEO_DESCRIPTIONS = Object.freeze({
-  '/blog/chatgpt-agentenmodus': 'Was der ChatGPT-Agentenmodus ist, wie der Assistent selbstständig klickt, scrollt und tippt und wie du den Modus Schritt für Schritt aktivierst.',
+  '/blog/chatgpt-agentenmodus': 'Wie eine Terminsuche mit dem früheren ChatGPT-Agentenmodus aussehen konnte und welche Angaben einen Rechercheauftrag verständlich machen.',
   '/blog/eigener-website-chatbot': 'Ein eigener Website-Chatbot beantwortet Fragen zu deinen Inhalten, qualifiziert Anfragen und bucht Termine. Datenschutzbewusst geplant für KMU in Berlin.',
   '/blog/immobilienmakler-homepage-check': 'Prüfe deine Makler-Website mit dieser Checkliste: Ist sie modern, mobil gut bedienbar, vertrauenswürdig und aktuell? Mit Ablaufplan und Maßnahmen.',
   '/blog/immobilienmakler-website-erstelle': 'Warum Immobilienmakler eine eigene Website brauchen, welche Funktionen sinnvoll sind, welche Kosten entstehen und wie die Homepage schnell online geht.',

@@ -26,8 +26,8 @@ const PUBLIC_PHASE_2_SOURCES = [
   'helpers/seoPagePolicy.js',
   'util/seoSchemas.js',
   'public/llms.txt',
-  'public/jsons/kita.json',
-  'public/jsons/realKito.json'
+  'data/importvorlagen/kita.json',
+  'data/importvorlagen/realKito.json'
 ];
 
 const DB_PRICING_SOURCES = [

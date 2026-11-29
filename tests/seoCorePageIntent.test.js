@@ -15,12 +15,12 @@ test('die Startseite ist die Hauptseite für „Webdesign Berlin“: Titel, H1 u
   assert.ok(main.indexOf('Webdesign Berlin', main.indexOf('seoTitle:')) - main.indexOf('seoTitle:') < 20, 'Suchbegriff steht am Anfang des Titels');
 });
 
-test('die Startseite deckt auch „Website erstellen lassen“ mit Webseite, Homepage und Internetseite ab', () => {
+test('die Startseite beantwortet Fragen zur Website-Erstellung und erklärt den Leistungsumfang', () => {
   assert.match(main, /heroSubline:\s*'[^']*Bei mir kannst du deine Website erstellen lassen:/);
   assert.match(main, /timelineTitle:\s*'Website erstellen lassen: der Ablauf in 6 Schritten'/);
   assert.match(main, /q: 'Wie lange dauert es, eine Website erstellen zu lassen\?'/);
   assert.match(main, /q: 'Ich brauche nur eine einfache Homepage\. Bin ich bei dir richtig\?'/);
-  assert.match(homepageTemplate, /Ob du es Website, Webseite, Homepage oder Internetseite nennst: Wenn du sie bei mir erstellen lässt/);
+  assert.match(homepageTemplate, /Ich gestalte, programmiere und veröffentliche deine Website/);
   assert.match(homepageTemplate, /Website erstellen lassen in Berlin: lass uns sprechen/);
   const description = 'Website erstellen lassen in Berlin: individuelles Webdesign für kleine Unternehmen ab 799 €, persönlich betreut seit 5 Jahren. Kostenloses Erstgespräch.';
   assert.ok(main.includes(description.replace('799 €', '{{lowestPackagePriceLabel}}')));

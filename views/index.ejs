@@ -641,8 +641,8 @@ const homePackageImages = {
             <span class="home-section-kicker"><i class="fas fa-sliders-h" aria-hidden="true"></i><%= isEn ? 'Scope' : 'Leistungsumfang' %></span>
             <h2><%= isEn ? 'What is included and what you can add' : 'Was enthalten ist und was du dazubuchen kannst' %></h2>
             <p class="home-section-lead"><%= isEn
-              ? 'When you have your website built with me, you get a finished site and not just a draft.'
-              : 'Ob du es Website, Webseite, Homepage oder Internetseite nennst: Wenn du sie bei mir erstellen lässt, bekommst du einen fertig umgesetzten Auftritt und nicht nur einen Entwurf.'
+              ? 'I design, build and publish your website. Before we start, we agree on who will supply the content and which features you need.'
+              : 'Ich gestalte, programmiere und veröffentliche deine Website. Vorab klären wir, wer die Inhalte liefert und welche Funktionen dein Betrieb braucht.'
             %></p>
             <div class="home-split">
               <div class="home-card">
@@ -970,7 +970,6 @@ const homePackageImages = {
     </section>
     <% } %>
 
-    <!-- Technische Grundlage bewusst nach Bedarf, Angebot, Belegen und FAQ -->
     <section class="section" id="technik">
       <div class="container">
         <div class="outer-wrapper">
@@ -978,18 +977,14 @@ const homePackageImages = {
             <span class="home-section-kicker"><i class="fas fa-code" aria-hidden="true"></i><%= isEn ? 'Technology' : 'Technik' %></span>
             <h2><%= isEn ? 'Fast, secure and free of plugin hassle' : 'Schnell, sicher und ohne Plugin-Stress' %></h2>
             <div class="home-split home-tech-grid">
-              <figure class="home-card-media home-wide-media animate-on-scroll-left">
-                <img src="/images/home-technik-node-ejs.webp" alt="<%= isEn ? 'Actual source code of this website: Express routes in Node.js and an EJS template' : 'Echter Quellcode dieser Website: Express-Routen in Node.js und ein EJS-Template' %>" width="920" height="520" loading="lazy" decoding="async">
-              </figure>
+              <p class="home-section-lead"><%= isEn ? 'I build your website around the way your business works. It can grow with you when you add a service or start taking bookings online.' : 'Ich programmiere deine Website passend zu deinem Betrieb. Wenn du später eine neue Leistung anbietest oder Termine online vergeben möchtest, lässt sie sich erweitern.' %></p>
               <div>
-                <p class="home-section-lead"><%= isEn ? 'Your website is coded individually instead of being assembled in a page builder. For you this means:' : 'Deine Website wird individuell programmiert statt in einem Baukasten zusammengeklickt. Für dich heißt das:' %></p>
                 <ul class="home-list">
                   <li><%= isEn ? 'short loading times, also on mobile.' : 'kurze Ladezeiten, auch auf dem Handy.' %></li>
                   <li><%= isEn ? 'no plugins that constantly need updates and open security gaps.' : 'keine Plugins, die ständig Updates brauchen und Sicherheitslücken öffnen.' %></li>
                   <li><%= isEn ? 'a clean structure that Google can read well.' : 'eine saubere Struktur, die Google gut lesen kann.' %></li>
                   <li><%= isEn ? 'easy to extend later, for example with booking, a shop or more languages.' : 'später leicht erweiterbar, zum Beispiel um Buchung, Shop oder weitere Sprachen.' %></li>
                 </ul>
-                <p class="home-note"><%= isEn ? 'For the technically curious: built with Node.js and EJS, rendered on the server.' : 'Für Technik-Interessierte: gebaut mit Node.js und EJS, serverseitig gerendert.' %></p>
               </div>
             </div>
           </div>

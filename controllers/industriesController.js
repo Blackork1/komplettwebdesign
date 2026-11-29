@@ -1,6 +1,7 @@
 import { shouldIncludeIndustryInSitemap } from '../helpers/seoPagePolicy.js';
 // controllers/industriesController.js
 import pool from '../util/db.js';
+import { interpolatePricingTokens } from '../util/pricingViewModel.js';
 import { getIndustryBySlug } from '../models/industryModel.js'; // vorhanden bei dir
 import pricingService from '../services/pricingService.js';
 import { buildIndustrySchemas } from '../helpers/industrySchema.js';
@@ -216,7 +217,7 @@ function nicheCardDescription(metaDescription = '') {
     .replace(/([^.!?])$/, '$1.');
 }
 
-export function buildIndustryGroups(industries = []) {
+export function buildIndustryGroups(industries = [], pricing = {}) {
   const groupedItems = new Map(INDUSTRY_GROUP_DEFINITIONS.map((group) => [group.key, []]));
   const allIndustries = [
     ...industries,
@@ -237,7 +238,7 @@ export function buildIndustryGroups(industries = []) {
       title: niche ? `Website für ${niche.page.breadcrumb}` : (industry.title || `Webdesign für ${industry.name}`),
       name: industry.name || industry.title,
       description: niche
-        ? nicheCardDescription(niche.page.metaDescription)
+        ? interpolatePricingTokens(nicheCardDescription(niche.page.metaDescription), pricing)
         : (industry.description || 'Branchenspezifische Inhalte, Bilder und Kontaktwege passend einordnen.'),
       href: industry.href || normalizeIndustryPath(industry.slug),
       image: getIndustryCardImage(industry, group.key)
@@ -275,10 +276,10 @@ export async function listIndustries(req, res) {
 
     const visibleRows = rows
       .filter((r) => !isExcludedIndustry(r))
-      .map((r) => normalizeLegacyPublicCopy(r, res.locals.packagePricing || {}));
+      .map((r) => normalizeLegacyPublicCopy(r, res.locals?.packagePricing || {}));
     const featured = visibleRows.filter(r => r.featured);
     const others   = visibleRows.filter(r => !r.featured);
-    const industryGroups = buildIndustryGroups(visibleRows);
+    const industryGroups = buildIndustryGroups(visibleRows, res.locals?.packagePricing || {});
 
     const baseUrl = resolveBaseUrl(req);
 

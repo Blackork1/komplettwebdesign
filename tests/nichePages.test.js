@@ -298,6 +298,15 @@ test('Alle Branchenseiten: Farbton, eigener Themenabschnitt, Beispielbilder und 
   }
 });
 
+test('Blumenladen-Karte verwendet auch mitten in der Beschreibung den aktuellen Katalogpreis', async () => {
+  const { buildIndustryGroups } = await import('../controllers/industriesController.js');
+  const pricing = { priceLabel: (key) => key === 'individuell' ? 'ab 4.200 €' : '' };
+  const groups = buildIndustryGroups([{ slug: 'blumenladen', name: 'Blumenladen' }], pricing);
+  const card = groups.flatMap((group) => group.items).find((item) => item.href.endsWith('/webdesign-blumenladen'));
+  assert.match(card.description, /Individuell ab 4.200 €/);
+  assert.doesNotMatch(card.description, /\{\{/);
+});
+
 test('Branchenübersicht zeigt die Kita-Seite mit eigener Karte', async () => {
   const { buildIndustryGroups } = await import('../controllers/industriesController.js');
   const groups = buildIndustryGroups([{ slug: 'kita', name: 'Kita', title: 'Kita Website erstellen Berlin - Webdesign für Kindergärten ab 499€', description: 'Alter Text' }]);

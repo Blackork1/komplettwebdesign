@@ -66,7 +66,7 @@ Verbindliche aktuelle Preise und Leistungsgrenzen stehen auf den verlinkten Pake
 ## Wichtigste Seiten
 
 ${[
-    entry('Webdesign Berlin', `${base}/`, 'Hauptseite für Webdesign und Website-Erstellung in Berlin.'),
+    entry('Webdesign Berlin', `${base}/`, 'Leistungen, Projektbeispiele und Kontakt für Unternehmen in Berlin.'),
     entry('Pakete vergleichen', `${base}/pakete`, 'Umfang, Preise und Zusatzleistungen.'),
     entry('Website-Kosten in Berlin', `${base}/webdesign-berlin/kosten-preise-pakete`, 'Beispielrechnungen mit den aktuellen Paketpreisen.'),
     entry('Ablauf', `${base}/ablauf`, 'So läuft ein Website-Projekt ab, vom Erstgespräch bis zum Start.'),

@@ -296,7 +296,7 @@ export const localSeoPage = Object.freeze({
   seoBoundary: {
     title: 'Technische SEO-Grundlage oder laufende SEO-Betreuung?',
     lead:
-      'Diese Seite beschreibt eine abgegrenzte Local-SEO-Leistung. Laufende SEO-Betreuung ist etwas anderes und wird nicht automatisch mitverkauft.',
+      'Wir vereinbaren, welche Grundlagen ich einmalig für deinen Betrieb einrichte. Wenn du danach regelmäßig neue Inhalte oder Auswertungen brauchst, besprechen wir die laufende Betreuung separat.',
     foundation: [
       'HTML-Struktur, Meta-Daten und Überschriften',
       'interne Links und sprechende URLs',

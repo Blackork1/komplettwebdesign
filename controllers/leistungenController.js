@@ -437,7 +437,7 @@ const SERVICE_PAGE_OVERRIDES = {
     metaDescription: 'Rechtstexte sauber einbinden, Consent vorbereiten, SSL und Backups planen: technische Sicherheitsgrundlagen für Websites in Berlin. Keine Rechtsberatung.',
     h1: 'Technische Website-Sicherheit in Berlin: Vertrauen sauber vorbereiten',
     answerBlock:
-      'Diese Seite ordnet technische Grundlagen für Vertrauen und Betrieb ein: vorhandene Rechtstexte einbinden, Consent-Setup passend zu eingesetzten Tools vorbereiten, SSL, Backups und einfache Schutzmaßnahmen sauber planen. Das ist technische Unterstützung und keine Rechtsberatung; die rechtliche Prüfung sollte bei Bedarf separat erfolgen.',
+      'Ich binde deine vorhandenen Rechtstexte ein, richte die Einwilligung für die verwendeten Dienste ein und plane Verschlüsselung und Backups mit dir. Das Angebot umfasst keine Rechtsberatung. Deine Rechtstexte kannst du bei Bedarf gesondert prüfen lassen.',
     ctaVariants: [
       { label: 'Technischen Setup-Check anfragen', href: '/kontakt' },
       { label: 'Meta- & Website-Tester starten', href: '/website-tester/meta' },
@@ -453,7 +453,7 @@ const SERVICE_PAGE_OVERRIDES = {
     },
     faqItems: [
       {
-        q: 'Was wird auf dieser Seite technisch eingeordnet?',
+        q: 'Welche technischen Schutzmaßnahmen kannst du für meine Website einrichten?',
         a: 'Es geht um technische Einbindung und Betrieb: bereitgestellte Rechtstexte, Consent-Setup, SSL, Backups, Spam-Schutz und grundlegende Sicherheit. Die rechtliche Prüfung sollte bei Bedarf separat erfolgen.'
       },
       {

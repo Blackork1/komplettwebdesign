@@ -773,7 +773,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
         points: [
           'direkter Draht per Telefon, WhatsApp oder E-Mail',
           'echte Projekte aus Berlin, zum Beispiel für TM Sauber & Mehr und das Café Zur alten Backstube',
-          'schnelle, technisch saubere Seiten, so wie diese Website selbst'
+          'eine Landingpage, die sich auch auf dem Handy schnell öffnen und bedienen lässt'
         ]
       },
       {

@@ -83,7 +83,7 @@ test('homepage FAQ uses plus and minus accordion controls', () => {
 test('homepage prompt 3 design keeps previous visual assets and mobile overflow guards', () => {
   assert.match(homepage, /\/images\/icons\/gift1\.svg/);
   assert.match(homepage, /\/images\/icons\/support1\.svg/);
-  assert.match(homepage, /\/images\/home-technik-node-ejs\.webp/);
+  assert.doesNotMatch(homepage, /\/images\/home-technik-node-ejs\.webp/);
   assert.match(homepage, /\/images\/home-responsive-frontend\.webp/);
   assert.doesNotMatch(homepage, /\/images\/code\.webp/);
   assert.match(homepage, /\/images\/wartung\.webp/);
@@ -275,9 +275,7 @@ test('homepage prompt 3 copy uses cautious offer, legal and SEO positioning', ()
   const joined = `${homepage}\n${controller}`;
 
   assert.match(joined, /Website erstellen lassen in Berlin/i);
-  assert.match(joined, /Node\.js/i);
-  assert.match(joined, /EJS/i);
-  assert.match(joined, /serverseitig/i);
+  assert.match(joined, /Ich programmiere deine Website passend zu deinem Betrieb/);
   assert.match(joined, /Keine Standard-Templates|kein Standard-Theme/i);
   assert.match(joined, /Alle Preise verstehen sich gemäß § 19 UStG/i);
   assert.match(joined, /Bestimmte Platzierungen bei Google sind nicht zusagbar/i);
