@@ -26,9 +26,10 @@ test('Briefwerbung erscheint erst nach Freigabe der passenden Fassung', () => {
   });
   assert.doesNotMatch(render(''), /id="briefwerbung"/);
   assert.match(render(''), /datetime="2026-10-23"/);
-  const approved = render('briefwerbung-2026-11-v1');
+  const approved = render('briefwerbung-2026-11-v2');
   assert.match(approved, /id="briefwerbung"/);
   assert.match(approved, /datetime="2026-11-30"/);
   assert.match(approved, /LetterXpress/);
   assert.match(approved, /Ihr Widerspruchsrecht gegen Direktwerbung/);
+  assert.match(approved, /90 Tage nach bestätigter Auftragsübermittlung/);
 });

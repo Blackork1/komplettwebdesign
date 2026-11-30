@@ -1,0 +1,56 @@
+<%- include('../partials/admin_header') %>
+
+<h1 class="admin-page-title">Briefversand</h1>
+<div class="admin-card mb-4">
+  <h2 class="h5">Einzelaufträge der letzten 90 Tage</h2>
+  <p class="text-muted">Eine Rückmeldung oder einen Abschluss je Brief abhaken und speichern.</p>
+  <% if (!details.length) { %>
+    <p class="mb-0">Es liegen noch keine Briefaufträge vor.</p>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-striped mb-0">
+        <thead><tr><th scope="col">Unternehmen</th><th scope="col">Auftrag am</th><th scope="col">Versandstatus</th><th scope="col">Kosten</th><th scope="col">Ergebnis</th></tr></thead>
+        <tbody>
+          <% for (const row of details) { %>
+          <tr>
+            <th scope="row"><%= row.company %></th><td><%= row.date %></td>
+            <td><%= row.statusLabel %><% if (row.sent) { %><br><small>Bestätigt am <%= row.sent %></small><% } %></td>
+            <td><%= row.amount %></td>
+            <td>
+              <% if (row.status !== 'cancelled') { %>
+                <form method="post" action="/admin/briefversand">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="id" value="<%= row.id %>">
+                  <label><input type="checkbox" name="replied" value="1"<%= row.replied ? ' checked' : '' %>> Rückmeldung</label><br>
+                  <label><input type="checkbox" name="won" value="1"<%= row.won ? ' checked' : '' %>> Abschluss</label><br>
+                  <button type="submit" class="btn btn-sm btn-primary">Speichern</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+<div class="admin-card">
+  <h2 class="h5">Monatsstatistik</h2>
+  <p class="text-muted">Nach 90 Tagen bleiben nur Monatszahlen erhalten. Der Zeitraum richtet sich nach dem Auftragsdatum.</p>
+  <% if (!months.length) { %>
+    <p class="mb-0">Noch keine Monatszahlen vorhanden.</p>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-striped mb-0">
+        <thead><tr><th scope="col">Monat</th><th scope="col">Aufträge</th><th scope="col">Versandt</th><th scope="col">Kosten</th><th scope="col">Rückmeldungen</th><th scope="col">Abschlüsse</th></tr></thead>
+        <tbody>
+          <% for (const month of months) { %>
+            <tr><th scope="row"><%= month.label %></th><td><%= month.orders %></td><td><%= month.sent %></td><td><%= month.amount %></td><td><%= month.replies %></td><td><%= month.deals %></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/admin_footer') %>

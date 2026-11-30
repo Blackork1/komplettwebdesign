@@ -65,6 +65,8 @@ import widgetApiRoutes from './routes/widgetApiRoutes.js';
 import blogRoutes from './routes/blogRoutes.js';
 import adminBlogRoutes from './routes/adminBlogRoutes.js';
 import adminContentAgentRoutes from './routes/adminContentAgentRoutes.js';
+import { createPostalDispatchRouter } from './routes/adminPostalDispatchRoutes.js';
+import { archiveExpiredPostalDispatches, ensurePostalDispatchSchema } from './services/postalDispatchService.js';
 import adminPricingRoutes from './routes/adminPricingRoutes.js';
 import newsletterRoutes from './routes/newsletter.js';
 import starticPagesRoutes from './routes/staticPages.js';
@@ -143,6 +145,12 @@ app.get('/health', (_req, res) => {
 });
 
 const isProd = process.env.NODE_ENV === 'production';
+const postalSyncToken = process.env.KWD_POSTAL_SYNC_TOKEN;
+let postalSchema;
+const postalReady = () => postalSchema ??= ensurePostalDispatchSchema(pool).catch((error) => {
+  postalSchema = undefined;
+  throw error;
+});
 const publicDir = path.join(__dirname, 'public');
 const assetAliases = {
   'assets/js/axios.min.js': path.join(__dirname, 'node_modules/axios/dist/axios.min.js')
@@ -435,6 +443,19 @@ process.on('uncaughtException', err => {
 
 /* Alle 1 Minuten abgelaufene freie Slots aufräumen */
 if (isProd) {
+  if (postalSyncToken) {
+    const archivePostalOnce = async () => {
+      try {
+        await postalReady();
+        await archiveExpiredPostalDispatches(pool);
+      } catch (error) {
+        console.error('[briefversand] Monatsarchiv konnte nicht aktualisiert werden.', error.code);
+      }
+    };
+    void archivePostalOnce();
+    cron.schedule('*/5 * * * *', archivePostalOnce, { noOverlap: true });
+  }
+
   cron.schedule('*/5 * * * *', async () => {
     try {
       await ensureAutoSlots();
@@ -470,6 +491,7 @@ app.use(slugRoutes);
 app.use(authRoutes);
 app.use(bookingRoutes);
 app.use(adminRoutes);
+app.use(createPostalDispatchRouter({ db: pool, ready: postalReady, token: postalSyncToken }));
 app.use(widgetApiRoutes);
 app.use(newsletterRoutes);
 app.use(createContentTrackingRouter({ attributionService: contentAttributionService }));
