@@ -324,18 +324,73 @@
       durch Firewalls, Zugriffskontrollen und regelmäßige Updates minimiert.
     </p>
 
-    <!-- 14. Keine automatisierte Entscheidungsfindung -->
+    <!-- 14. Automatisierte Entscheidungsfindung -->
     </section>
     <section>
     <h2>14. Automatisierte Entscheidungsfindung</h2>
-    <p>Es findet keine automatisierte Entscheidungsfindung oder Profiling statt.</p>
+    <p>Für die Nutzung dieser Website treffe ich keine ausschließlich automatisierten Entscheidungen
+      mit rechtlicher oder vergleichbar erheblicher Wirkung im Sinne von Art. 22 DSGVO.</p>
+
+    <% if (process.env.KWD_BRIEFWERBUNG_DATENSCHUTZ_VERSION === 'briefwerbung-2026-11-v1') { %>
+    </section>
+    <section aria-labelledby="briefwerbung">
+      <h2 id="briefwerbung">Postalische Direktwerbung und Neukundenakquise</h2>
+      <p>Verantwortlich ist Sören Blocksdorf, Komplett Webdesign, Möllendorffstraße 26,
+        10367 Berlin, <a href="mailto:kontakt@komplettwebdesign.de">kontakt@komplettwebdesign.de</a>.</p>
+      <h3>Zweck und Rechtsgrundlage</h3>
+      <p>Ich verwende geschäftliche Angaben zur Auswahl geeigneter Betriebe, zur Vorbereitung und zum
+        Versand von Briefwerbung für meine Webdesign-Leistungen sowie zur Dokumentation des Versands
+        und zum Ausschluss unerwünschter Mehrfachkontakte. Soweit personenbezogene Daten betroffen
+        sind, beruht dies auf Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist die
+        Geschäftskundengewinnung und die Beachtung von Werbewidersprüchen.</p>
+      <h3>Daten und Quellen</h3>
+      <p>Je nach Anschreiben verwende ich Geschäftsname, postalische Geschäftsanschrift, Branche,
+        öffentliche Unternehmenswebsite und geschäftliche Leistungsinformationen, Ergebnisse der
+        Websiteprüfung und der unternehmensbezogenen Bewertung sowie Briefinhalt, Versanddatum,
+        Auftragsnummer und Versandstatus. Die tatsächlich verwendeten Quellen und ihre öffentliche
+        Zugänglichkeit nenne ich auf der Rückseite des jeweiligen Briefs.</p>
+      <h3>Empfänger</h3>
+      <p>Für Druck, Kuvertierung und Versand erhält LetterXpress (A&amp;O Fischer GmbH &amp; Co. KG)
+        die Briefdatei und die darin enthaltenen Empfängerdaten. Die Zustellung erfolgt über die
+        Deutsche Post AG. Die Adresse und die Briefdatei werden für diesen Versandablauf nicht an
+        einen externen KI-Dienst übermittelt.</p>
+      <h3>Speicherdauer und Werbesperrliste</h3>
+      <p>Nicht mehr benötigte Akquisedaten werden entfernt. Unkontaktierte Einträge werden spätestens
+        nach 30 Tagen geprüft, kontaktierte Betriebe ohne Rückmeldung nach 180 Tagen. Die reduzierte
+        Versandhistorie bleibt zur Vermeidung von Mehrfachanschreiben bis zu zwölf Monate gespeichert,
+        soweit erforderlich. Antwort- und Kundendaten bleiben für die Bearbeitung der Kommunikation
+        beziehungsweise des Vertrags und gesetzlicher Pflichten gespeichert. Sperrdaten halte ich
+        nur vor, solange dies zur Beachtung eines Werbewiderspruchs erforderlich ist.</p>
+      <h3>Unternehmensbewertung</h3>
+      <p>Die Software kann öffentlich erkennbare Merkmale einer Unternehmenswebsite für die Auswahl
+        auswerten. Ich prüfe die Auswahl und Versandfreigabe persönlich. Eine ausschließlich
+        automatisierte Entscheidung im Sinne von Art. 22 DSGVO findet für diesen Versandablauf nicht statt.</p>
+      <h3>Ihre Rechte und Beschwerdemöglichkeit</h3>
+      <p>Sie haben unter den gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung,
+        Löschung und Einschränkung sowie gegebenenfalls Datenübertragbarkeit. Sie können sich bei
+        einer Datenschutzaufsichtsbehörde beschweren, etwa bei der Berliner Beauftragten für
+        Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin,
+        <a href="https://www.datenschutz-berlin.de/">datenschutz-berlin.de</a>.</p>
+      <h3>Ihr Widerspruchsrecht gegen Direktwerbung</h3>
+      <p><strong>Sie können der Verarbeitung Ihrer personenbezogenen Daten für Direktwerbung
+        einschließlich damit verbundenen Profilings jederzeit und ohne Begründung widersprechen
+        (Art. 21 Abs. 2 DSGVO).</strong> Schreiben Sie an
+        <a href="mailto:kontakt@komplettwebdesign.de">kontakt@komplettwebdesign.de</a> oder an die oben
+        genannte Postanschrift. Nach dem Widerspruch werden Ihre Daten nicht weiter für Direktwerbung
+        verwendet. Auch Wünsche zu reinen Unternehmensdaten berücksichtige ich.</p>
+      <p>Fassung briefwerbung-2026-11-v1</p>
+    <% } %>
 
     <!-- 15. Aktualität -->
     </section>
     <section>
     <h2>15. Aktualität und Änderungen</h2>
     <%# Datum der letzten inhaltlichen Änderung. Bei jeder Änderung dieser Seite mit anpassen. %>
+    <% if (process.env.KWD_BRIEFWERBUNG_DATENSCHUTZ_VERSION === 'briefwerbung-2026-11-v1') { %>
+    <p>Stand: <time datetime="2026-11-30">30.11.2026</time></p>
+    <% } else { %>
     <p>Stand: <time datetime="2026-10-23">23.10.2026</time></p>
+    <% } %>
     </section>
   </div>
 </main>
