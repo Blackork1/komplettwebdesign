@@ -22,7 +22,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
     path: '/leistungen/website-relaunch',
     primaryKeyword: 'website relaunch berlin',
     parentBreadcrumb: { label: 'Leistungen', href: '/leistungen' },
-    title: 'Website Relaunch Berlin | Website modernisieren',
+    title: 'Website-Relaunch in Berlin – Beratung und Kosten {{price.business}}',
     description: 'Website-Relaunch in Berlin für kleine Unternehmen. Sieh am Beispiel TM Sauber & Mehr, wie sich der Anfrageweg ändert, und besprich deine Website kostenlos.',
     h1: 'Website-Relaunch für Unternehmen in Berlin',
     editorialImage: MARKETING_IMAGES.serviceRelaunch,
@@ -42,7 +42,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
         text: 'Vergleiche, wo Besucher die Reinigungsleistungen finden und wie sie eine Besichtigung anfragen können.'
       }
     },
-    intro: 'Deine bestehende Website wirkt veraltet, ist mobil schwach, bringt zu wenig Anfragen oder passt nicht mehr zu deinem Angebot. Ich plane Website-Relaunches für kleine Unternehmen in Berlin und Brandenburg mit neuer Struktur, sauberer Technik, bewusster SEO-Risiko-Prüfung und klaren Anfragewegen.',
+    intro: 'Im kostenlosen Erstgespräch schauen wir uns deine bestehende Website an. Wir klären, welche Inhalte bleiben, wo Kunden heute stecken bleiben und was der Umbau kosten würde. Für kleinere Relaunches kommt das Business-Paket {{price.business}} infrage.',
     service: {
       name: 'Website Relaunch Berlin',
       serviceType: 'Website-Relaunch und technische Neuaufsetzung',
@@ -206,7 +206,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
     ],
     cta: {
       label: 'Relaunch besprechen',
-      href: '/kontakt?projektart=website-relaunch',
+      href: '/kontakt?projektart=website-relaunch&quelle=relaunch-seite',
       text: 'Beschreibe kurz deine aktuelle Website, was nicht mehr passt und welche Ziele du mit dem Relaunch erreichen möchtest. Danach klären wir Umfang, Risiken und sinnvolle Paketlogik.'
     },
     secondaryCta: {
@@ -215,7 +215,7 @@ export const SEO_LANDING_PAGES = Object.freeze([
     },
     finalCta: {
       label: 'Website-Relaunch anfragen',
-      href: '/kontakt?projektart=website-relaunch',
+      href: '/kontakt?projektart=website-relaunch&quelle=relaunch-seite',
       text: 'Wenn deine Website nicht mehr zu deinem Unternehmen passt, planen wir den Neustart mit Struktur, Technik, Inhalten und realistischen Grenzen.',
       secondaryLabel: 'Pakete ansehen',
       secondaryHref: '/pakete'
@@ -310,11 +310,11 @@ export const SEO_LANDING_PAGES = Object.freeze([
       { label: 'Individuell', href: '/pakete/individuell', text: 'Sonderfunktionen, Migration oder größere Anforderungen' },
       { label: 'Website-Audit', href: '/leistungen/website-audit', text: 'Bestehende Website vor dem Relaunch vertieft prüfen' },
       { label: 'Website-Tester', href: '/website-tester', text: 'Aktuelle Website vor dem Relaunch prüfen' },
-      { label: 'Audit anfragen', href: '/kontakt?projektart=website-audit', text: 'Vertiefte Relaunch-Analyse separat besprechen' },
+      { label: 'Audit anfragen', href: '/kontakt?projektart=website-audit&quelle=relaunch-seite', text: 'Vertiefte Relaunch-Analyse separat besprechen' },
       { label: 'Local SEO Berlin', href: '/leistungen/local-seo', text: 'Lokale Sichtbarkeit beim Relaunch mitplanen' },
       { label: 'Laufende Kosten', href: '/leistungen/laufende-kosten-website', text: 'Hosting, Domain, E-Mail und externe Tools einordnen' },
       { label: 'Website-Wartung', href: '/leistungen/website-wartung', text: 'Support nach dem Livegang separat planen' },
-      { label: 'Kontakt', href: '/kontakt?projektart=website-relaunch', text: 'Relaunch-Aufwand einschätzen lassen' }
+      { label: 'Kontakt', href: '/kontakt?projektart=website-relaunch&quelle=relaunch-seite', text: 'Relaunch-Aufwand einschätzen lassen' }
     ],
     todos: [
       'Nach Livegang prüfen, ob mehr interne Links von Paketdetailseiten auf /leistungen/website-relaunch sinnvoll sind.'

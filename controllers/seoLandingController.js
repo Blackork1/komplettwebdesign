@@ -179,7 +179,7 @@ export function showSeoLandingPage(req, res, next) {
   const ogImage = page.heroImage?.src ? `${baseUrl}${page.heroImage.src}` : undefined;
 
   return res.render('seo_landing/show', {
-    title: page.title,
+    title: page.title.trim(),
     description: page.description,
     canonicalUrl,
     ogImage,

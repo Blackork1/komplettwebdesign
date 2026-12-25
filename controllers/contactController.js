@@ -173,7 +173,7 @@ const KNOWN_FORM_KEYS = new Set([
     "services", "service", "leistungen", "inhalte",
     "currentWebsite", "websiteVorhanden", "bestandswebsite",
     "district", "stadtteil", "bezirk",
-    "utm_source", "utm_medium", "utm_campaign",
+    "utm_source", "utm_medium", "utm_campaign", "entryPage",
     "paket", "umfang", "texterstellung", "bilderstellung", "weitereWuensche",
     "slotId", "token"
 ]);
@@ -696,6 +696,9 @@ function enquiryMessage(query, lng, budgetPlans) {
     return [florist, budgetEnquiry(query, lng, budgetPlans)].filter(Boolean).join('\n');
 }
 
+const RELAUNCH_ENTRY_PATH = '/leistungen/website-relaunch';
+const RELAUNCH_SOURCE = 'relaunch-seite';
+
 function buildContactSafeSearch(query = {}, packageOptions = [], budgetPlans = []) {
     const params = new URLSearchParams();
     const packageInterest = normalizeContactOption("packageInterest", query.paket || query.packageInterest, "", packageOptions);
@@ -703,6 +706,7 @@ function buildContactSafeSearch(query = {}, packageOptions = [], budgetPlans = [
     if (packageInterest) params.set("paket", packageInterest);
     if (projectType) params.set("projektart", projectType);
     if (query.projektart === 'website-2027') params.set('projektart', 'website-2027');
+    if (query.quelle === RELAUNCH_SOURCE) params.set('quelle', RELAUNCH_SOURCE);
     if (validFloristEnquiry(query.floristik)) params.set('floristik', query.floristik);
     const budget = query.quelle === 'budgetplaner' && readBudgetSelection(query, budgetPlans);
     if (budget) {
@@ -1085,7 +1089,9 @@ async function buildContactViewModel(req, res, overrides = {}) {
     const budgetPlans = req.query?.quelle === 'budgetplaner' && req.query.betreuung && req.query.betreuung !== 'keine'
         ? await pricingService.getVisibleMaintenancePlans()
         : [];
-    const safeContactSearch = buildContactSafeSearch(req.query, packageOptions, budgetPlans);
+    const fromRelaunch = req.query?.quelle === RELAUNCH_SOURCE || overrides.formValues?.entryPage === RELAUNCH_ENTRY_PATH;
+    const contactQuery = fromRelaunch ? { ...req.query, quelle: RELAUNCH_SOURCE } : req.query;
+    const safeContactSearch = buildContactSafeSearch(contactQuery, packageOptions, budgetPlans);
     const enquiryPrefill = enquiryMessage(req.query, lng, budgetPlans);
     const localizedFaqs = contactFaqs.map(item => ({
         question: isEn && item.questionEn ? item.questionEn : item.question,
@@ -1131,6 +1137,7 @@ async function buildContactViewModel(req, res, overrides = {}) {
         sitekey: process.env.RECAPTCHA_SITEKEY,
         testerPrefill,
         enquiryMessage: enquiryPrefill,
+        contactEntryPage: fromRelaunch ? RELAUNCH_ENTRY_PATH : null,
         contactFormOptions: buildContactFormOptions(lng, packageOptions),
         quickContactProjectTypeOptions: contactProjectTypePreselects.map(option => localizedOption(option, lng)),
         quickContactProjectTypePreselect: normalizeContactProjectTypePreselect(req.query?.projektart || req.query?.projectType) || "webdesign",
@@ -1560,7 +1567,7 @@ export const processForm = [
                 contactName: normalized.name,
                 contactRequestId: contactRequest?.id ?? null,
                 bookingId: booking ? booking.id : null,
-                pagePath: lng === "en" ? "/en/kontakt" : "/kontakt",
+                pagePath: req.body?.entryPage === RELAUNCH_ENTRY_PATH ? RELAUNCH_ENTRY_PATH : (lng === "en" ? "/en/kontakt" : "/kontakt"),
                 bodyText: summaryRowsToText(adminRows)
             });
             const confirmationId = customerMessageId(conversationId, "bestaetigung");
@@ -1944,7 +1951,7 @@ export async function processWebdesignBerlinForm(req, res) {
             contactName: normalized.name || "",
             contactRequestId: contactRequest?.id ?? null,
             bookingId: booking?.id ?? null,
-            pagePath: lng === "en" ? "/en/webdesign-berlin" : "/webdesign-berlin",
+            pagePath: isContactQuick && bodyData.entryPage === RELAUNCH_ENTRY_PATH ? RELAUNCH_ENTRY_PATH : (lng === "en" ? "/en/webdesign-berlin" : "/webdesign-berlin"),
             bodyText: summaryRowsToText(adminSummaryRows)
         })
         : null;

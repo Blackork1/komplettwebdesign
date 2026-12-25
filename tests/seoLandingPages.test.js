@@ -5,7 +5,10 @@ import test from 'node:test';
 import { SEO_LANDING_PAGES, getSeoLandingPage } from '../data/seoLandingPages.js';
 import { SEO_RECOVERY_REDIRECTS } from '../data/seoIntentRegistry.js';
 import { INDEXABLE_STATIC_ROUTES } from '../helpers/seoPagePolicy.js';
+import { interpolatePricingTokens } from '../util/pricingViewModel.js';
 import seoLandingRoutes from '../routes/seoLandingRoutes.js';
+
+const pricing = { packagePriceMap: { business: { label: 'ab 1.499 €' } } };
 
 const EXPECTED_SLUGS = [
   'website-relaunch-berlin',
@@ -75,7 +78,8 @@ test('seo landing pages have unique primary keyword title h1 and path', () => {
 
 test('seo landing pages include complete metadata content faq internal links and ctas', () => {
   SEO_LANDING_PAGES.forEach((page) => {
-    assert.ok(page.title.length >= 35 && page.title.length <= 65, `${page.slug} title length`);
+    const title = interpolatePricingTokens(page.title, pricing);
+    assert.ok(title.length >= 35 && title.length <= 65, `${page.slug} title length`);
     assert.ok(page.description.length >= 120 && page.description.length <= 160, `${page.slug} description length`);
     assert.ok(page.h1.length >= 20, `${page.slug} h1`);
     assert.ok(page.intro.length >= 120, `${page.slug} intro`);
@@ -136,7 +140,7 @@ test('website relaunch page is available as a distinct seo landing page', () => 
 test('website relaunch phase 10b contains required sections, cautious pricing and safe links', () => {
   const page = getSeoLandingPage('website-relaunch-berlin');
 
-  assert.equal(page.title, 'Website Relaunch Berlin | Website modernisieren');
+  assert.equal(interpolatePricingTokens(page.title, pricing), 'Website-Relaunch in Berlin – Beratung und Kosten ab 1.499 €');
   assert.equal(
     page.description,
     'Website-Relaunch in Berlin für kleine Unternehmen. Sieh am Beispiel TM Sauber & Mehr, wie sich der Anfrageweg ändert, und besprich deine Website kostenlos.'
@@ -181,11 +185,11 @@ test('website relaunch phase 10b contains required sections, cautious pricing an
     '/pakete/individuell',
     '/leistungen/website-audit',
     '/website-tester',
-    '/kontakt?projektart=website-audit',
+    '/kontakt?projektart=website-audit&quelle=relaunch-seite',
     '/leistungen/local-seo',
     '/leistungen/laufende-kosten-website',
     '/leistungen/website-wartung',
-    '/kontakt?projektart=website-relaunch'
+    '/kontakt?projektart=website-relaunch&quelle=relaunch-seite'
   ].forEach((href) => assert.ok(page.internalLinks.some((link) => link.href === href), `${href} missing`));
 
   assert.ok(page.internalLinks.some((link) => link.href === '/leistungen/website-audit'), '/leistungen/website-audit must be linked once the page exists');

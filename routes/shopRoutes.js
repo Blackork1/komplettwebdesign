@@ -1,16 +1,13 @@
 // routes/shopRoutes.js
 import { Router } from 'express';
-import { listPackages, createCheckoutSession, successPage, cancelPage, webhook } from '../controllers/shopController.js';
+import { successPage, cancelPage, webhook } from '../controllers/shopController.js';
 
 const router = Router();
 
 // Seiten
-router.get('/shop', listPackages);
+router.get(['/shop', '/checkout/:id'], (req, res) => res.redirect(301, '/pakete'));
 router.get('/shop/success', successPage);
 router.get('/shop/cancel', cancelPage);
-
-// Checkout: Einfacher GET der direkt weiterleitet
-router.get('/checkout/:id', createCheckoutSession);
 
 // Webhook (RAW! – diese Route wird in index.js mit express.raw() gemountet)
 export function mountWebhook(app) {

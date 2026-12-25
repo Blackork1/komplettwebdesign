@@ -43,6 +43,7 @@
   const noticesHref = '/hinweise-rechtstexte-seo-datenschutz';
   const quickProjectOptions = Array.isArray(quickContactProjectTypeOptions) ? quickContactProjectTypeOptions : [];
   const initialEnquiryMessage = typeof enquiryMessage === 'string' ? enquiryMessage : '';
+  const entryPage = typeof contactEntryPage === 'string' ? contactEntryPage : '';
   const selectedQuickProjectType = quickContactProjectTypePreselect || 'webdesign';
   const quickProjectRequiresWebsite = quickProjectOptions.some((option) => (
     option.value === selectedQuickProjectType && option.requiresWebsiteUrl
@@ -103,7 +104,7 @@
       <button class="contact-choice__more" type="button" data-contact-mode="detailed" aria-controls="contact-detailed-panel" aria-expanded="false"><%= isEn ? 'Detailed project request' : 'Ausführliche Projektanfrage' %> <span aria-hidden="true">↗</span></button>
     </section>
 
-    <section class="contact-panel contact-quick" id="contact-quick-panel" aria-labelledby="contact-quick-title" <%= initialEnquiryMessage ? '' : 'hidden' %>>
+    <section class="contact-panel contact-quick" id="contact-quick-panel" aria-labelledby="contact-quick-title" <%= initialEnquiryMessage || (entryPage && !errorList.length) ? '' : 'hidden' %>>
       <div class="contact-form-shell contact-form-shell--quick">
         <div class="contact-form-intro">
           <h2 id="contact-quick-title"><%= isEn ? 'Get a first assessment' : 'Erste Einschätzung anfragen' %></h2>
@@ -111,6 +112,7 @@
 
         <form id="contactQuickForm" class="contact-form" action="<%= isEn ? '/en/kontakt/kurzanfrage' : '/kontakt/kurzanfrage' %>" method="POST" data-recaptcha="v3" data-recaptcha-action="contact_quick" data-form-variant="quick" data-event="contact_form_view">
           <input type="hidden" name="token">
+          <% if (entryPage) { %><input type="hidden" name="entryPage" value="<%= entryPage %>"><% } %>
           <input type="hidden" name="source" value="contact-quick">
           <input type="hidden" name="locale" value="<%= isEn ? 'en' : 'de' %>">
           <input type="hidden" name="startedAt" value="<%= Date.now() %>">
@@ -175,6 +177,7 @@
         </div>
 
         <form id="kontaktForm" class="contact-form contact-form--detailed" action="<%= contactAction || contactBase %>" method="POST" data-form-variant="detailed" data-event="contact_form_view" data-form-has-errors="<%= errorList.length ? 'true' : 'false' %>">
+          <% if (entryPage) { %><input type="hidden" name="entryPage" value="<%= entryPage %>"><% } %>
           <input type="hidden" name="token">
           <input type="hidden" name="locale" value="<%= isEn ? 'en' : 'de' %>">
           <input type="hidden" name="startedAt" value="<%= Date.now() %>">
