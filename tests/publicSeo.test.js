@@ -59,3 +59,18 @@ test('utility pages and untranslated districts emit noindex including static dem
     assert.match(headers['X-Robots-Tag'] || '', /noindex/, path);
   }
 });
+
+test('alte Shop- und Kaufadressen führen in einem Schritt zur Paketübersicht', async () => {
+  const { publicSeoMiddleware } = await import('../middleware/publicSeo.js');
+  for (const originalUrl of ['/shop', '/SHOP/', '/shop/?alt=1', '/checkout/1', '/checkout/5/?billing=once']) {
+    for (const method of ['GET', 'HEAD']) {
+      const res = { redirect: (status, target) => assert.deepEqual([status, target], [301, '/pakete']) };
+      publicSeoMiddleware({ method, originalUrl }, res, () => assert.fail(originalUrl));
+    }
+  }
+  for (const originalUrl of ['/shop/cancel', '/shop/success?session_id=test', '/pakete']) {
+    let continued = false;
+    publicSeoMiddleware({ method: 'GET', originalUrl }, {}, () => { continued = true; });
+    assert.ok(continued, originalUrl);
+  }
+});

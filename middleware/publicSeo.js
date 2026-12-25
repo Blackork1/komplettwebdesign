@@ -42,6 +42,9 @@ export function publicSeoMiddleware(req, res, next) {
   const query = queryIndex < 0 ? '' : raw.slice(queryIndex);
   const normalized = canonicalPublicPath(path);
   if (shouldNoindexPublicPath(normalized)) res.setHeader('X-Robots-Tag', 'noindex, follow');
-  if (['GET', 'HEAD'].includes(req.method) && normalized !== path) return res.redirect(301, `${normalized}${query}`);
+  if (['GET', 'HEAD'].includes(req.method)) {
+    if (normalized === '/shop' || /^\/checkout\/[^/]+$/.test(normalized)) return res.redirect(301, '/pakete');
+    if (normalized !== path) return res.redirect(301, `${normalized}${query}`);
+  }
   return next();
 }

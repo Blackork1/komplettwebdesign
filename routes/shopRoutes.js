@@ -5,7 +5,6 @@ import { successPage, cancelPage, webhook } from '../controllers/shopController.
 const router = Router();
 
 // Seiten
-router.get(['/shop', '/checkout/:id'], (req, res) => res.redirect(301, '/pakete'));
 router.get('/shop/success', successPage);
 router.get('/shop/cancel', cancelPage);
 
