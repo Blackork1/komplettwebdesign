@@ -1,4 +1,5 @@
 import { getSeoLandingPage } from '../data/seoLandingPages.js';
+import { INDEXABLE_STATIC_ROUTES } from '../helpers/seoPagePolicy.js';
 import { withServiceHeroImage } from '../data/serviceHeroImages.js';
 import { interpolatePricingTokens } from '../util/pricingViewModel.js';
 
@@ -104,6 +105,7 @@ function buildStructuredData(page, baseUrl, canonicalUrl) {
       '@type': 'WebPage',
       name: page.h1,
       headline: page.h1,
+      ...(page.lastModified ? { dateModified: page.lastModified } : {}),
       description: page.description,
       url: canonicalUrl,
       inLanguage: 'de-DE',
@@ -173,6 +175,7 @@ export function showSeoLandingPage(req, res, next) {
   if (!rawPage) return next();
   const page = withServiceHeroImage(interpolatePricingTokens(rawPage, res.locals.packagePricing || {}, { lng: 'de' }));
 
+  page.lastModified = INDEXABLE_STATIC_ROUTES.find(route => route.path === page.path)?.lastmod;
   const baseUrl = baseUrlFrom(res);
   const canonicalUrl = `${baseUrl}${page.path}`;
   const breadcrumbs = buildBreadcrumbs(page, baseUrl);

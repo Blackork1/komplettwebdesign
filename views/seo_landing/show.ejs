@@ -164,7 +164,7 @@
       </div>
     </section>
     <% if (page.path.startsWith('/leistungen/')) { %>
-    <%- include('../partials/autor-stand', { stand: '2026-11-28' }) %>
+    <%- include('../partials/autor-stand', { stand: page.lastModified }) %>
     <% } %>
   </article>
 </main>

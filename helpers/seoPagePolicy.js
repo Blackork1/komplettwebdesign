@@ -27,7 +27,7 @@ export const INDEXABLE_STATIC_ROUTES = [
   { path: '/hinweise-rechtstexte-seo-datenschutz', changefreq: 'yearly', priority: 0.2 },
   { path: '/impressum', changefreq: 'yearly', priority: 0.2 },
   { path: '/leistungen', changefreq: 'monthly', priority: 0.8 },
-  { path: '/leistungen/website-relaunch', lastmod: '2026-11-28', changefreq: 'monthly', priority: 0.9 },
+  { path: '/leistungen/website-relaunch', lastmod: '2026-12-25', changefreq: 'monthly', priority: 0.9 },
   { path: '/leistungen/website-audit', lastmod: '2026-11-28', changefreq: 'monthly', priority: 0.82 },
   { path: '/leistungen/landingpage-erstellen-lassen', lastmod: '2026-11-28', changefreq: 'monthly', priority: 0.85 },
   { path: '/webdesign-berlin/kosten-preise-pakete', lastmod: '2026-11-28', changefreq: 'monthly', priority: 0.9 },
