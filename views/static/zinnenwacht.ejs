@@ -1,0 +1,113 @@
+<%
+  const help = page === 'support';
+  const heading = help ? copy.title : copy.privacy;
+  const intro = help ? copy.description : copy.privacyIntro;
+%><!doctype html>
+<html lang="<%= language %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Zinnenwacht · <%= help ? copy.help : copy.privacy %></title>
+  <meta name="description" content="<%= intro %>">
+  <link rel="canonical" href="<%= origin + current %>">
+  <% for (const alt of alternatives) { %>
+  <link rel="alternate" hreflang="<%= alt.code %>" href="<%= origin + alt.path %>">
+  <% } %>
+  <link rel="alternate" hreflang="x-default" href="<%= origin + alternatives.find(a => a.code === 'en').path %>">
+  <link rel="icon" type="image/webp" href="<%= asset('images/zinnenwacht-wappen.webp') %>">
+  <link rel="stylesheet" href="<%= cssAsset('zinnenwacht.css') %>">
+</head>
+<body>
+  <a class="zw-skip" href="#main"><%= copy.skip %></a>
+  <header class="zw-header">
+    <div class="zw-width zw-nav">
+      <a class="zw-brand" href="<%= supportPath %>">
+        <img src="<%= asset('images/zinnenwacht-wappen.webp') %>" alt="" width="44" height="44" fetchpriority="high">
+        Zinnenwacht
+      </a>
+      <nav class="zw-tabs" aria-label="Zinnenwacht">
+        <a href="<%= supportPath %>" <% if (help) { %>aria-current="page"<% } %>><%= copy.help %></a>
+        <a href="<%= privacyPath %>" <% if (!help) { %>aria-current="page"<% } %>><%= copy.privacy %></a>
+      </nav>
+      <details class="zw-picker">
+        <summary aria-label="<%= copy.language %> · <%= copy.name %>">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+          <span><%= copy.name %></span><b><%= language.toUpperCase() %></b>
+        </summary>
+        <nav aria-label="<%= copy.language %>">
+          <% for (const alt of alternatives) { %>
+          <a lang="<%= alt.code %>" hreflang="<%= alt.code %>" href="<%= alt.path %>" <% if (language === alt.code) { %>aria-current="page"<% } %>><%= alt.label %></a>
+          <% } %>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="zw-hero">
+      <div class="zw-width">
+        <img src="<%= asset('images/zinnenwacht-burgwache.webp') %>" width="800" height="450" alt="" loading="eager">
+        <div class="zw-intro">
+          <p class="zw-eyebrow"><%= help ? 'iPhone & iPad' : copy.date %></p>
+          <h1><%= heading %></h1>
+          <p><%= intro %></p>
+          <% if (help) { %><a class="zw-reach" href="#contact"><%= copy.emailTitle %> ↓</a><% } %>
+        </div>
+      </div>
+    </section>
+    <div class="zw-width zw-grid">
+      <% if (help) { %>
+      <section class="zw-questions">
+        <h2><%= copy.questions %></h2>
+        <% for (const [question, answer] of copy.answers) { %>
+        <details>
+          <summary><%= question %></summary>
+          <p><%= answer %></p>
+        </details>
+        <% } %>
+      </section>
+      <aside class="zw-contact" id="contact">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        <h2><%= copy.emailTitle %></h2>
+        <a class="zw-email" href="mailto:<%= email %>"><%= email.split("@")[0] %>@<wbr><%= email.split("@")[1] %></a>
+        <p><%= copy.contactHelp %></p>
+        <a class="zw-ext" href="https://reportaproblem.apple.com/"><%= copy.refund %></a>
+      </aside>
+      <% } else { %>
+      <article class="zw-policy">
+        <section id="contact">
+          <h2><%= copy.controller %></h2>
+          <address>Komplett Webdesign · Sören Blocksdorf<br>Möllendorffstraße 26, 10367 Berlin, Deutschland<br>
+            <a class="zw-email" href="mailto:<%= email %>"><%= email.split("@")[0] %>@<wbr><%= email.split("@")[1] %></a>
+          </address>
+        </section>
+        <% for (const section of copy.sections) { %>
+        <section id="<%= section.id %>">
+          <h2><%= section.title %></h2>
+          <% for (const text of section.body) { %><p><%= text %></p><% } %>
+          <% if (section.id === 'cloud') { %>
+          <a class="zw-ext" href="https://www.apple.com/legal/privacy/"><%= copy.apple %></a>
+          <% } else if (section.id === 'rights') { %>
+          <a class="zw-ext" href="https://www.datenschutz-berlin.de/buergerinnen-und-buerger/beschwerde/"><%= copy.authority %></a>
+          <% } %>
+        </section>
+        <% } %>
+      </article>
+      <nav class="zw-toc" aria-label="<%= copy.contents %>">
+        <h2><%= copy.contents %></h2>
+        <a href="#contact"><%= copy.controller %></a>
+        <% for (const section of copy.sections) { %>
+        <a href="#<%= section.id %>"><%= section.title %></a>
+        <% } %>
+      </nav>
+      <% } %>
+    </div>
+  </main>
+  <footer class="zw-width">
+    <span>© 2026 Komplett Webdesign</span>
+    <a href="<%= supportPath %>"><%= copy.help %></a>
+    <a href="<%= privacyPath %>"><%= copy.privacy %></a>
+    <a href="/impressum" hreflang="de"><%= copy.legal %></a>
+  </footer>
+</body>
+</html>

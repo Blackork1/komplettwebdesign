@@ -441,6 +441,13 @@
       "href": "/website-tester.min.css?v=033bc1a6fcf5",
       "hash": "033bc1a6fcf5",
       "bytes": 18865
+    },
+    "zinnenwacht.css": {
+      "source": "zinnenwacht.css",
+      "output": "zinnenwacht.min.css",
+      "href": "/zinnenwacht.min.css?v=d9de3517f310",
+      "hash": "d9de3517f310",
+      "bytes": 6507
     }
   }
 }

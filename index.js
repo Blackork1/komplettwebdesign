@@ -4,6 +4,7 @@ import pricingService from './services/pricingService.js';
 import { contentImage } from './helpers/contentImage.js';
 import { buildOrganizationSchema, buildPersonSchema } from './helpers/entitySchema.js';
 import { SITE_FACTS } from './helpers/siteFacts.js';
+import zinnenwachtRoutes from './routes/zinnenwacht.js';
 import { publicSeoMiddleware, shouldNoindexPublicPath, canonicalPublicPath, isLocalRequestPath } from './middleware/publicSeo.js';
 import { webcrypto } from 'crypto';
 if (!global.crypto) {
@@ -290,6 +291,7 @@ if (isProd) {
 app.use(publicSeoMiddleware);
 
 app.use(compression());
+app.use('/zinnenwacht', zinnenwachtRoutes);
 
 
 app.use((req, res, next) => {

@@ -1,0 +1,644 @@
+{
+  "de": {
+    "name": "Deutsch",
+    "help": "Hilfe",
+    "privacy": "Datenschutz",
+    "title": "Wie können wir helfen?",
+    "description": "Tipps zum Spiel, zu Käufen und zum Gerätewechsel.",
+    "privacyIntro": "So speichert Zinnenwacht deinen Fortschritt und deine Käufe auf dem Gerät und in iCloud.",
+    "questions": "Häufige Fragen",
+    "emailTitle": "Schreib uns",
+    "contactHelp": "Nenne bitte Gerät, iOS-Version, Spielversion und kurz die Schritte bis zum Fehler. Bei Kaufproblemen helfen Produktname und ungefähre Uhrzeit. Schicke keine Passwörter, Kontodaten oder vollständigen Zahlungsbelege.",
+    "refund": "Käufe und Erstattungen bei Apple",
+    "legal": "Impressum",
+    "language": "Sprache",
+    "controller": "Verantwortlicher",
+    "apple": "Datenschutz bei Apple",
+    "authority": "Datenschutzaufsicht Berlin",
+    "skip": "Zum Inhalt",
+    "date": "Stand 26. Dezember 2026",
+    "contents": "Inhalt",
+    "answers": [
+      [
+        "Wie starte ich die erste Partie?",
+        "Wähle die Karte Dorfrand auf Einfach und tippe auf „Spielen“. Ziehe den Steinschleuderer aus der Leiste neben den Weg. Mit „Welle starten“ kommen die ersten Gegner. In den Einstellungen kannst du die Einführung wiederholen."
+      ],
+      [
+        "Wie bekomme ich neue Karten und Türme?",
+        "Ein Sieg auf Einfach öffnet die nächste Karte. Sterne schalten Turmangebote frei. In der Rüstkammer gibst du erspielte Münzen für neue Türme und Ausbildungsränge aus. Gold gilt nur in einer Partie."
+      ],
+      [
+        "Wo ist mein Spielstand?",
+        "Zinnenwacht speichert die laufende Partie und den Fortschritt auf diesem Gerät. Im Hauptmenü kannst du eine unterbrochene Partie fortsetzen. Mit iCloud synchronisiert die App Kampagnenfortschritt, Münzen, Türme, Ausbildungsränge und übrige Punkte. Die laufende Partie bleibt auf diesem Gerät."
+      ],
+      [
+        "Was passiert beim Gerätewechsel?",
+        "Öffne den Shop auf dem bisherigen Gerät online und tippe auf „Neu laden“. Nutze auf beiden Geräten dasselbe iCloud-Konto für den Fortschritt und die übrigen Punkte sowie denselben Account für „Medien & Käufe“ für die dauerhaften Freischaltungen. Prüfe den neuen Stand, bevor du die App auf dem bisherigen Gerät löschst. Die laufende Partie bleibt dort."
+      ],
+      [
+        "Ein Kauf fehlt. Was kann ich tun?",
+        "Lösche die App nicht. Prüfe mit einer Internetverbindung den Kaufstatus bei Apple und öffne das Spiel erneut. Für die beiden dauerhaften Käufe tippe im Shop auf „Käufe wiederherstellen“ und nutze denselben Apple Account. Für deine restlichen Punkte benötigst du dasselbe iCloud-Konto. Tippe auf „Neu laden“. Bitte kaufe ein ausstehendes Paket nicht erneut. Bitte kontaktiere uns, falls ein bestätigter Kauf weiterhin fehlt."
+      ],
+      [
+        "Wie setze ich Upgrade-Punkte ein?",
+        "Wähle in der Rüstkammer einen freigeschalteten Turm unter Rang 3. Tippe auf „Shop“ und „1 Punkt einsetzen“. Ein Punkt erhöht seine Ausbildung um einen Rang. Gekaufte Punkte verfallen nicht. Zum Kaufen und Einsetzen brauchst du iCloud und eine Internetverbindung."
+      ],
+      [
+        "Was ändern die Käufe?",
+        "„Alle Karten“ öffnet die 70 Kampagnenkarten auf Einfach. Für die höheren Schwierigkeiten brauchst du weiter Sterne. „Alle Türme“ schaltet die 23 Basistürme frei. Ausbildungsränge sind separat. Du kannst alles auch erspielen."
+      ],
+      [
+        "Wie wechsle ich die Sprache?",
+        "Öffne im Hauptmenü die Einstellungen und wähle die Sprache. Das Spiel lädt mit deinem bisherigen Fortschritt neu. Mit „System“ verwendest du die Gerätesprache."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "game",
+        "title": "Dein Spielstand",
+        "body": [
+          "Du kannst offline und ohne Spielkonto spielen. Die App speichert deinen Fortschritt auf dem Gerät. Wenn iCloud verfügbar ist, gleicht sie Sterne, Rekorde, Münzen, Türme und Ausbildung mit deinem privaten iCloud-Speicher ab. Die laufende Partie und die Geräteeinstellungen bleiben lokal."
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Freiwillige Käufe",
+        "body": [
+          "Apple wickelt Käufe und Zahlungen ab. Die App prüft die Freischaltungen über den App Store. Für Upgrade-Punkte speichert sie Transaktionsnummern, eine zufällige Zuordnung zum Spielprofil, Guthaben und Ränge in deiner privaten iCloud-Datenbank. So zählt ein Kauf nur einmal. Zum Kaufen und Einsetzen der Punkte brauchst du iCloud und Internet. Der Entwickler erhält keine Zahlungsdaten."
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "Was wird übertragen?",
+        "body": [
+          "CloudKit verschlüsselt die Profildaten auf dem Gerät vor der Übertragung an Apple. Die App merkt sich lokal eine kontobezogene Kennung, um bei einem Kontowechsel keine Spielstände zu vermischen. Sie sendet dem Entwickler keine Spielstände oder Nutzungsprofile. Es gibt keine Werbung und kein Tracking.",
+          "Für Sicherungskopien und Diagnosedaten, die du über die Systemeinstellungen von Apple verwaltest, gelten die Einstellungen und Datenschutzinformationen von Apple."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Speicherdauer und Löschung",
+        "body": [
+          "Wenn du die App löschst, gehen lokale und noch nicht synchronisierte Daten verloren. Mit demselben iCloud-Konto erhältst du den zuletzt abgeglichenen Stand und die übrigen Punkte zurück. Die iCloud-Daten bleiben bis zum Löschen gespeichert. Löschst du sie in den iCloud-Einstellungen, können auch Punkte verloren gehen. Dauerhafte Freischaltungen kannst du im Shop mit demselben App-Store-Konto wiederherstellen."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Support per E-Mail",
+        "body": [
+          "Wenn du uns schreibst, verwenden wir deine E-Mail-Adresse, den Inhalt deiner Nachricht und freiwillige Anhänge zur Bearbeitung. Unser E-Mail-Dienst verarbeitet die Nachricht für die Zustellung. Wir bewahren den Vorgang bis zur Klärung und für nötige Rückfragen auf. Danach löschen wir ihn, soweit keine gesetzlichen Aufbewahrungspflichten bestehen. Ohne Kontaktadresse können wir dir nicht antworten."
+        ]
+      },
+      {
+        "id": "web",
+        "title": "Diese Website",
+        "body": [
+          "Diese Hilfeseiten werden bei IONOS gehostet. Um sie auszuliefern und Störungen abzuwehren, werden technisch notwendige Verbindungsdaten wie IP-Adresse, Zeitpunkt, angeforderte Seite und Browserangaben verarbeitet. Sie werden nur so lange benötigt, wie es für Betrieb und Sicherheit erforderlich ist. Diese Seiten setzen keine eigenen Cookies und laden keine Analyse- oder Werbeskripte. Links zu Apple öffnen deren Angebote erst, wenn du sie aufrufst."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Rechtsgrundlagen und deine Rechte",
+        "body": [
+          "Für Spielbetrieb, Kaufabwicklung und vertragliche Hilfe gilt Art. 6 Abs. 1 lit. b DSGVO. Aufbewahrungspflichten beruhen auf lit. c. Die sichere Bereitstellung und die Beantwortung allgemeiner Anfragen liegen in unserem berechtigten Interesse nach lit. f. Apple verarbeitet in seinen Diensten Daten nach eigenen Datenschutzhinweisen. Dort findest du auch Angaben zur internationalen Verarbeitung.",
+          "Du kannst iCloud in den Geräteeinstellungen verwalten. Für Auskunft, Berichtigung, Löschung, Einschränkung oder Datenübertragbarkeit kannst du dich per E-Mail an uns wenden. Du kannst einer Verarbeitung aufgrund berechtigter Interessen aus Gründen deiner besonderen Situation widersprechen und erteilte Einwilligungen für die Zukunft widerrufen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa in Berlin."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "name": "English",
+    "help": "Help",
+    "privacy": "Privacy",
+    "title": "How can we help?",
+    "description": "Find answers about playing, purchases and moving to a new device.",
+    "privacyIntro": "How Zinnenwacht stores your progress and purchases on your device and in iCloud.",
+    "questions": "Frequently asked questions",
+    "emailTitle": "Contact support",
+    "contactHelp": "Include your device model, system and game versions, map and steps to reproduce the issue. Never send passwords or payment details.",
+    "refund": "Apple purchases and refunds",
+    "legal": "Legal notice",
+    "language": "Language",
+    "controller": "Data controller",
+    "apple": "Apple privacy policy",
+    "authority": "Berlin data protection authority",
+    "skip": "Skip to content",
+    "date": "Updated 26 December 2026",
+    "contents": "Contents",
+    "answers": [
+      [
+        "How do I start?",
+        "On the first map, choose Easy and tap Play. Drag the Slinger from the bottom bar to open ground beside the road. Tap Start wave. Replay the tutorial in Settings."
+      ],
+      [
+        "How do I unlock maps and towers?",
+        "Win on Easy to open the next map. Earn stars to access new offers. Spend coins in the Armory to unlock and train towers. Gold only lasts for one game."
+      ],
+      [
+        "Where is my progress saved?",
+        "Play offline without a game account. Your progress is saved on this device. When iCloud is available, the game syncs stars, records, coins, towers and training with your private iCloud storage. The current battle and device settings stay on this device."
+      ],
+      [
+        "How do I move to another device?",
+        "Go online on your old device and tap Reload in the shop. On both devices, use the same iCloud account for progress and remaining points and the same Media & Purchases account for permanent unlocks. Check the new device before deleting the app on the old one. Your current battle stays on the original device."
+      ],
+      [
+        "A purchase is missing. What should I do?",
+        "Keep the app installed. Check your purchase with Apple while online, then reopen the game. Use Restore purchases in the shop with the same Apple Account for the two permanent unlocks. Open the shop online with the same iCloud account and reload to check your balance. Never repeat a pending purchase."
+      ],
+      [
+        "How do I use upgrade points?",
+        "In the Armory select an unlocked tower below training rank 3. Open Shop and tap Use 1 point. One point adds one training rank, up to rank 3. Buying and using points requires iCloud and an internet connection."
+      ],
+      [
+        "What can I buy?",
+        "All maps unlocks 70 maps on Easy. Earn stars for higher difficulties. All towers unlocks 23 base towers. Training is separate. You can earn everything by playing."
+      ],
+      [
+        "How can I change the language?",
+        "Open Settings from the main menu and choose Language. The game reloads with your saved progress. Select System to follow your device language."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "game",
+        "title": "Your saved game",
+        "body": [
+          "Play offline without a game account. Your progress is saved on this device. When iCloud is available, the game syncs stars, records, coins, towers and training with your private iCloud storage. The current battle and device settings stay on this device."
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Optional purchases",
+        "body": [
+          "Apple processes purchases and payments. The app checks unlocks with the App Store. For upgrade points it saves transaction IDs, a random game profile identifier, your balance and ranks in your private iCloud database. Each purchase is credited once. Buying and using points requires iCloud and internet access. The developer receives no payment details."
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "What is shared?",
+        "body": [
+          "CloudKit encrypts profile data on the device before sending it to Apple. A local account identifier keeps saves separate when you switch accounts. The game sends no saves or usage profiles to the developer. There are no ads or tracking.",
+          "Apple’s settings and privacy information apply to backups and diagnostic data you manage in your device settings."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Storage and deletion",
+        "body": [
+          "Deleting the app removes local and unsynced data. Use the same iCloud account to recover your last synced progress and remaining points. iCloud data stays until deleted. Deleting it in iCloud settings can also erase points. Restore permanent unlocks in the shop with the same App Store account."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Email support",
+        "body": [
+          "If you write to us, we use your email address, your message and any attachments you choose to send to respond to you. Our email provider processes the message for delivery. We keep it until the issue and any necessary follow-up are resolved, then delete it unless legal retention duties apply. We need a contact address to reply."
+        ]
+      },
+      {
+        "id": "web",
+        "title": "This website",
+        "body": [
+          "IONOS hosts these help pages. Delivering and protecting them requires technical data such as your IP address, time of access, requested page and browser information. Such data is needed only for as long as required for operation and security. These pages set no cookies of their own and load no analytics or advertising scripts. Apple links connect to Apple when you follow them."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Legal bases and your rights",
+        "body": [
+          "Game operation, purchases and contractual support rely on Article 6(1)(b) GDPR. Legal retention obligations fall under point (c). Providing a secure site and answering general questions serve our legitimate interests under point (f). Apple’s own privacy information applies to its services and explains international processing.",
+          "You can manage iCloud in your device settings. Email us to request access, correction, erasure, restriction or portability of your data. You can object to processing based on legitimate interests for reasons relating to your situation and withdraw consent at any time for the future. You may complain to a data protection authority, for example in Berlin."
+        ]
+      }
+    ]
+  },
+  "uk": {
+    "name": "Українська",
+    "help": "Допомога",
+    "privacy": "Конфіденційність",
+    "title": "Чим можемо допомогти?",
+    "description": "Поради щодо гри, покупок і переходу на інший пристрій.",
+    "privacyIntro": "Як Zinnenwacht зберігає прогрес і покупки на пристрої та в iCloud.",
+    "questions": "Часті запитання",
+    "emailTitle": "Напиши нам",
+    "contactHelp": "Зазнач модель пристрою, версії системи та гри, мапу й кроки для відтворення проблеми. Не надсилай паролів чи платіжних даних.",
+    "refund": "Покупки та повернення коштів в Apple",
+    "legal": "Відомості про видавця",
+    "language": "Мова",
+    "controller": "Володілець даних",
+    "apple": "Політика конфіденційності Apple",
+    "authority": "Берлінський орган із захисту даних",
+    "skip": "До змісту",
+    "date": "Оновлено 26 грудня 2026 року",
+    "contents": "Зміст",
+    "answers": [
+      [
+        "Як почати гру?",
+        "Вибери першу мапу на рівні «Легко» й торкнися «Грати». Перетягни пращника з нижньої панелі на вільну ділянку біля дороги. Натисни «Почати хвилю». Вступ можна повторити в налаштуваннях."
+      ],
+      [
+        "Як відкривати мапи й вежі?",
+        "Перемога на рівні «Легко» відкриває наступну мапу. Зірки дають доступ до нових пропозицій. В арсеналі витрачай монети на вежі та їхнє навчання. Золото діє протягом однієї гри."
+      ],
+      [
+        "Де зберігається прогрес?",
+        "Можна грати офлайн без ігрового облікового запису. Прогрес зберігається на пристрої. Якщо доступний iCloud, гра синхронізує зірки, рекорди, монети, вежі та навчання з твоїм приватним сховищем iCloud. Поточна битва й налаштування залишаються на пристрої."
+      ],
+      [
+        "Як перенести прогрес на інший пристрій?",
+        "Під’єднай попередній пристрій до інтернету й онови дані в крамниці. На обох пристроях використовуй той самий обліковий запис iCloud для прогресу й залишку балів та той самий обліковий запис для медіавмісту й покупок для постійних розблокувань. Перевір прогрес на новому пристрої, перш ніж видаляти гру зі старого. Поточна битва залишається на попередньому пристрої."
+      ],
+      [
+        "Покупка не з’явилася. Що робити?",
+        "Не видаляй гру. Перевір стан покупки в Apple через інтернет і знову відкрий гру. Для двох постійних розблокувань натисни «Відновити покупки» в крамниці через той самий обліковий запис Apple. Відкрий крамницю онлайн із тим самим обліковим записом iCloud та онови баланс. Не повторюй покупку, яка ще обробляється."
+      ],
+      [
+        "Як витратити бали покращення?",
+        "В арсеналі вибери відкриту вежу з рангом навчання нижче 3. Відкрий крамницю і торкнися «Витратити 1 бал». Один бал додає один ранг навчання до рангу 3 включно. Для купівлі та використання балів потрібні iCloud та інтернет."
+      ],
+      [
+        "Що можна придбати?",
+        "«Усі мапи» відкриває 70 мап на рівні «Легко». Для вищих рівнів потрібні зірки. «Усі вежі» відкриває 23 базові вежі без навчання. Усе це доступно й за гру."
+      ],
+      [
+        "Як змінити мову?",
+        "Відкрий налаштування в головному меню й вибери «Мова». Гра перезапуститься зі збереженим прогресом. Вибери «Система», щоб користуватися мовою пристрою."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "game",
+        "title": "Збережена гра",
+        "body": [
+          "Можна грати офлайн без ігрового облікового запису. Прогрес зберігається на пристрої. Якщо доступний iCloud, гра синхронізує зірки, рекорди, монети, вежі та навчання з твоїм приватним сховищем iCloud. Поточна битва й налаштування залишаються на пристрої."
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Додаткові покупки",
+        "body": [
+          "Apple обробляє покупки й платежі. Гра перевіряє розблокування через App Store. Для балів покращення вона зберігає номери транзакцій, випадковий ідентифікатор ігрового профілю, баланс і ранги у твоїй приватній базі даних iCloud. Кожна покупка зараховується один раз. Для купівлі та використання балів потрібні iCloud та інтернет. Розробник не отримує платіжних даних."
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "Які дані передаються?",
+        "body": [
+          "CloudKit шифрує дані профілю на пристрої перед передаванням до Apple. Локальний ідентифікатор запобігає змішуванню збережень під час зміни облікового запису. Гра не надсилає розробнику збереження чи профілі використання. Реклами й відстеження немає.",
+          "До резервних копій і діагностичних даних, якими ти керуєш у системних налаштуваннях, застосовуються налаштування та правила конфіденційності Apple."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Зберігання та видалення",
+        "body": [
+          "Видалення гри стирає локальні та несинхронізовані дані. Той самий обліковий запис iCloud поверне останній синхронізований прогрес і залишок балів. Дані в iCloud зберігаються до видалення. Якщо видалити їх у налаштуваннях iCloud, можна втратити й бали. Постійні розблокування можна відновити в крамниці через той самий обліковий запис App Store."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Підтримка електронною поштою",
+        "body": [
+          "Якщо ти нам пишеш, для відповіді ми використовуємо адресу електронної пошти, текст повідомлення та вкладення, які ти вирішиш надіслати. Поштовий сервіс обробляє лист для доставки. Ми зберігаємо листування до розв’язання питання та необхідних уточнень, а потім видаляємо, якщо закон не зобов’язує зберігати його довше. Для відповіді потрібна контактна адреса."
+        ]
+      },
+      {
+        "id": "web",
+        "title": "Цей сайт",
+        "body": [
+          "Ці сторінки розміщені на хостингу IONOS. Для їх показу й захисту обробляються технічні дані, зокрема IP-адреса, час запиту, сторінка та дані браузера. Вони потрібні лише протягом часу, необхідного для роботи та безпеки сайту. Ці сторінки не встановлюють власних файлів cookie й не завантажують аналітичних або рекламних скриптів. З’єднання з Apple відбувається лише після переходу за посиланням."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Правові підстави та твої права",
+        "body": [
+          "Для роботи гри, покупок і підтримки за договором застосовується стаття 6(1)(b) GDPR. Законні обов’язки зі зберігання даних регулює пункт (c). Захист сайту й відповіді на загальні запити належать до наших законних інтересів за пунктом (f). Політика Apple описує обробку даних у її сервісах, зокрема в інших країнах.",
+          "Керувати iCloud можна в налаштуваннях пристрою. Напиши нам, щоб отримати доступ до даних, виправити чи видалити їх, обмежити обробку або перенести дані. З огляду на особисті обставини можна заперечити проти обробки на підставі законних інтересів і відкликати згоду на майбутнє. Також можна подати скаргу до органу із захисту даних, наприклад у Берліні."
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "name": "Français",
+    "help": "Aide",
+    "privacy": "Confidentialité",
+    "title": "Besoin d’aide ?",
+    "description": "Des réponses sur le jeu, les achats et le changement d’appareil.",
+    "privacyIntro": "Comment Zinnenwacht conserve ta progression et tes achats sur ton appareil et dans iCloud.",
+    "questions": "Questions fréquentes",
+    "emailTitle": "Nous contacter",
+    "contactHelp": "Indique ton appareil, les versions du système et du jeu, la carte et les étapes pour reproduire le problème. N’envoie jamais de mot de passe ni de données de paiement.",
+    "refund": "Achats et remboursements Apple",
+    "legal": "Mentions légales",
+    "language": "Langue",
+    "controller": "Responsable du traitement",
+    "apple": "Confidentialité chez Apple",
+    "authority": "Autorité berlinoise de protection des données",
+    "skip": "Aller au contenu",
+    "date": "Mise à jour le 26 décembre 2026",
+    "contents": "Sommaire",
+    "answers": [
+      [
+        "Comment démarrer ?",
+        "Choisis la première carte en mode facile et touche « Jouer ». Fais glisser le frondeur depuis la barre du bas à côté du chemin. Touche « Lancer la vague ». Tu peux revoir le tutoriel dans les réglages."
+      ],
+      [
+        "Comment débloquer les cartes et les tours ?",
+        "Gagne en mode facile pour accéder à la carte suivante. Les étoiles donnent accès à de nouvelles offres. Dans l’armurerie, dépense tes pièces pour débloquer et former des tours. L’or dure une partie."
+      ],
+      [
+        "Où est enregistrée ma progression ?",
+        "Tu peux jouer hors ligne sans compte de jeu. Ta progression est enregistrée sur cet appareil. Si iCloud est disponible, le jeu synchronise les étoiles, records, pièces, tours et formations avec ton espace iCloud privé. La partie en cours et les réglages restent sur l’appareil."
+      ],
+      [
+        "Comment changer d’appareil ?",
+        "Connecte ton ancien appareil à Internet et actualise la boutique. Utilise sur les deux appareils le même compte iCloud pour ta progression et tes points restants, et le même compte « Contenu multimédia et achats » pour les déblocages permanents. Vérifie le nouvel appareil avant de supprimer l’app de l’ancien. La partie en cours reste sur l’appareil d’origine."
+      ],
+      [
+        "Que faire si un achat manque ?",
+        "Ne supprime pas l’app. Vérifie ton achat en ligne auprès d’Apple et rouvre le jeu. Pour les deux déblocages permanents, touche « Restaurer les achats » dans la boutique avec le même compte Apple. Ouvre la boutique en ligne avec le même compte iCloud et recharge le solde. Ne répète pas un achat en attente."
+      ],
+      [
+        "Comment utiliser les points d’amélioration ?",
+        "Dans l’armurerie, choisis une tour débloquée sous le rang 3. Ouvre la boutique et touche « Utiliser 1 point ». Un point ajoute un rang de formation, jusqu’au rang 3. L’achat et l’utilisation de points nécessitent iCloud et une connexion Internet."
+      ],
+      [
+        "Que puis-je acheter ?",
+        "« Toutes les cartes » ouvre 70 cartes en mode facile. Gagne des étoiles pour les autres difficultés. « Toutes les tours » débloque les 23 tours de base sans formation. Tu peux tout gagner en jouant."
+      ],
+      [
+        "Comment changer de langue ?",
+        "Ouvre les réglages du menu principal et choisis « Langue ». Le jeu se recharge en conservant ta progression. Choisis « Système » pour suivre la langue de l’appareil."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "game",
+        "title": "Ta sauvegarde",
+        "body": [
+          "Tu peux jouer hors ligne sans compte de jeu. Ta progression est enregistrée sur cet appareil. Si iCloud est disponible, le jeu synchronise les étoiles, records, pièces, tours et formations avec ton espace iCloud privé. La partie en cours et les réglages restent sur l’appareil."
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Achats facultatifs",
+        "body": [
+          "Apple traite les achats et paiements. Le jeu vérifie les déblocages auprès de l’App Store. Pour les points d’amélioration, il enregistre les identifiants de transaction, un identifiant de profil aléatoire, ton solde et tes rangs dans ta base privée iCloud. Chaque achat est crédité une seule fois. L’achat et l’utilisation de points nécessitent iCloud et Internet. Le développeur ne reçoit aucune donnée de paiement."
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "Quelles données sont transmises ?",
+        "body": [
+          "CloudKit chiffre les données du profil sur l’appareil avant leur envoi à Apple. Un identifiant de compte local sépare les sauvegardes quand tu changes de compte. Le jeu n’envoie ni sauvegardes ni profils d’utilisation au développeur. Aucune publicité ni aucun suivi.",
+          "Les réglages et les informations de confidentialité d’Apple s’appliquent aux sauvegardes et aux données de diagnostic que tu gères dans les réglages de ton appareil."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Conservation et suppression",
+        "body": [
+          "Supprimer le jeu efface les données locales et non synchronisées. Le même compte iCloud permet de retrouver la dernière progression synchronisée et les points restants. Les données iCloud sont conservées jusqu’à leur suppression. Les effacer dans les réglages iCloud peut aussi supprimer les points. Restaure les déblocages permanents dans la boutique avec le même compte App Store."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Assistance par e-mail",
+        "body": [
+          "Si tu nous écris, nous utilisons ton adresse e-mail, ton message et les pièces jointes que tu choisis d’envoyer pour te répondre. Notre service de messagerie traite les courriels pour les acheminer. Nous conservons les échanges jusqu’à la résolution du problème et des questions de suivi, puis les supprimons sauf obligation légale de conservation. Une adresse de contact est nécessaire pour te répondre."
+        ]
+      },
+      {
+        "id": "web",
+        "title": "Ce site",
+        "body": [
+          "IONOS héberge ces pages d’aide. Leur affichage et leur sécurité nécessitent des données techniques comme l’adresse IP, l’heure, la page demandée et les informations du navigateur. Ces données ne sont nécessaires que pendant la durée requise pour le fonctionnement et la sécurité. Ces pages ne déposent aucun cookie propre et ne chargent aucun script d’analyse ou de publicité. Les liens Apple ne contactent Apple que si tu les ouvres."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Bases juridiques et droits",
+        "body": [
+          "Le fonctionnement du jeu, les achats et l’assistance contractuelle relèvent de l’article 6, paragraphe 1, point b du RGPD. Les obligations légales de conservation relèvent du point c. La sécurité du site et la réponse aux demandes générales servent nos intérêts légitimes au titre du point f. Les règles de confidentialité d’Apple précisent comment ses services traitent les données, y compris à l’étranger.",
+          "Tu peux gérer iCloud dans les réglages de ton appareil. Écris-nous pour exercer tes droits d’accès, de rectification, d’effacement, de limitation et de portabilité. Tu peux t’opposer au traitement fondé sur nos intérêts légitimes pour des motifs liés à ta situation et retirer ton consentement pour l’avenir. Tu peux déposer une réclamation auprès d’une autorité de protection des données, par exemple à Berlin."
+        ]
+      }
+    ]
+  },
+  "it": {
+    "name": "Italiano",
+    "help": "Aiuto",
+    "privacy": "Privacy",
+    "title": "Come possiamo aiutarti?",
+    "description": "Risposte sul gioco, sugli acquisti e sul cambio di dispositivo.",
+    "privacyIntro": "Come Zinnenwacht salva i progressi e gli acquisti sul dispositivo e in iCloud.",
+    "questions": "Domande frequenti",
+    "emailTitle": "Contattaci",
+    "contactHelp": "Indica modello, versioni del sistema e del gioco, mappa e passaggi per riprodurre il problema. Non inviare password o dati di pagamento.",
+    "refund": "Acquisti e rimborsi Apple",
+    "legal": "Note legali",
+    "language": "Lingua",
+    "controller": "Titolare del trattamento",
+    "apple": "Privacy di Apple",
+    "authority": "Autorità di Berlino per la protezione dei dati",
+    "skip": "Vai al contenuto",
+    "date": "Aggiornamento del 26 dicembre 2026",
+    "contents": "Indice",
+    "answers": [
+      [
+        "Come si comincia?",
+        "Scegli la prima mappa a difficoltà facile e tocca «Gioca». Trascina il fromboliere dalla barra in basso accanto alla strada e tocca «Avvia ondata». Puoi ripetere il tutorial dalle impostazioni."
+      ],
+      [
+        "Come sblocco mappe e torri?",
+        "Vinci a difficoltà facile per aprire la mappa successiva. Le stelle sbloccano nuove offerte. Spendi monete in armeria per sbloccare e addestrare torri. L’oro vale per una partita."
+      ],
+      [
+        "Dove sono salvati i progressi?",
+        "Puoi giocare offline senza un account di gioco. I progressi vengono salvati sul dispositivo. Quando iCloud è disponibile, stelle, record, monete, torri e addestramento si sincronizzano con il tuo spazio privato su iCloud. La partita in corso e le impostazioni restano sul dispositivo."
+      ],
+      [
+        "Come cambio dispositivo?",
+        "Collega a internet il vecchio dispositivo e ricarica il negozio. Su entrambi i dispositivi usa lo stesso account iCloud per i progressi e i punti rimasti e lo stesso account per file multimediali e acquisti per gli sblocchi permanenti. Verifica i dati sul nuovo dispositivo prima di eliminare l’app dal vecchio. La partita in corso resta sul dispositivo originale."
+      ],
+      [
+        "Cosa faccio se manca un acquisto?",
+        "Non eliminare l’app. Verifica online l’acquisto con Apple e riapri il gioco. Per i due sblocchi permanenti tocca «Ripristina acquisti» nel negozio con lo stesso Apple Account. Apri il negozio online con lo stesso account iCloud e ricarica il saldo. Non ripetere un acquisto in sospeso."
+      ],
+      [
+        "Come uso i punti miglioria?",
+        "In armeria scegli una torre sbloccata sotto il grado 3. Apri il negozio e tocca «Usa 1 punto». Un punto aumenta l’addestramento di un grado, fino al grado 3. Per acquistare e usare i punti servono iCloud e una connessione internet."
+      ],
+      [
+        "Cosa posso acquistare?",
+        "«Tutte le mappe» apre 70 mappe a difficoltà facile. Per le altre difficoltà servono stelle. «Tutte le torri» sblocca le 23 torri base senza addestramento. Puoi ottenere tutto giocando."
+      ],
+      [
+        "Come cambio lingua?",
+        "Apri le impostazioni del menu principale e scegli «Lingua». Il gioco si riavvia mantenendo i progressi. Seleziona «Sistema» per usare la lingua del dispositivo."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "game",
+        "title": "La tua partita salvata",
+        "body": [
+          "Puoi giocare offline senza un account di gioco. I progressi vengono salvati sul dispositivo. Quando iCloud è disponibile, stelle, record, monete, torri e addestramento si sincronizzano con il tuo spazio privato su iCloud. La partita in corso e le impostazioni restano sul dispositivo."
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Acquisti facoltativi",
+        "body": [
+          "Apple gestisce acquisti e pagamenti. Il gioco verifica gli sblocchi tramite l’App Store. Per i punti miglioria salva gli ID delle transazioni, un identificativo casuale del profilo, il saldo e i gradi nel tuo database privato di iCloud. Ogni acquisto viene accreditato una sola volta. Per acquistare e usare i punti servono iCloud e internet. Lo sviluppatore non riceve i dati di pagamento."
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "Quali dati vengono trasmessi?",
+        "body": [
+          "CloudKit cifra i dati del profilo sul dispositivo prima di inviarli ad Apple. Un identificativo locale tiene separati i salvataggi quando cambi account. Il gioco non invia salvataggi o profili di utilizzo allo sviluppatore. Nessuna pubblicità e nessun tracciamento.",
+          "Ai backup e ai dati diagnostici che gestisci nelle impostazioni di sistema si applicano le impostazioni e l’informativa sulla privacy di Apple."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Conservazione ed eliminazione",
+        "body": [
+          "Eliminare il gioco rimuove i dati locali e quelli non sincronizzati. Con lo stesso account iCloud recuperi gli ultimi progressi sincronizzati e i punti rimasti. I dati restano su iCloud finché non li elimini. Se li cancelli dalle impostazioni di iCloud puoi perdere anche i punti. Ripristina gli sblocchi permanenti nel negozio con lo stesso account App Store."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Assistenza via e-mail",
+        "body": [
+          "Se ci scrivi, usiamo il tuo indirizzo e-mail, il messaggio e gli allegati facoltativi per risponderti. Il servizio di posta tratta i messaggi per la consegna. Conserviamo la corrispondenza fino alla risoluzione della richiesta e degli eventuali chiarimenti, poi la eliminiamo salvo obblighi di conservazione previsti dalla legge. Serve un recapito per ricevere risposta."
+        ]
+      },
+      {
+        "id": "web",
+        "title": "Questo sito",
+        "body": [
+          "Queste pagine di assistenza sono ospitate da IONOS. Per visualizzarle e proteggerle vengono trattati dati tecnici come l’indirizzo IP, l’ora, la pagina richiesta e le informazioni sul browser. Questi dati servono solo per il tempo necessario al funzionamento e alla sicurezza. Le pagine non impostano cookie propri né caricano script pubblicitari o di analisi. I collegamenti ad Apple contattano Apple solo quando li apri."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Basi giuridiche e diritti",
+        "body": [
+          "Il funzionamento del gioco, gli acquisti e l’assistenza contrattuale si basano sull’art. 6, par. 1, lett. b del GDPR. Gli obblighi legali di conservazione si basano sulla lett. c. La sicurezza del sito e la risposta alle richieste generiche rientrano nei nostri interessi legittimi ai sensi della lett. f. L’informativa di Apple descrive il trattamento nei suoi servizi, anche all’estero.",
+          "Puoi gestire iCloud nelle impostazioni del dispositivo. Scrivici per richiedere accesso, rettifica, cancellazione, limitazione o portabilità dei dati. Puoi opporti al trattamento basato su interessi legittimi per motivi legati alla tua situazione e revocare il consenso per il futuro. Puoi presentare reclamo a un’autorità di protezione dei dati, ad esempio a Berlino."
+        ]
+      }
+    ]
+  },
+  "es": {
+    "name": "Español",
+    "help": "Ayuda",
+    "privacy": "Privacidad",
+    "title": "¿Cómo podemos ayudarte?",
+    "description": "Respuestas sobre el juego, las compras y el cambio de dispositivo.",
+    "privacyIntro": "Cómo guarda Zinnenwacht el progreso y las compras en tu dispositivo y en iCloud.",
+    "questions": "Preguntas frecuentes",
+    "emailTitle": "Escríbenos",
+    "contactHelp": "Indica el modelo del dispositivo, las versiones del sistema y del juego, el mapa y los pasos para reproducir el problema. No envíes contraseñas ni datos de pago.",
+    "refund": "Compras y reembolsos de Apple",
+    "legal": "Aviso legal",
+    "language": "Idioma",
+    "controller": "Responsable del tratamiento",
+    "apple": "Privacidad de Apple",
+    "authority": "Autoridad de protección de datos de Berlín",
+    "skip": "Ir al contenido",
+    "date": "Actualizado el 26 de diciembre de 2026",
+    "contents": "Índice",
+    "answers": [
+      [
+        "¿Cómo empiezo?",
+        "Elige el primer mapa en Fácil y toca «Jugar». Arrastra al hondero desde la barra inferior hasta un espacio libre junto al camino. Toca «Iniciar oleada». Repite el tutorial desde los ajustes."
+      ],
+      [
+        "¿Cómo desbloqueo mapas y torres?",
+        "Gana en Fácil para abrir el siguiente mapa. Las estrellas dan acceso a nuevas ofertas. Usa monedas en la armería para desbloquear y entrenar torres. El oro solo dura una partida."
+      ],
+      [
+        "¿Dónde se guarda el progreso?",
+        "Puedes jugar sin conexión ni cuenta de juego. El progreso se guarda en el dispositivo. Si iCloud está disponible, las estrellas, los récords, las monedas, las torres y el entrenamiento se sincronizan con tu espacio privado de iCloud. La partida en curso y los ajustes se quedan en el dispositivo."
+      ],
+      [
+        "¿Cómo cambio de dispositivo?",
+        "Conecta el dispositivo anterior a internet y actualiza la tienda. Usa la misma cuenta de iCloud en ambos dispositivos para el progreso y el saldo de puntos, y la misma cuenta de contenido y compras para los desbloqueos permanentes. Comprueba los datos en el nuevo dispositivo antes de eliminar el juego del anterior. La partida en curso se queda en el dispositivo original."
+      ],
+      [
+        "¿Qué hago si falta una compra?",
+        "No elimines la app. Comprueba la compra en línea con Apple y vuelve a abrir el juego. Para los dos desbloqueos permanentes toca «Restaurar compras» en la tienda con la misma cuenta de Apple. Abre la tienda con conexión y la misma cuenta de iCloud y actualiza el saldo. No repitas una compra pendiente."
+      ],
+      [
+        "¿Cómo uso los puntos de mejora?",
+        "Elige una torre desbloqueada por debajo del rango 3 en la armería. Abre la tienda y toca «Usar 1 punto». Cada punto sube el entrenamiento un rango, hasta el rango 3. Comprar y usar puntos requiere iCloud y conexión a internet."
+      ],
+      [
+        "¿Qué puedo comprar?",
+        "«Todos los mapas» abre 70 mapas en Fácil. Gana estrellas para las demás dificultades. «Todas las torres» desbloquea las 23 torres base sin entrenamiento. Puedes conseguirlo todo jugando."
+      ],
+      [
+        "¿Cómo cambio el idioma?",
+        "Abre los ajustes del menú principal y elige «Idioma». El juego se reinicia y conserva tu progreso. Elige «Sistema» para usar el idioma del dispositivo."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "game",
+        "title": "Tu partida guardada",
+        "body": [
+          "Puedes jugar sin conexión ni cuenta de juego. El progreso se guarda en el dispositivo. Si iCloud está disponible, las estrellas, los récords, las monedas, las torres y el entrenamiento se sincronizan con tu espacio privado de iCloud. La partida en curso y los ajustes se quedan en el dispositivo."
+        ]
+      },
+      {
+        "id": "purchases",
+        "title": "Compras opcionales",
+        "body": [
+          "Apple procesa las compras y los pagos. El juego verifica los desbloqueos con el App Store. Para los puntos de mejora guarda los identificadores de transacción, un identificador aleatorio del perfil, tu saldo y tus rangos en tu base de datos privada de iCloud. Cada compra se acredita una sola vez. Comprar y usar puntos requiere iCloud e internet. El desarrollador no recibe datos de pago."
+        ]
+      },
+      {
+        "id": "cloud",
+        "title": "¿Qué datos se transmiten?",
+        "body": [
+          "CloudKit cifra los datos del perfil en el dispositivo antes de enviarlos a Apple. Un identificador local mantiene separadas las partidas al cambiar de cuenta. El juego no envía partidas ni perfiles de uso al desarrollador. No hay anuncios ni rastreo.",
+          "Los ajustes y la información de privacidad de Apple se aplican a las copias de seguridad y los datos de diagnóstico que gestionas en los ajustes del dispositivo."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Conservación y eliminación",
+        "body": [
+          "Al borrar el juego se eliminan los datos locales y sin sincronizar. Con la misma cuenta de iCloud recuperas el último progreso sincronizado y los puntos restantes. Los datos se conservan en iCloud hasta que los borres. Si los eliminas desde los ajustes de iCloud, puedes perder también los puntos. Restaura los desbloqueos permanentes en la tienda con la misma cuenta del App Store."
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Asistencia por correo electrónico",
+        "body": [
+          "Si nos escribes, usamos tu dirección de correo, el mensaje y los archivos adjuntos que decidas enviar para atenderte. Nuestro proveedor de correo procesa el mensaje para entregarlo. Conservamos los mensajes hasta resolver la consulta y las aclaraciones necesarias. Después los eliminamos salvo que debamos conservarlos por ley. Necesitamos una dirección de contacto para responder."
+        ]
+      },
+      {
+        "id": "web",
+        "title": "Este sitio",
+        "body": [
+          "IONOS aloja estas páginas de ayuda. Para mostrarlas y protegerlas se tratan datos técnicos como la dirección IP, la hora, la página solicitada y los datos del navegador. Solo son necesarios durante el tiempo que requieran el funcionamiento y la seguridad del sitio. Estas páginas no instalan cookies propias ni cargan scripts de publicidad o análisis. Los enlaces a Apple solo se conectan con Apple cuando los abres."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Bases legales y derechos",
+        "body": [
+          "El funcionamiento del juego, las compras y la asistencia contractual se basan en el artículo 6.1.b del RGPD. Las obligaciones legales de conservación se basan en el apartado c. La seguridad del sitio y la respuesta a consultas generales responden a nuestro interés legítimo conforme al apartado f. La política de Apple explica el tratamiento de datos en sus servicios, incluido el tratamiento internacional.",
+          "Puedes gestionar iCloud en los ajustes de tu dispositivo. Escríbenos para solicitar acceso, rectificación, supresión, limitación del tratamiento o portabilidad de tus datos. Puedes oponerte al tratamiento basado en intereses legítimos por motivos relacionados con tu situación y retirar tu consentimiento para el futuro. También puedes presentar una reclamación ante una autoridad de protección de datos, por ejemplo en Berlín."
+        ]
+      }
+    ]
+  }
+}
