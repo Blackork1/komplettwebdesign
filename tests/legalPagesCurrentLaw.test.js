@@ -25,11 +25,30 @@ test('Briefwerbung erscheint erst nach Freigabe der passenden Fassung', () => {
     process: { env: { KWD_BRIEFWERBUNG_DATENSCHUTZ_VERSION: version } },
   });
   assert.doesNotMatch(render(''), /id="briefwerbung"/);
-  assert.match(render(''), /datetime="2026-10-23"/);
+  assert.match(render(''), /datetime="2026-12-26"/);
   const approved = render('briefwerbung-2026-11-v2');
   assert.match(approved, /id="briefwerbung"/);
-  assert.match(approved, /datetime="2026-11-30"/);
+  assert.match(approved, /datetime="2026-12-26"/);
   assert.match(approved, /LetterXpress/);
   assert.match(approved, /Ihr Widerspruchsrecht gegen Direktwerbung/);
   assert.match(approved, /90 Tage nach bestätigter Auftragsübermittlung/);
+});
+
+test('Datenschutz beschreibt IONOS, lokale Schriften und die getrennte IP-Speicherung', () => {
+  const template = read('views/static/datenschutz.ejs');
+  for (const version of ['', 'briefwerbung-2026-11-v2']) {
+    const html = ejs.render(template, {
+      include: () => '',
+      process: { env: { KWD_BRIEFWERBUNG_DATENSCHUTZ_VERSION: version } },
+    }).replace(/\s+/g, ' ');
+    assert.match(html, /Hosting bei IONOS/);
+    assert.match(html, /IONOS SE<\/strong>, Elgendorfer Str\. 57, 56410 Montabaur/);
+    assert.ok(html.includes('href="https://www.ionos.de/datenschutzerklaerung"'));
+    assert.doesNotMatch(html, /Intel NUC|Ubuntu|Cloudflare|per CDN von Google/i);
+    assert.match(html, /Ohne Ihre Einwilligung.*nur die gekürzte IP-Adresse/);
+    assert.match(html, /Wenn Sie im Cookie-Banner der Statistik zustimmen.*zusätzlich die vollständige IP-Adresse/);
+    assert.match(html, /Do Not Track/);
+    assert.match(html, /Inter und Poppins.*direkt von meinem Server bei IONOS/);
+    assert.equal(html.match(/<time datetime="2026-12-26">26\.12\.2026<\/time>/g)?.length, 1);
+  }
 });
